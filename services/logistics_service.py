@@ -1,4 +1,5 @@
 import instructor
+import re
 from openai import AsyncOpenAI
 
 from schemas.logistics import (
@@ -10,9 +11,11 @@ from schemas.logistics import (
     ShippingRateOption,
 )
 from schemas.thinking import ThinkingStep, ThinkingStepStatus, step_timer
+from services.postal_lookup_service import PostalLookupService
 from services.price_engine import ShippingCalculator, calculate_shipping_fee, is_intent_complete, reload_rates_caches
+from services.remote_area_check import RemoteAreaStatus, check_remote_status
 from utils.config import Settings, instructor_mode_for_model
-from utils.dimension_parser import enrich_intent_from_text
+from utils.dimension_parser import apply_route_overrides_from_text, enrich_intent_from_text
 from utils.formatter import build_quote_message_bundle
 from utils.intent_defaults import (
     build_combined_user_text,
@@ -20,6 +23,8 @@ from utils.intent_defaults import (
     merge_intents,
     normalize_logistics_intent,
     resolve_needs_delivery,
+    resolve_postal_code,
+    is_india_destination,
 )
 from utils.quote_selector import build_presentation_quotes
 
@@ -35,14 +40,16 @@ LOGISTICS_SYSTEM_PROMPT = """\
 6. shipping_method_preference 枚举：海派、空派、不限。用户提到海运/海派/海卡→海派；空派/空运→空派；未指定时填「不限」（系统将分别计算海派与空派明细）。
 7. needs_delivery 布尔值：用户明确提到派送/到门/送货上门/门到门/含派送→true；提到自提/不含派送/派送费另算→false；未提及→false。
 8. priority 枚举：普通、加急、最快、最省钱、平衡。用户未说加急/最快时填「普通」。
-9. 邮编：根据 origin/destination 自行推断常见城市邮编（如孟买400001、金奈600001、加尔各答700001、上海200000），写入 postal_code；不要把邮编放入 missing_info。
-10. 必填：origin、destination、total_weight、cargo_value_type、cargo_name，以及 dimensions 或 total_cbm 至少一项。
-11. missing_info 仅允许写入：出发地、目的地、总实重、每箱尺寸或总方数、货值类型、品名。禁止写入邮编、运输方式偏好、优先级、货类代码、是否需要派送。
-12. 不要填写 sea_cargo_code / air_cargo_code，货类由系统根据品名自动匹配价目表。
-13. 你只负责提取信息，严禁估算或编造任何运费价格。
-14. 用户可能分多条消息补充询价信息。必须合并对话历史中已出现的所有有效字段，不得丢弃前轮已提供的出发地、目的地、品名、重量、尺寸等。
-15. 当前消息仅补充缺失项时，保留历史轮次中已有的有效字段；用户明确修改某字段时，以最新说法为准。
-16. 当 origin、destination、cargo_name、total_weight、cargo_value_type 及 dimensions/total_cbm 均已齐全时，missing_info 必须返回空数组 []。
+9. 邮编：根据 origin/destination 自行推断（孟买400001、金奈600001、那加兰邦797001 等）；不要把邮编放入 missing_info。
+10. 目的地必须与用户原文一致：金奈≠孟买，不得将印度目的地默认写成孟买；用户写「印度金奈」时 destination 必须为金奈/Chennai。
+11. cargo_name 是货物品名（如热转印机、羽毛球拍），「普货/带电」等是 cargo_value_type，禁止把 cargo_name 填成「普货」。
+12. 必填：origin、destination、total_weight、cargo_value_type、cargo_name，以及 dimensions 或 total_cbm 至少一项。
+13. missing_info 仅允许写入：出发地、目的地、总实重、每箱尺寸或总方数、货值类型、品名。禁止写入邮编、运输方式偏好、优先级、货类代码、是否需要派送。
+14. 不要填写 sea_cargo_code / air_cargo_code，货类由系统根据品名自动匹配价目表。
+15. 你只负责提取信息，严禁估算或编造任何运费价格。
+16. 用户可能分多条消息补充询价信息。必须合并对话历史中已出现的所有有效字段，不得丢弃前轮已提供的出发地、目的地、品名、重量、尺寸等。
+17. 当前消息仅补充缺失项时，保留历史轮次中已有的有效字段；用户明确修改某字段时，以最新说法为准。
+18. 当 origin、destination、cargo_name、total_weight、cargo_value_type 及 dimensions/total_cbm 均已齐全时，missing_info 必须返回空数组 []。
 """
 
 FOLLOW_UP_SYSTEM_PROMPT = """\
@@ -66,6 +73,7 @@ class LogisticsService:
             mode=instructor_mode_for_model(settings.openai_model),
         )
         self._calculator = ShippingCalculator()
+        self._postal_lookup = PostalLookupService(self._openai_client, settings.openai_model)
 
     async def _extract_raw_intent(
         self,
@@ -119,6 +127,11 @@ class LogisticsService:
         enriched = enrich_intent_from_text(raw_intent, combined_text)
         if previous_intent is not None:
             enriched = merge_intents(previous_intent, enriched)
+        enriched = apply_route_overrides_from_text(
+            enriched,
+            user_message,
+            context_text=combined_text,
+        )
         enriched.needs_delivery = resolve_needs_delivery(combined_text, enriched.needs_delivery)
         enriched_dims = len(enriched.dimensions) - len(raw_intent.dimensions)
         steps.append(
@@ -223,14 +236,14 @@ class LogisticsService:
             ],
             response_model=FollowUpMessage,
         )
-        step = ThinkingStep(
-            step=6,
+        follow_step = ThinkingStep(
+            step=8,
             title="生成追问话术",
             summary=f"向用户追问 {len(missing_fields)} 项缺失信息",
             detail={"missing_info": missing_fields, "message": follow_up.message},
             duration_ms=round((step_timer() - t0) * 1000, 1),
         )
-        return follow_up.message, step
+        return follow_up.message, follow_step
 
     @staticmethod
     def _legacy_option_from_fee(
@@ -260,10 +273,153 @@ class LogisticsService:
             notes=["legacy_country_rates"],
         )
 
-    async def _calculate_rates(self, intent: LogisticsIntent) -> list[ShippingRateOption]:
-        options = await self._calculator.get_best_rate_from_intent(intent)
+    async def _resolve_postal_with_trace(
+        self,
+        intent: LogisticsIntent,
+        context_text: str | None = None,
+    ) -> ThinkingStep:
+        """规则优先，失败时对印度目的地调用 LLM 推断邮编。"""
+        t0 = step_timer()
+        existing = intent.postal_code
+        rule_postal = resolve_postal_code(intent.destination, existing)
+
+        if rule_postal:
+            if rule_postal != intent.postal_code:
+                intent.postal_code = rule_postal
+            source = "user" if existing and re.sub(r"\D", "", existing)[:6] == rule_postal else "rule"
+            return ThinkingStep(
+                step=6,
+                title="邮编推断",
+                summary=f"{'用户/意图' if source == 'user' else '规则匹配'} → {rule_postal}",
+                detail={
+                    "postal_code": rule_postal,
+                    "destination": intent.destination,
+                    "source": source,
+                },
+                duration_ms=round((step_timer() - t0) * 1000, 1),
+            )
+
+        if not is_india_destination(intent.destination):
+            return ThinkingStep(
+                step=6,
+                title="邮编推断",
+                status=ThinkingStepStatus.SKIPPED,
+                summary="非印度目的地，跳过邮编推断",
+                detail={"destination": intent.destination},
+                duration_ms=round((step_timer() - t0) * 1000, 1),
+            )
+
+        t_llm = step_timer()
+        inference = await self._postal_lookup.infer_india_postal_code(
+            intent.destination,
+            origin=intent.origin,
+            context_text=context_text,
+        )
+        llm_ms = round((step_timer() - t_llm) * 1000, 1)
+
+        if inference.postal_code:
+            intent.postal_code = inference.postal_code
+            place = inference.resolved_place or intent.destination
+            return ThinkingStep(
+                step=6,
+                title="邮编推断",
+                summary=f"AI 推断 → {inference.postal_code}（{place}）",
+                detail={
+                    "postal_code": inference.postal_code,
+                    "destination": intent.destination,
+                    "source": "llm",
+                    "resolved_place": inference.resolved_place,
+                    "confidence": inference.confidence,
+                    "reason": inference.reason,
+                    "llm_duration_ms": llm_ms,
+                },
+                duration_ms=round((step_timer() - t0) * 1000, 1),
+            )
+
+        return ThinkingStep(
+            step=6,
+            title="邮编推断",
+            status=ThinkingStepStatus.SKIPPED,
+            summary="规则与 AI 均未能推断邮编",
+            detail={
+                "destination": intent.destination,
+                "source": "none",
+                "llm_reason": inference.reason,
+                "llm_confidence": inference.confidence,
+                "llm_duration_ms": llm_ms,
+            },
+            duration_ms=round((step_timer() - t0) * 1000, 1),
+        )
+
+    async def _check_remote_area_with_trace(
+        self,
+        intent: LogisticsIntent,
+    ) -> tuple[RemoteAreaStatus | None, ThinkingStep]:
+        """查询 K5 偏远接口；每次印度目的地询价均执行。"""
+        t0 = step_timer()
+
+        if not is_india_destination(intent.destination):
+            return None, ThinkingStep(
+                step=7,
+                title="偏远地区查询",
+                status=ThinkingStepStatus.SKIPPED,
+                summary="非印度目的地，跳过偏远查询",
+                detail={"destination": intent.destination},
+                duration_ms=round((step_timer() - t0) * 1000, 1),
+            )
+
+        if not intent.postal_code:
+            return None, ThinkingStep(
+                step=7,
+                title="偏远地区查询",
+                status=ThinkingStepStatus.SKIPPED,
+                summary="无可用邮编，跳过偏远 API 查询",
+                detail={
+                    "destination": intent.destination,
+                    "hint": "请补充 6 位印度邮编或在目的地中写明城市/邦名",
+                },
+                duration_ms=round((step_timer() - t0) * 1000, 1),
+            )
+
+        remote_status = await check_remote_status(intent.postal_code)
+        is_remote = remote_status != RemoteAreaStatus.NORMAL
+        status_labels = {
+            RemoteAreaStatus.NORMAL: "非偏远",
+            RemoteAreaStatus.REMOTE_A: "偏远 A（DB偏远A）",
+            RemoteAreaStatus.REMOTE_B: "偏远 B（DB偏远B）",
+        }
+        return remote_status, ThinkingStep(
+            step=7,
+            title="偏远地区查询",
+            summary=(
+                f"邮编 {intent.postal_code} → {status_labels.get(remote_status, remote_status.value)}"
+            ),
+            detail={
+                "postal_code": intent.postal_code,
+                "destination": intent.destination,
+                "remote_status": remote_status.value,
+                "is_remote": is_remote,
+            },
+            duration_ms=round((step_timer() - t0) * 1000, 1),
+        )
+
+    async def _calculate_rates(
+        self,
+        intent: LogisticsIntent,
+        remote_status: RemoteAreaStatus | None = None,
+    ) -> list[ShippingRateOption]:
+        options = await self._calculator.get_best_rate_from_intent(
+            intent,
+            remote_status=remote_status,
+        )
         if options:
             return options
+        if is_india_destination(intent.destination):
+            raise ValueError(
+                f"印度专线未能匹配可用价目：destination={intent.destination!r}, "
+                f"cargo_name={intent.cargo_name!r}, "
+                f"sea={intent.sea_cargo_code!r}, air={intent.air_cargo_code!r}"
+            )
         legacy_fee = calculate_shipping_fee(intent)
         return [self._legacy_option_from_fee(intent, legacy_fee)]
 
@@ -294,20 +450,27 @@ class LogisticsService:
             previous_intent=previous_intent,
         )
 
+        context_text = build_combined_user_text(
+            [turn for turn in (history or []) if turn.role == "user"],
+            user_message,
+        )
+        steps.append(await self._resolve_postal_with_trace(intent, context_text))
+        remote_status, remote_step = await self._check_remote_area_with_trace(intent)
+        steps.append(remote_step)
+
         if is_intent_complete(intent):
             t0 = step_timer()
-            all_options = await self._calculate_rates(intent)
-            remote_info = next(
-                (
-                    {"is_remote": opt.is_remote, "remote_type": opt.remote_type}
-                    for opt in all_options
-                    if opt.is_remote
-                ),
-                {"is_remote": False, "remote_type": None},
-            )
+            all_options = await self._calculate_rates(intent, remote_status=remote_status)
+            remote_info = {
+                "is_remote": remote_status is not None and remote_status != RemoteAreaStatus.NORMAL,
+                "remote_type": remote_status.value if remote_status and remote_status != RemoteAreaStatus.NORMAL else None,
+                "postal_code": intent.postal_code,
+            }
+            if not any(opt.is_remote for opt in all_options) and remote_info["is_remote"]:
+                remote_info["note"] = "API 判定偏远但当前方案未含派送费项"
             steps.append(
                 ThinkingStep(
-                    step=6,
+                    step=8,
                     title="价目表计费引擎",
                     summary=f"匹配 {len(all_options)} 条可用方案",
                     detail={
@@ -327,7 +490,7 @@ class LogisticsService:
             )
             steps.append(
                 ThinkingStep(
-                    step=7,
+                    step=9,
                     title="方案筛选与展示",
                     summary=(
                         f"展示 {len(quote_options)} 条海派/空派方案，"
@@ -349,7 +512,7 @@ class LogisticsService:
             bundle = build_quote_message_bundle(intent, primary, quote_options)
             steps.append(
                 ThinkingStep(
-                    step=8,
+                    step=10,
                     title="生成报价话术",
                     summary="已输出推荐方案分项明细，支持海派/空派切换",
                     detail={"message_preview": bundle.message[:500] + ("…" if len(bundle.message) > 500 else "")},

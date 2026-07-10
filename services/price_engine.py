@@ -16,6 +16,7 @@ from schemas.logistics import (
     ShippingRateOption,
 )
 from utils.cargo_classifier import classify_cargo
+from utils.intent_defaults import is_india_destination
 from services.remote_area_check import RemoteAreaStatus, check_remote_status
 from utils.delivery_rates import (
     extract_remote_params,
@@ -408,6 +409,8 @@ class ShippingCalculator:
         for country in self._rates:
             if country.lower() in normalized:
                 return country
+        if primary and is_india_destination(destination):
+            return primary
         return None
 
     @staticmethod
@@ -933,15 +936,20 @@ class ShippingCalculator:
         options.sort(key=lambda item: item.total_fee)
         return options
 
-    async def get_best_rate_from_intent(self, intent: LogisticsIntent) -> list[ShippingRateOption]:
+    async def get_best_rate_from_intent(
+        self,
+        intent: LogisticsIntent,
+        remote_status: RemoteAreaStatus | None = None,
+    ) -> list[ShippingRateOption]:
         assert intent.origin is not None
         assert intent.destination is not None
         assert intent.total_weight is not None
         assert intent.cargo_value_type is not None
 
-        remote_status = RemoteAreaStatus.NORMAL
-        if intent.postal_code:
+        if remote_status is None and intent.postal_code:
             remote_status = await check_remote_status(intent.postal_code)
+        elif remote_status is None:
+            remote_status = RemoteAreaStatus.NORMAL
 
         return self.get_best_rate(
             origin=intent.origin,

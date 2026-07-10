@@ -225,6 +225,41 @@
       border-bottom-left-radius: 4px;
     }
 
+    .msg.assistant.clickable-think {
+      cursor: pointer;
+    }
+
+    .msg.assistant.clickable-think .bubble {
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .msg.assistant.clickable-think:hover .bubble {
+      border-color: var(--primary);
+    }
+
+    .msg.assistant.think-selected .bubble {
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .msg-label .think-hint {
+      margin-left: 6px;
+      font-size: 0.68rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .msg.assistant.think-selected .msg-label .think-hint {
+      color: var(--primary);
+    }
+
+    .think-panel-subtitle {
+      font-size: 0.72rem;
+      color: var(--think-muted);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
     .quote-bubble {
       display: flex;
       flex-direction: column;
@@ -758,7 +793,8 @@
       <aside class="think-panel">
         <div class="think-header" id="thinkHeader">
           <span class="pulse"></span>
-          思考过程
+          <span id="thinkHeaderTitle">思考过程</span>
+          <span class="think-panel-subtitle" id="thinkHeaderSubtitle"></span>
         </div>
         <div class="think-steps" id="thinkSteps">
           <div class="think-empty">发送消息后，这里将展示 AI 意图提取、默认策略、计费引擎等步骤。</div>
@@ -884,6 +920,8 @@
     const messagesEl = document.getElementById("messages");
     const thinkStepsEl = document.getElementById("thinkSteps");
     const thinkHeader = document.getElementById("thinkHeader");
+    const thinkHeaderTitle = document.getElementById("thinkHeaderTitle");
+    const thinkHeaderSubtitle = document.getElementById("thinkHeaderSubtitle");
     const inputEl = document.getElementById("input");
     const sendBtn = document.getElementById("sendBtn");
     const welcomeEl = document.getElementById("welcome");
@@ -895,6 +933,28 @@
     let loading = false;
     const chatHistory = [];
     let lastIntent = null;
+    let selectedMessageEl = null;
+    let assistantMessageIndex = 0;
+
+    function selectMessageThinking(wrap, label = "") {
+      if (!wrap?._thinkingSteps?.length) return;
+      if (selectedMessageEl && selectedMessageEl !== wrap) {
+        selectedMessageEl.classList.remove("think-selected");
+      }
+      selectedMessageEl = wrap;
+      wrap.classList.add("think-selected");
+      renderThinkingSteps(wrap._thinkingSteps);
+      thinkHeaderTitle.textContent = "思考过程";
+      thinkHeaderSubtitle.textContent = label ? `· ${label}` : "";
+    }
+
+    function clearMessageThinkingSelection() {
+      if (selectedMessageEl) {
+        selectedMessageEl.classList.remove("think-selected");
+        selectedMessageEl = null;
+      }
+      thinkHeaderSubtitle.textContent = "";
+    }
 
     function getClientId() {
       let clientId = localStorage.getItem(CLIENT_ID_KEY);
@@ -916,18 +976,28 @@
 
         chatHistory.length = 0;
         lastIntent = data.last_intent || null;
+        assistantMessageIndex = 0;
+        let lastThinkableEl = null;
         data.messages.forEach((msg) => {
           chatHistory.push({ role: msg.role, content: msg.content });
-          appendMessage(msg.role, msg.content, {
+          const el = appendMessage(msg.role, msg.content, {
             quoteOptions: msg.quote_options,
             primary: msg.quote,
-            needsDelivery: data.last_intent?.needs_delivery,
+            needsDelivery: msg.quote?.needs_delivery ?? data.last_intent?.needs_delivery,
             quoteIntro: msg.quote_intro,
             quoteFooter: msg.quote_footer,
             quoteOptionMessages: msg.quote_option_messages,
+            thinkingSteps: msg.thinking_steps || [],
           });
+          if (el?._thinkingSteps?.length) {
+            lastThinkableEl = el;
+          }
         });
-        renderThinkingSteps(data.last_thinking_steps || []);
+        if (lastThinkableEl) {
+          selectMessageThinking(lastThinkableEl, lastThinkableEl._thinkLabel);
+        } else {
+          renderThinkingSteps(data.last_thinking_steps || []);
+        }
       } catch {
         // ignore load errors; user can start a fresh chat
       }
@@ -1012,7 +1082,10 @@
             badge.textContent = "推荐";
             btn.appendChild(badge);
           }
-          btn.addEventListener("click", () => setActive(idx));
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setActive(idx);
+          });
           tabsEl.appendChild(btn);
         });
         bubble.appendChild(tabsEl);
@@ -1037,6 +1110,30 @@
       const label = document.createElement("div");
       label.className = "msg-label";
       label.textContent = role === "user" ? "您" : "FreightAssistant";
+
+      const thinkingSteps = extras.thinkingSteps || [];
+      wrap._thinkingSteps = thinkingSteps;
+
+      if (role === "assistant" && thinkingSteps.length) {
+        assistantMessageIndex += 1;
+        const thinkLabel = extras.quoteOptionMessages?.length
+          ? `报价 #${assistantMessageIndex}`
+          : `回复 #${assistantMessageIndex}`;
+        wrap._thinkLabel = thinkLabel;
+        wrap.classList.add("clickable-think");
+        wrap.title = "点击查看本条回复的思考过程";
+
+        const hint = document.createElement("span");
+        hint.className = "think-hint";
+        hint.textContent = "· 思考过程";
+        label.appendChild(hint);
+
+        wrap.addEventListener("click", (e) => {
+          if (e.target.closest(".quote-tab")) return;
+          selectMessageThinking(wrap, wrap._thinkLabel);
+        });
+      }
+
       const bubble = document.createElement("div");
       bubble.className = "bubble";
 
@@ -1051,6 +1148,7 @@
 
       messagesEl.appendChild(wrap);
       messagesEl.scrollTop = messagesEl.scrollHeight;
+      return wrap;
     }
 
     function appendTyping() {
@@ -1070,12 +1168,17 @@
       document.getElementById("typingIndicator")?.remove();
     }
 
-    function renderThinkingSteps(steps, active = false) {
+    function renderThinkingSteps(steps, active = false, subtitle = "") {
       thinkHeader.classList.toggle("active", active);
+      if (!active && subtitle) {
+        thinkHeaderSubtitle.textContent = subtitle ? `· ${subtitle}` : "";
+      } else if (active) {
+        thinkHeaderSubtitle.textContent = "";
+      }
       if (!steps?.length) {
         thinkStepsEl.innerHTML = active
           ? '<div class="think-empty">处理中…</div>'
-          : '<div class="think-empty">发送消息后，这里将展示 AI 意图提取、默认策略、计费引擎等步骤。</div>';
+          : '<div class="think-empty">点击左侧 AI 回复可查看该条消息的思考过程。</div>';
         return;
       }
 
@@ -1120,6 +1223,7 @@
       appendMessage("user", trimmed);
       inputEl.value = "";
       appendTyping();
+      clearMessageThinkingSelection();
       renderThinkingSteps([], true);
 
       const historySnapshot = chatHistory
@@ -1149,15 +1253,20 @@
           return;
         }
 
-        renderThinkingSteps(data.thinking_steps || []);
-        appendMessage("assistant", data.message, {
+        const msgEl = appendMessage("assistant", data.message, {
           quoteOptions: data.quote_options,
           primary: data.quote,
           needsDelivery: data.intent?.needs_delivery,
           quoteIntro: data.quote_intro,
           quoteFooter: data.quote_footer,
           quoteOptionMessages: data.quote_option_messages,
+          thinkingSteps: data.thinking_steps || [],
         });
+        if (msgEl?._thinkingSteps?.length) {
+          selectMessageThinking(msgEl, msgEl._thinkLabel);
+        } else {
+          renderThinkingSteps(data.thinking_steps || []);
+        }
         lastIntent = data.intent || lastIntent;
         chatHistory.push({ role: "assistant", content: data.message });
       } catch (err) {

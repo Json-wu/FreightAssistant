@@ -63,13 +63,40 @@ INDIA_CITY_POSTAL_CODES: list[tuple[str, str]] = [
     (r"斋浦尔|jaipur", "302001"),
 ]
 
+# 印度邦/地区 → 代表邮编（用于偏远查询与 ODA 分区；NE 邦多为 79 段）
+INDIA_STATE_POSTAL_CODES: list[tuple[str, str]] = [
+    (r"那加兰|nagaland", "797001"),
+    (r"曼尼普尔|manipur", "795001"),
+    (r"米佐|mizoram", "796001"),
+    (r"特里普拉|tripura", "799001"),
+    (r"梅加拉亚|meghalaya", "793001"),
+    (r"阿萨姆|assam", "781001"),
+    (r"锡金|sikkim", "737101"),
+    (r"阿鲁纳恰尔|arunachal", "791001"),
+]
+
+INDIA_DESTINATION_PATTERN = re.compile(
+    r"印度|india|"
+    r"孟买|mumbai|金奈|chennai|加尔各答|kolkata|新德里|delhi|"
+    r"班加罗尔|bangalore|海得拉巴|hyderabad|"
+    r"那加兰|nagaland|曼尼普尔|manipur|米佐|mizoram|"
+    r"特里普拉|tripura|梅加拉亚|meghalaya|阿萨姆|assam|锡金|sikkim",
+    re.IGNORECASE,
+)
+
 POSTAL_CODE_PATTERN = re.compile(r"\b(\d{6})\b")
 DELIVERY_REQUEST_PATTERN = re.compile(r"派送|到门|送货上门|门到门|需要派|含派送|要派送", re.IGNORECASE)
 NO_DELIVERY_PATTERN = re.compile(r"不含派送|不要派送|无需派送|自提|派送费另算|仅到(?:港|机场|码头)", re.IGNORECASE)
 
 
+def is_india_destination(destination: str | None) -> bool:
+    if not destination:
+        return False
+    return bool(INDIA_DESTINATION_PATTERN.search(destination))
+
+
 def resolve_postal_code(destination: str | None, postal_code: str | None = None) -> str | None:
-    """从目的地文本或已知城市映射推断邮编。"""
+    """从目的地文本或已知城市/邦映射推断邮编。"""
     if postal_code:
         digits = re.sub(r"\D", "", postal_code)
         if len(digits) >= 6:
@@ -85,6 +112,9 @@ def resolve_postal_code(destination: str | None, postal_code: str | None = None)
 
     dest_lower = destination.lower()
     for pattern, code in INDIA_CITY_POSTAL_CODES:
+        if re.search(pattern, dest_lower, re.IGNORECASE):
+            return code
+    for pattern, code in INDIA_STATE_POSTAL_CODES:
         if re.search(pattern, dest_lower, re.IGNORECASE):
             return code
 
@@ -143,7 +173,11 @@ def normalize_logistics_intent(intent: LogisticsIntent) -> LogisticsIntent:
     if intent.priority is None:
         intent.priority = Priority.NORMAL
 
-    if not intent.postal_code:
+    if intent.destination:
+        mapped_postal = resolve_postal_code(intent.destination)
+        if mapped_postal:
+            intent.postal_code = mapped_postal
+    elif not intent.postal_code:
         intent.postal_code = resolve_postal_code(intent.destination)
 
     if not intent.origin and intent.destination:
@@ -154,8 +188,8 @@ def normalize_logistics_intent(intent: LogisticsIntent) -> LogisticsIntent:
     if not intent.cargo_value_type and intent.cargo_name:
         intent.cargo_value_type = CargoValueType.GENERAL
 
-    if not intent.cargo_name and intent.cargo_value_type == CargoValueType.GENERAL:
-        intent.cargo_name = "普货"
+    if intent.cargo_name in {"普货", "带电", "插电", "插电不含电池", "特种", "液体", "粉末"}:
+        intent.cargo_name = None
 
     intent = refresh_missing_info(intent)
 

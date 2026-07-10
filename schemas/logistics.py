@@ -1,4 +1,5 @@
 from enum import Enum
+import re
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -245,6 +246,34 @@ class FollowUpMessage(BaseModel):
     """信息不完整时，AI 生成的追问话术。"""
 
     message: str = Field(..., description="根据 missing_info 向用户追问的友好话术")
+
+
+class PostalCodeInference(BaseModel):
+    """AI 根据目的地描述推断印度 PIN 码（6 位）。"""
+
+    postal_code: str | None = Field(
+        default=None,
+        description="印度 6 位 PIN 码；无法可靠推断时为 null",
+    )
+    resolved_place: str | None = Field(
+        default=None,
+        description="推断所依据的标准化城市/邦名",
+    )
+    confidence: Literal["high", "medium", "low"] = Field(
+        default="medium",
+        description="推断置信度",
+    )
+    reason: str = Field(default="", description="推断依据简述")
+
+    @field_validator("postal_code")
+    @classmethod
+    def normalize_postal_code(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        digits = re.sub(r"\D", "", value)
+        if len(digits) >= 6:
+            return digits[:6]
+        return None
 
 
 class LogisticsQuoteResponse(BaseModel):

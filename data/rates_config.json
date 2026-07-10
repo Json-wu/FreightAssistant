@@ -19,7 +19,7 @@
       "印度空运DAP&DDU",
       "印度海运DDU"
     ],
-    "updated_at": "2026-06-22T09:29:41.895494+00:00"
+    "updated_at": "2026-07-10T09:27:18.383717+00:00"
   },
   "meta_rules": [
     {
@@ -3630,5 +3630,137 @@
       "oda_extra": 6,
       "sample_zipcode": "850001"
     }
-  }
+  },
+  "delivery_fee_rates": [
+    {
+      "zone": "默认区",
+      "transport": "sea",
+      "postal_prefixes": "",
+      "fee_per_kg": 5,
+      "min_fee": 100,
+      "rule_type": "standard",
+      "notes": "未匹配分区时的默认派送价"
+    },
+    {
+      "zone": "1区",
+      "transport": "sea",
+      "postal_prefixes": "11,40",
+      "fee_per_kg": 2,
+      "min_fee": 100,
+      "rule_type": "standard",
+      "notes": "新德里及周边"
+    },
+    {
+      "zone": "2-3区",
+      "transport": "sea",
+      "postal_prefixes": "12,20",
+      "fee_per_kg": 3,
+      "min_fee": 100,
+      "rule_type": "standard",
+      "notes": ""
+    },
+    {
+      "zone": "2-3区",
+      "transport": "sea",
+      "postal_prefixes": "36,37,38,39,41,42,43,44,56",
+      "fee_per_kg": 4,
+      "min_fee": 100,
+      "rule_type": "standard",
+      "notes": ""
+    },
+    {
+      "zone": "ODA偏远区",
+      "transport": "sea",
+      "postal_prefixes": "18,19,78,79",
+      "fee_per_kg": 15,
+      "min_fee": 100,
+      "rule_type": "oda",
+      "notes": "固定 ODA 邮编前缀"
+    },
+    {
+      "zone": "DB偏远A",
+      "transport": "sea",
+      "postal_prefixes": "",
+      "fee_per_kg": 0,
+      "min_fee": 100,
+      "rule_type": "remote_a",
+      "surcharge_per_kg": 6,
+      "min_surcharge": 100,
+      "notes": "K5 API 查询 REMOTE_A：基础价 + 增量/kg，增量最低 min_surcharge"
+    },
+    {
+      "zone": "DB偏远B",
+      "transport": "sea",
+      "postal_prefixes": "",
+      "fee_per_kg": 15,
+      "min_fee": 100,
+      "rule_type": "remote_b",
+      "notes": "K5 API 查询 REMOTE_B"
+    },
+    {
+      "zone": "默认区",
+      "transport": "air",
+      "postal_prefixes": "",
+      "fee_per_kg": 5,
+      "min_fee": 100,
+      "rule_type": "standard",
+      "notes": "未匹配分区时的默认派送价"
+    },
+    {
+      "zone": "1区",
+      "transport": "air",
+      "postal_prefixes": "11",
+      "fee_per_kg": 2,
+      "min_fee": 50,
+      "rule_type": "standard",
+      "notes": "新德里及周边"
+    },
+    {
+      "zone": "2-3区",
+      "transport": "air",
+      "postal_prefixes": "12,20",
+      "fee_per_kg": 3,
+      "min_fee": 50,
+      "rule_type": "standard",
+      "notes": ""
+    },
+    {
+      "zone": "2-3区",
+      "transport": "air",
+      "postal_prefixes": "36,37,38,39,40,41,42,43,44,56",
+      "fee_per_kg": 4,
+      "min_fee": 50,
+      "rule_type": "standard",
+      "notes": ""
+    },
+    {
+      "zone": "ODA偏远区",
+      "transport": "air",
+      "postal_prefixes": "18,19,78,79",
+      "fee_per_kg": 15,
+      "min_fee": 100,
+      "rule_type": "oda",
+      "notes": "固定 ODA 邮编前缀"
+    },
+    {
+      "zone": "DB偏远A",
+      "transport": "air",
+      "postal_prefixes": "",
+      "fee_per_kg": 0,
+      "min_fee": 50,
+      "rule_type": "remote_a",
+      "surcharge_per_kg": 6,
+      "min_surcharge": 100,
+      "notes": "K5 API 查询 REMOTE_A：基础价 + 增量/kg，增量最低 min_surcharge"
+    },
+    {
+      "zone": "DB偏远B",
+      "transport": "air",
+      "postal_prefixes": "",
+      "fee_per_kg": 15,
+      "min_fee": 100,
+      "rule_type": "remote_b",
+      "notes": "K5 API 查询 REMOTE_B"
+    }
+  ]
 }

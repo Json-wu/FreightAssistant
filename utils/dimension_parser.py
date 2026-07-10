@@ -49,6 +49,11 @@ ORIGIN_PATTERNS = [
     re.compile(r"^([\u4e00-\u9fffA-Za-z]{2,12}?)\s*到"),
 ]
 DESTINATION_PATTERNS = [
+    re.compile(
+        r"(?:到|至|发)\s*(?:印度)?(金奈|孟买|加尔各答|新德里|班加罗尔|海得拉巴|普纳|苏拉特|斋浦尔|"
+        r"Chennai|Mumbai|Kolkata|Bangalore|Hyderabad|Pune|Delhi)",
+        re.IGNORECASE,
+    ),
     re.compile(r"到货地址[:：].*?(Kolkata[^，,。\n]*)", re.IGNORECASE),
     re.compile(r"到货地址[:：].*?(Chennai[^，,。\n]*)", re.IGNORECASE),
     re.compile(r"(Chennai|Mumbai|Kolkata|Bangalore|Hyderabad|Pune|Delhi)[^，,。\n]*", re.IGNORECASE),
@@ -57,6 +62,24 @@ DESTINATION_PATTERNS = [
     re.compile(r"发\s*(印度[\u4e00-\u9fffA-Za-z]+)"),
     re.compile(r"邮编[:：]?\s*(Chennai|Mumbai|Kolkata|Delhi|金奈|孟买|加尔各答|新德里)", re.IGNORECASE),
 ]
+
+CITY_CANONICAL_NAMES: dict[str, str] = {
+    "chennai": "金奈",
+    "madras": "金奈",
+    "mumbai": "孟买",
+    "bombay": "孟买",
+    "kolkata": "加尔各答",
+    "calcutta": "加尔各答",
+    "delhi": "新德里",
+    "bangalore": "班加罗尔",
+    "bengaluru": "班加罗尔",
+    "hyderabad": "海得拉巴",
+    "pune": "普纳",
+}
+
+INVALID_CARGO_NAMES = frozenset({
+    "普货", "带电", "插电", "插电不含电池", "特种", "液体", "粉末",
+})
 
 CARGO_NAME_INLINE_PATTERN = re.compile(
     r"[,，]\s*([\u4e00-\u9fffA-Za-z][\u4e00-\u9fffA-Za-z0-9/+\- ]{0,20}?)\s*(?=\d+\s*(?:kg|KG|公斤)|\d+\s*[xX×*]|$)",
@@ -149,6 +172,16 @@ def _extract_origin(text: str) -> str | None:
     return None
 
 
+def normalize_destination_name(destination: str) -> str:
+    cleaned = destination.strip(" ，,")
+    cleaned = re.sub(r"^印度", "", cleaned).strip() or destination.strip()
+    lowered = cleaned.lower()
+    for key, canonical in CITY_CANONICAL_NAMES.items():
+        if key in lowered or lowered == key:
+            return canonical
+    return cleaned
+
+
 def _extract_destination(text: str) -> str | None:
     for pattern in DESTINATION_PATTERNS:
         match = pattern.search(text)
@@ -157,8 +190,33 @@ def _extract_destination(text: str) -> str | None:
         dest = match.group(1).strip(" ，,")
         dest = re.sub(r"^邮编[:：]\s*", "", dest).strip()
         if dest and len(dest) >= 2:
-            return dest
+            return normalize_destination_name(dest)
     return None
+
+
+def apply_route_overrides_from_text(
+    intent: LogisticsIntent,
+    user_message: str,
+    *,
+    context_text: str | None = None,
+) -> LogisticsIntent:
+    """用原文路线规则覆盖 LLM 可能误判的 origin/destination（当前消息优先）。"""
+    dest = _extract_destination(user_message)
+    if not dest and context_text:
+        dest = _extract_destination(context_text)
+    if dest:
+        intent.destination = dest
+
+    origin = _extract_origin(user_message)
+    if not origin and context_text:
+        origin = _extract_origin(context_text)
+    if origin:
+        intent.origin = origin
+
+    if intent.cargo_name in INVALID_CARGO_NAMES:
+        intent.cargo_name = _extract_cargo_name(user_message) or _extract_cargo_name(context_text or "")
+
+    return intent
 
 
 def _has_valid_dimensions(intent: LogisticsIntent) -> bool:
@@ -214,5 +272,9 @@ def enrich_intent_from_text(intent: LogisticsIntent, user_message: str) -> Logis
         destination = _extract_destination(text)
         if destination:
             payload["destination"] = destination
+    else:
+        override_dest = _extract_destination(text)
+        if override_dest:
+            payload["destination"] = override_dest
 
     return LogisticsIntent.model_validate(payload)
