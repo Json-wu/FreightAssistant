@@ -273,6 +273,10 @@ def create_app() -> FastAPI:
         async def index() -> FileResponse:
             return FileResponse(static_dir / "index.html")
 
+        @app.get("/favicon.ico", include_in_schema=False)
+        async def favicon() -> FileResponse:
+            return FileResponse(static_dir / "favico.ico", media_type="image/x-icon")
+
     return app
 
 

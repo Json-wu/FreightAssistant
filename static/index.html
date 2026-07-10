@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FreightAssistant</title>
+  <link rel="icon" href="/static/favico.ico" type="image/x-icon" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -62,15 +63,12 @@
       gap: 10px;
     }
 
-    header h1 span.logo {
+    header h1 img.logo {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 0.85rem;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .status-dot {
@@ -675,7 +673,7 @@
 <body>
   <div class="app">
     <header>
-      <h1><span class="logo">F</span> FreightAssistant</h1>
+      <h1><img class="logo" src="/static/favico.ico" alt="FreightAssistant" width="32" height="32" /> FreightAssistant</h1>
       <div class="header-actions">
         <button class="icon-btn" id="clearChatBtn" type="button" title="清空聊天记录" aria-label="清空聊天记录">
           <svg viewBox="0 0 24 24" aria-hidden="true">
