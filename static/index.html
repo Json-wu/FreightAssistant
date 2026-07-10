@@ -3,29 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>FreightAssistant</title>
   <link rel="icon" href="/static/favico.ico" type="image/x-icon" />
   <style>
     :root {
+      color-scheme: light;
       --bg: #f4f6f9;
       --surface: #ffffff;
       --border: #e2e8f0;
       --text: #1e293b;
       --muted: #64748b;
       --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --primary-soft: #dbeafe;
       --user-bg: #2563eb;
       --user-text: #fff;
       --bot-bg: #f1f5f9;
+      --input-bg: #ffffff;
       --think-bg: #0f172a;
       --think-surface: #1e293b;
       --think-border: #334155;
       --think-text: #e2e8f0;
       --think-muted: #94a3b8;
+      --think-step-num: #334155;
+      --think-pre-bg: #0f172a;
+      --think-pre-text: #cbd5e1;
       --success: #22c55e;
       --warn: #f59e0b;
+      --danger: #ef4444;
+      --danger-hover-bg: #fef2f2;
+      --modal-overlay: rgba(15, 23, 42, 0.45);
+      --table-th-bg: #f8fafc;
       --radius: 12px;
       --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: #1e3a5f;
+        --user-bg: #2563eb;
+        --user-text: #fff;
+        --bot-bg: #334155;
+        --input-bg: #0f172a;
+        --think-bg: #020617;
+        --think-surface: #0f172a;
+        --think-border: #1e293b;
+        --think-text: #e2e8f0;
+        --think-muted: #64748b;
+        --think-step-num: #1e293b;
+        --think-pre-bg: #020617;
+        --think-pre-text: #cbd5e1;
+        --danger-hover-bg: #450a0a;
+        --modal-overlay: rgba(0, 0, 0, 0.65);
+        --table-th-bg: #0f172a;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -298,6 +339,8 @@
       max-height: 120px;
       outline: none;
       transition: border-color 0.15s;
+      background: var(--input-bg);
+      color: var(--text);
     }
 
     textarea:focus { border-color: var(--primary); }
@@ -319,7 +362,7 @@
       cursor: not-allowed;
     }
 
-    button.send:not(:disabled):hover { background: #1d4ed8; }
+    button.send:not(:disabled):hover { background: var(--primary-hover); }
 
     /* Thinking panel */
     .think-panel {
@@ -393,7 +436,7 @@
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      background: #334155;
+      background: var(--think-step-num);
       display: grid;
       place-items: center;
       font-size: 0.72rem;
@@ -421,7 +464,7 @@
 
     .step-meta {
       font-size: 0.68rem;
-      color: #64748b;
+      color: var(--think-muted);
       margin-top: 4px;
     }
 
@@ -433,14 +476,14 @@
     .step.open .step-detail { display: block; }
 
     .step-detail pre {
-      background: #0f172a;
+      background: var(--think-pre-bg);
       border: 1px solid var(--think-border);
       border-radius: 8px;
       padding: 10px;
       font-size: 0.68rem;
       line-height: 1.5;
       overflow-x: auto;
-      color: #cbd5e1;
+      color: var(--think-pre-text);
       max-height: 240px;
       overflow-y: auto;
     }
@@ -504,9 +547,9 @@
     }
 
     .icon-btn:hover {
-      border-color: #ef4444;
-      color: #ef4444;
-      background: #fef2f2;
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-hover-bg);
     }
 
     .icon-btn svg {
@@ -519,7 +562,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: var(--modal-overlay);
       z-index: 100;
       padding: 24px;
     }
@@ -631,7 +674,7 @@
     }
 
     .rates-table th {
-      background: #f8fafc;
+      background: var(--table-th-bg);
       text-align: left;
       position: sticky;
       top: 0;
@@ -645,6 +688,8 @@
       padding: 4px 6px;
       font: inherit;
       font-size: 0.8rem;
+      background: var(--input-bg);
+      color: var(--text);
     }
 
     .rates-table textarea { resize: vertical; min-height: 60px; }
@@ -657,6 +702,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
+      background: var(--input-bg);
+      color: var(--text);
     }
 
     .settings-foot {
