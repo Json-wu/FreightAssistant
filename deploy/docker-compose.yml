@@ -1,0 +1,24 @@
+# 生产服务器 compose：从 ACR 拉取镜像，Nginx 由宿主机自行配置
+
+services:
+  app:
+    image: ${DOCKER_IMAGE:-crpi-g5p50ww96ven4gi1.cn-shanghai.personal.cr.aliyuncs.com/aivelo/freightassistant}:${IMAGE_TAG:-latest}
+    container_name: freight-assistant-app
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      DEBUG: ${DEBUG:-false}
+      OPENAI_TIMEOUT: ${OPENAI_TIMEOUT:-120}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

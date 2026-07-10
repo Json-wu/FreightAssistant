@@ -1,0 +1,74 @@
+{
+  "description": "印度专线 AI 意图提取与计费逻辑基准测试集",
+  "cases": [
+    {
+      "case_id": "001",
+      "scenario": "印度空派/海派多方案询价",
+      "user_input": "询问：印度空派包税价格。货物是 热转印机，插电，没有电池。到邮编：Chennai 600089。56X47X48 cm, 26KG, 1 box, 0.13cbm。印度专线DDP+国际物流",
+      "key_params": {
+        "origin": "深圳/中国",
+        "destination": "Chennai, India",
+        "postal_code": "600089",
+        "cargo_name": "热转印机",
+        "dimensions": [
+          {
+            "length_cm": 56,
+            "width_cm": 47,
+            "height_cm": 48,
+            "count": 1,
+            "weight_kg": 26
+          }
+        ],
+        "total_weight_kg": 26.0,
+        "total_cbm": 0.13,
+        "cargo_value_type": "插电不含电池",
+        "shipping_method_preference": "空派",
+        "sea_cargo_code": "HDDP-8类",
+        "air_cargo_code": "KDDP-5类"
+      },
+      "expected_billing_logic": "货类：热转印机→海派HDDP-8类（激光/打印类）、空派KDDP-5类（对标热敏打印机）。空派：体积重=56×47×48/5000≈25.3KG，与实重26KG择大计费；海派：运费按CBM(低消1CBM)计，派送费按5/KG且比重1:200择大(max(26, 0.13×200=26))，材积除数5000；单件未超100KG且单边未超150CM，无超大件附加费。"
+    },
+    {
+      "case_id": "002",
+      "scenario": "大宗货物海卡重货/轻货逻辑对比",
+      "user_input": "询问：麻烦报一下印度海卡DDP价格。地址：45 Rabindra sarani, Kolkata, West Bengal, India. 货物：袋子 彩带 3500kg 12.2cbm",
+      "key_params": {
+        "origin": "中国",
+        "destination": "Kolkata, West Bengal, India",
+        "postal_code": null,
+        "cargo_name": "袋子, 彩带",
+        "dimensions": [],
+        "total_weight_kg": 3500.0,
+        "total_cbm": 12.2,
+        "cargo_value_type": "普货",
+        "shipping_method_preference": "海派"
+      },
+      "expected_billing_logic": "海派重货逻辑：比重换算重量=12.2×200=2440KG；实重3500KG>2440KG，计费重量取3500KG；运费=单价×12.2CBM；派送费=派送单价×计费重量(择大后)；为重货非轻货。"
+    },
+    {
+      "case_id": "003",
+      "scenario": "标准海派分项计费",
+      "user_input": "询价：下午好，帮忙查一下深圳到印度的DDP海运价格。货物是羽毛球拍。10箱 110KG 0.97CBM。单箱数据：69*31*45cm 11KG。到货地址：Zipcode (700086) Kolkata, India",
+      "key_params": {
+        "origin": "深圳",
+        "destination": "Kolkata, India",
+        "postal_code": "700086",
+        "cargo_name": "羽毛球拍",
+        "dimensions": [
+          {
+            "length_cm": 69,
+            "width_cm": 31,
+            "height_cm": 45,
+            "count": 10,
+            "weight_kg": 11
+          }
+        ],
+        "total_weight_kg": 110.0,
+        "total_cbm": 0.97,
+        "cargo_value_type": "普货",
+        "shipping_method_preference": "海派"
+      },
+      "expected_billing_logic": "海派分项：总价=(运费单价×立方数)+(派送费单价×计费重量)；计费重量=max(实重110KG, 0.97×200=194KG, 体积重69×31×45×10/5000)；低消0.5CBM；派送最低100/票；单件11KG、单边69CM未触发超大件(>100KG或单边>150CM)。"
+    }
+  ]
+}

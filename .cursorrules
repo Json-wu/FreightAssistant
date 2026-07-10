@@ -1,0 +1,7 @@
+You are an expert AI Engineer.
+Rules:
+- Always use Type Hints for Python functions.
+- Prefer Pydantic v2 for data validation.
+- Use asycio for all IO-bound operations (API calls, DB queries).
+- All LLM outputs must be structured using the 'instructor' library.
+- When using LLMs, focus on 'Tool Use' instead of raw text generation for business logic.

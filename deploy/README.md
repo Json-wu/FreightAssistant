@@ -1,0 +1,112 @@
+# Docker 部署（GitHub Actions 构建 → 阿里云 ACR → 服务器拉取启动）
+
+## 架构
+
+```
+git push
+  → GitHub Actions 构建镜像 → 推送 ACR
+  → SCP 同步 deploy/ 配置（2 个文件）
+  → SSH 执行 deploy.sh：docker pull + compose up
+  → 宿主机 Nginx → 127.0.0.1:8000（自行配置）
+```
+
+服务器**不需要 git**，只需目录 `/root/workspace/git/freightassistant/` 下放配置文件 + `.env` + `data/`。
+
+## 服务器目录结构
+
+```
+/root/workspace/git/freightassistant/
+├── docker-compose.yml    ← deploy/docker-compose.yml
+├── deploy.sh             ← deploy/deploy.sh
+├── .env                  ← 手动创建（参考仓库根目录 .env.example，生产设 DEBUG=false）
+└── data/                 ← 持久化数据
+```
+
+---
+
+## 一、服务器首次初始化
+
+```bash
+# 1. 安装 Docker
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+# 重新登录 SSH
+
+# 2. 创建部署目录并复制配置文件
+mkdir -p /root/workspace/git/freightassistant
+cd /root/workspace/git/freightassistant
+
+scp deploy/{docker-compose.yml,deploy.sh} user@服务器:/root/workspace/git/freightassistant/
+
+# 3. 创建 .env
+vim .env
+chmod 600 .env
+chmod +x deploy.sh
+mkdir -p data/chat_sessions
+
+# 4. 首次启动
+docker login crpi-g5p50ww96ven4gi1.cn-shanghai.personal.cr.aliyuncs.com
+./deploy.sh
+
+curl http://127.0.0.1:8000/health
+```
+
+## 宿主机 Nginx 参考
+
+```nginx
+location /api/ {
+    proxy_pass http://127.0.0.1:8000;
+    proxy_read_timeout 600s;
+    proxy_send_timeout 600s;
+}
+
+location / {
+    proxy_pass http://127.0.0.1:8000;
+}
+```
+
+---
+
+## 二、GitHub Secrets
+
+| Secret | 说明 |
+|--------|------|
+| `ACR_USERNAME` | 阿里云 ACR 登录用户名 |
+| `ACR_PASSWORD` | ACR 固定密码 |
+| `SSH_HOST` / `SSH_USER` / `SSH_PRIVATE_KEY` | 服务器 SSH |
+| `DEPLOY_PATH` | 部署目录，默认 `/root/workspace/git/freightassistant` |
+
+---
+
+## 三、自动部署（git push 后）
+
+1. GitHub Actions 构建并推送镜像到 ACR
+2. SCP 同步 `docker-compose.yml`、`deploy.sh`
+3. SSH 执行 `./deploy.sh`
+
+---
+
+## 四、常用命令
+
+```bash
+cd /root/workspace/git/freightassistant
+
+docker compose ps
+docker compose logs -f app
+curl http://127.0.0.1:8000/health
+
+IMAGE_TAG=latest ./deploy.sh
+IMAGE_TAG=<git-sha> ./deploy.sh   # 回滚
+```
+
+---
+
+## 五、本地开发
+
+仓库根目录使用 `docker-compose.yml`（本地 build）：
+
+```bash
+docker compose up -d --build
+```
+
+访问 http://localhost:8000/

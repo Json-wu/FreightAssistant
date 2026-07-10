@@ -1,0 +1,30 @@
+{
+  "countries": {
+    "美国": {
+      "unit_price": 50,
+      "aliases": ["美国", "USA", "US", "United States", "美利坚"]
+    },
+    "德国": {
+      "unit_price": 55,
+      "aliases": ["德国", "Germany", "DE", "德意志"]
+    },
+    "英国": {
+      "unit_price": 52,
+      "aliases": ["英国", "UK", "United Kingdom", "GB", "英格兰"]
+    },
+    "日本": {
+      "unit_price": 48,
+      "aliases": ["日本", "Japan", "JP"]
+    },
+    "澳大利亚": {
+      "unit_price": 58,
+      "aliases": ["澳大利亚", "Australia", "AU", "澳洲"]
+    },
+    "default": {
+      "unit_price": 50,
+      "aliases": []
+    }
+  },
+  "fuel_surcharge_rate": 0.1,
+  "currency": "CNY"
+}
