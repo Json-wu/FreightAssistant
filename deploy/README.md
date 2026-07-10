@@ -12,6 +12,8 @@ git push
 
 服务器**不需要 git**，只需目录 `/root/workspace/git/freightassistant/` 下放配置文件 + `.env` + `data/`。
 
+首次启动时，容器 entrypoint 会自动从镜像复制默认价目文件（`rates_config.json` 等）到 `./data/`（若尚不存在）。
+
 ## 服务器目录结构
 
 ```
