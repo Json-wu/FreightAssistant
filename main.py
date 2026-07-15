@@ -9,7 +9,12 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from schemas.chat import ChatRequest, ChatResponse
-from schemas.chat_session import ChatSessionClearResponse, ChatSessionResponse
+from schemas.chat_session import (
+    ChatMessageMutationResponse,
+    ChatSessionClearResponse,
+    ChatSessionResponse,
+    MessageFeedbackRequest,
+)
 from schemas.logistics import (
     LogisticsIntent,
     LogisticsIntentRequest,
@@ -108,8 +113,10 @@ def create_app() -> FastAPI:
             history=request.history,
             previous_intent=request.previous_intent,
         )
+        user_message_id: str | None = None
+        assistant_message_id: str | None = None
         if request.client_id:
-            chat_session_service.append_exchange(
+            _, user_message_id, assistant_message_id = chat_session_service.append_exchange(
                 request.client_id,
                 user_message=request.text,
                 assistant_message=result.message,
@@ -131,6 +138,8 @@ def create_app() -> FastAPI:
             quote_footer=result.quote_footer,
             quote_option_messages=result.quote_option_messages,
             thinking_steps=result.thinking_steps,
+            user_message_id=user_message_id,
+            assistant_message_id=assistant_message_id,
         )
 
     @app.get(
@@ -151,6 +160,28 @@ def create_app() -> FastAPI:
         chat_session_service: ChatSessionService = app.state.chat_session_service
         chat_session_service.clear_session(client_id)
         return ChatSessionClearResponse()
+
+    @app.delete(
+        "/api/v1/chat/session/{client_id}/messages/{message_id}",
+        response_model=ChatMessageMutationResponse,
+        tags=["chat"],
+    )
+    async def delete_chat_message(client_id: str, message_id: str) -> ChatMessageMutationResponse:
+        chat_session_service: ChatSessionService = app.state.chat_session_service
+        return chat_session_service.delete_message(client_id, message_id)
+
+    @app.patch(
+        "/api/v1/chat/session/{client_id}/messages/{message_id}/feedback",
+        response_model=ChatMessageMutationResponse,
+        tags=["chat"],
+    )
+    async def set_chat_message_feedback(
+        client_id: str,
+        message_id: str,
+        body: MessageFeedbackRequest,
+    ) -> ChatMessageMutationResponse:
+        chat_session_service: ChatSessionService = app.state.chat_session_service
+        return chat_session_service.set_message_feedback(client_id, message_id, body.feedback)
 
     @app.post(
         "/api/v1/logistics/intent",

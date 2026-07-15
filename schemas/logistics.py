@@ -240,6 +240,8 @@ class QuoteApiResponse(BaseModel):
         default_factory=list,
         description="AI 解析与计费思考过程",
     )
+    user_message_id: str | None = Field(default=None, description="本轮用户消息 ID")
+    assistant_message_id: str | None = Field(default=None, description="本轮 AI 回复消息 ID")
 
 
 class FollowUpMessage(BaseModel):

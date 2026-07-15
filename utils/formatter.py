@@ -280,15 +280,9 @@ def _format_quote_intro(
 
 
 def _format_quote_footer(*, is_remote: bool) -> str:
-    footer_note = "以上报价含燃油及常规附加费说明；特殊报关、保险等另计。"
     if is_remote:
-        footer_note = "以上报价含燃油及常规附加费；偏远派送附加费见②派送费。"
-    return "\n".join(
-        [
-            footer_note,
-            "如需锁定舱位、确认运输方式或是否需要派送，请回复确认。",
-        ]
-    )
+        return "以上报价含燃油及常规附加费；偏远派送附加费见②派送费。"
+    return "以上报价含燃油及常规附加费说明；特殊报关、保险等另计。"
 
 
 def build_quote_message_bundle(

@@ -112,6 +112,23 @@
       flex-shrink: 0;
     }
 
+    .header-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+      padding-right: 16px;
+    }
+
+    .header-tagline {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     .status-dot {
       width: 8px;
       height: 8px;
@@ -203,6 +220,70 @@
     }
 
     .msg.user .msg-label { text-align: right; }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      margin-top: 2px;
+    }
+
+    .msg.user .msg-footer {
+      flex-direction: row-reverse;
+    }
+
+    .msg-time {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .msg-icon-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .msg-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .msg-icon-btn:hover {
+      color: var(--text);
+      background: color-mix(in srgb, var(--border) 70%, transparent);
+    }
+
+    .msg-icon-btn.active-like {
+      color: #16a34a;
+    }
+
+    .msg-icon-btn.active-dislike {
+      color: #dc2626;
+    }
+
+    .msg-icon-btn.delete-btn:hover {
+      color: #dc2626;
+    }
 
     .bubble {
       padding: 12px 16px;
@@ -755,7 +836,10 @@
 <body>
   <div class="app">
     <header>
-      <h1><img class="logo" src="/static/favico.ico" alt="FreightAssistant" width="32" height="32" /> FreightAssistant</h1>
+      <div class="header-brand">
+        <h1><img class="logo" src="/static/favico.ico" alt="FreightAssistant" width="32" height="32" /> FreightAssistant</h1>
+        <p class="header-tagline">——智能物流询价系统，中国大陆至印度专线，采用最新的 LLM 技术，可全天候自动响应跨境海运和空运价格查询。</p>
+      </div>
       <div class="header-actions">
         <button class="icon-btn" id="clearChatBtn" type="button" title="清空聊天记录" aria-label="清空聊天记录">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -981,6 +1065,9 @@
         data.messages.forEach((msg) => {
           chatHistory.push({ role: msg.role, content: msg.content });
           const el = appendMessage(msg.role, msg.content, {
+            messageId: msg.id,
+            createdAt: msg.created_at,
+            feedback: msg.feedback,
             quoteOptions: msg.quote_options,
             primary: msg.quote,
             needsDelivery: msg.quote?.needs_delivery ?? data.last_intent?.needs_delivery,
@@ -1029,6 +1116,145 @@
     }
 
     checkHealth();
+
+    function formatMessageTime(value) {
+      const date = value ? new Date(value) : new Date();
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleString("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    }
+
+    function createMsgIconButton(label, className, pathD) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `msg-icon-btn ${className || ""}`.trim();
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+      btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pathD}"/></svg>`;
+      return btn;
+    }
+
+    function updateFeedbackButtons(wrap, feedback) {
+      wrap._feedback = feedback || null;
+      wrap._likeBtn?.classList.toggle("active-like", feedback === "like");
+      wrap._dislikeBtn?.classList.toggle("active-dislike", feedback === "dislike");
+    }
+
+    async function deleteMessage(wrap) {
+      if (!wrap || loading) return;
+      if (!window.confirm("确定删除这条消息？")) return;
+
+      const messageId = wrap.dataset.messageId;
+      if (messageId) {
+        try {
+          const res = await fetch(
+            `/api/v1/chat/session/${clientId}/messages/${messageId}`,
+            { method: "DELETE" },
+          );
+          if (!res.ok) throw new Error("delete failed");
+          const data = await res.json();
+          lastIntent = data.last_intent ?? null;
+        } catch {
+          window.alert("删除失败，请稍后重试。");
+          return;
+        }
+      }
+
+      const allMsgs = [...messagesEl.querySelectorAll(".msg:not(#typingIndicator)")];
+      const idx = allMsgs.indexOf(wrap);
+      if (selectedMessageEl === wrap) clearMessageThinkingSelection();
+      wrap.remove();
+      if (idx >= 0 && idx < chatHistory.length) {
+        chatHistory.splice(idx, 1);
+      }
+      if (!messagesEl.querySelector(".msg.assistant")) {
+        lastIntent = null;
+      }
+      renderThinkingSteps([]);
+    }
+
+    async function setMessageFeedback(wrap, feedback) {
+      const messageId = wrap?.dataset.messageId;
+      if (!messageId) {
+        updateFeedbackButtons(wrap, feedback);
+        return;
+      }
+      const nextFeedback = wrap._feedback === feedback ? null : feedback;
+      try {
+        const res = await fetch(
+          `/api/v1/chat/session/${clientId}/messages/${messageId}/feedback`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ feedback: nextFeedback }),
+          },
+        );
+        if (!res.ok) throw new Error("feedback failed");
+        const data = await res.json();
+        updateFeedbackButtons(wrap, data.feedback ?? null);
+      } catch {
+        window.alert("评价保存失败，请稍后重试。");
+      }
+    }
+
+    function buildMessageFooter(wrap, role, extras = {}) {
+      const footer = document.createElement("div");
+      footer.className = "msg-footer";
+
+      const timeEl = document.createElement("span");
+      timeEl.className = "msg-time";
+      timeEl.textContent = formatMessageTime(extras.createdAt);
+      footer.appendChild(timeEl);
+
+      const actions = document.createElement("div");
+      actions.className = "msg-actions";
+
+      const deleteBtn = createMsgIconButton(
+        "删除",
+        "delete-btn",
+        "M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM7 9h2v9H7V9zm-1 11h10a2 2 0 0 0 2-2V9H6v9a2 2 0 0 0 2 2z",
+      );
+      deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteMessage(wrap);
+      });
+      actions.appendChild(deleteBtn);
+
+      if (role === "assistant") {
+        const likeBtn = createMsgIconButton(
+          "点赞",
+          "like-btn",
+          "M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z",
+        );
+        const dislikeBtn = createMsgIconButton(
+          "点踩",
+          "dislike-btn",
+          "M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23 16.41 16.41c.37-.36.59-.86.59-1.41V6c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z",
+        );
+        likeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setMessageFeedback(wrap, "like");
+        });
+        dislikeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setMessageFeedback(wrap, "dislike");
+        });
+        wrap._likeBtn = likeBtn;
+        wrap._dislikeBtn = dislikeBtn;
+        actions.appendChild(likeBtn);
+        actions.appendChild(dislikeBtn);
+        updateFeedbackButtons(wrap, extras.feedback);
+      }
+
+      footer.appendChild(actions);
+      return footer;
+    }
 
     function transportLabel(t) {
       return t === "sea" ? "海运" : "空运";
@@ -1107,6 +1333,11 @@
       if (welcomeEl) welcomeEl.remove();
       const wrap = document.createElement("div");
       wrap.className = `msg ${role}`;
+      wrap.dataset.role = role;
+      if (extras.messageId) {
+        wrap.dataset.messageId = extras.messageId;
+      }
+
       const label = document.createElement("div");
       label.className = "msg-label";
       label.textContent = role === "user" ? "您" : "FreightAssistant";
@@ -1129,7 +1360,7 @@
         label.appendChild(hint);
 
         wrap.addEventListener("click", (e) => {
-          if (e.target.closest(".quote-tab")) return;
+          if (e.target.closest(".quote-tab") || e.target.closest(".msg-footer")) return;
           selectMessageThinking(wrap, wrap._thinkLabel);
         });
       }
@@ -1145,6 +1376,7 @@
 
       wrap.appendChild(label);
       wrap.appendChild(bubble);
+      wrap.appendChild(buildMessageFooter(wrap, role, extras));
 
       messagesEl.appendChild(wrap);
       messagesEl.scrollTop = messagesEl.scrollHeight;
@@ -1220,7 +1452,7 @@
 
       loading = true;
       sendBtn.disabled = true;
-      appendMessage("user", trimmed);
+      const userMsgEl = appendMessage("user", trimmed, { messageId: crypto.randomUUID() });
       inputEl.value = "";
       appendTyping();
       clearMessageThinkingSelection();
@@ -1247,13 +1479,21 @@
         removeTyping();
 
         if (!res.ok) {
-          appendMessage("assistant", data.detail || "请求失败，请稍后重试。");
+          appendMessage("assistant", data.detail || "请求失败，请稍后重试。", {
+            messageId: crypto.randomUUID(),
+          });
           renderThinkingSteps([]);
           chatHistory.pop();
+          userMsgEl.remove();
           return;
         }
 
+        if (data.user_message_id) {
+          userMsgEl.dataset.messageId = data.user_message_id;
+        }
+
         const msgEl = appendMessage("assistant", data.message, {
+          messageId: data.assistant_message_id || crypto.randomUUID(),
           quoteOptions: data.quote_options,
           primary: data.quote,
           needsDelivery: data.intent?.needs_delivery,
@@ -1272,8 +1512,11 @@
       } catch (err) {
         removeTyping();
         renderThinkingSteps([]);
-        appendMessage("assistant", "网络错误，请确认后端服务已启动。");
+        appendMessage("assistant", "网络错误，请确认后端服务已启动。", {
+          messageId: crypto.randomUUID(),
+        });
         chatHistory.pop();
+        userMsgEl.remove();
       } finally {
         loading = false;
         sendBtn.disabled = false;
