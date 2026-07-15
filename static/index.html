@@ -71,6 +71,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
@@ -83,17 +88,21 @@
       display: grid;
       grid-template-rows: auto 1fr;
       height: 100vh;
+      max-width: 100vw;
+      overflow-x: hidden;
     }
 
     header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
+      gap: 10px 16px;
       padding: 14px 24px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
       z-index: 10;
+      max-width: 100%;
     }
 
     header h1 {
@@ -102,6 +111,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+      margin: 0;
     }
 
     header h1 img.logo {
@@ -112,21 +123,47 @@
       flex-shrink: 0;
     }
 
-    .header-brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-      min-width: 0;
-      flex: 1;
-      padding-right: 16px;
-    }
-
     .header-tagline {
+      flex: 1;
+      min-width: 0;
       font-size: 0.72rem;
       font-weight: 400;
       color: var(--muted);
       line-height: 1.45;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .health-indicator {
+      cursor: default;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      min-height: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      flex-shrink: 0;
+    }
+
+    .health-indicator .status-dot {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    .health-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -147,16 +184,20 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      min-width: 0;
       border-right: 1px solid var(--border);
+      overflow-x: hidden;
     }
 
     .messages {
       flex: 1;
       overflow-y: auto;
+      overflow-x: hidden;
       padding: 24px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      max-width: 100%;
     }
 
     .welcome {
@@ -291,7 +332,9 @@
       line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
+      overflow-wrap: anywhere;
       font-size: 0.92rem;
+      max-width: 100%;
     }
 
     .msg.user .bubble {
@@ -540,6 +583,11 @@
       overflow: hidden;
     }
 
+    .think-panel .step {
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
     .step-head {
       padding: 10px 12px;
       cursor: pointer;
@@ -591,6 +639,26 @@
 
     .step.open .step-detail { display: block; }
 
+    .think-panel .step.open .step-detail {
+      max-height: none;
+      overflow: visible;
+    }
+
+    .think-panel .step-detail pre {
+      background: var(--think-pre-bg);
+      border: 1px solid var(--think-border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.68rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      overflow-y: visible;
+      color: var(--think-pre-text);
+      max-height: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .step-detail pre {
       background: var(--think-pre-bg);
       border: 1px solid var(--think-border);
@@ -627,27 +695,289 @@
     }
 
     @media (max-width: 900px) {
-      .main { grid-template-columns: 1fr; }
+      .main { grid-template-columns: 1fr; min-width: 0; }
       .think-panel { display: none; }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 10px 12px;
+      }
+
+      header h1 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 1rem;
+      }
+
+      header h1 img.logo {
+        width: 28px;
+        height: 28px;
+      }
+
+      .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 6px;
+      }
+
+      .header-tagline {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex: none;
+        font-size: 0.68rem;
+        line-height: 1.5;
+      }
+
+      .health-text {
+        display: none;
+      }
+
+      .health-indicator {
+        width: 34px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .messages {
+        padding: 12px 10px;
+      }
+
+      .msg {
+        max-width: 80%;
+      }
+
+      .msg-thinking,
+      .quote-detail,
+      .quote-intro,
+      .quote-footer {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .bubble {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+      }
+
+      .welcome {
+        max-width: 100%;
+      }
+
+      .chip {
+        max-width: 100%;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .input-area {
+        padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+        max-width: 100%;
+      }
+
+      .input-row {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      textarea {
+        min-width: 0;
+      }
+
+      button.send {
+        padding: 12px 14px;
+        flex-shrink: 0;
+      }
+
+      .msg.assistant.clickable-think .think-hint {
+        display: none;
+      }
     }
 
-    .header-actions {
+    /* Inline thinking (mobile only) */
+    .msg-thinking {
+      display: none;
+    }
+
+    .msg.thinking-only .bubble,
+    .msg.thinking-only .msg-footer {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .msg-thinking {
+        display: block;
+        margin-bottom: 6px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        overflow: visible;
+      }
+
+      .msg-thinking.collapsed {
+        overflow: hidden;
+      }
+
+      .msg-thinking.active .msg-thinking-toggle {
+        display: none;
+      }
+
+      .msg-thinking.active .msg-thinking-body,
+      .msg-thinking:not(.collapsed) .msg-thinking-body {
+        display: flex !important;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .msg-thinking-body {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--think-bg);
+      }
+
+      .msg-thinking .step {
+        flex-shrink: 0;
+      }
+
+      .msg-thinking .step.open .step-detail {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .msg-thinking .step-detail pre {
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+
+    .msg-thinking-toggle {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      padding: 8px 10px;
+      border: none;
+      background: var(--primary-soft);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .msg-thinking-toggle:hover {
+      filter: brightness(0.98);
+    }
+
+    .msg-thinking-icon {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .msg-thinking-summary {
+      flex: 1;
+      min-width: 0;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .msg-thinking-chevron {
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .msg-thinking:not(.collapsed) .msg-thinking-chevron {
+      transform: rotate(180deg);
+    }
+
+    .msg-thinking.active .msg-thinking-summary {
+      color: var(--primary);
+    }
+
+    .msg-thinking.active .msg-thinking-icon::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-left: 4px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 1.2s infinite;
+      vertical-align: middle;
+    }
+
+    .msg-thinking-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--think-bg);
+    }
+
+    .msg-thinking.collapsed .msg-thinking-body {
+      display: none;
+    }
+
+    .msg-thinking .step {
+      background: var(--think-surface);
+      border-color: var(--think-border);
+    }
+
+    .msg-thinking .step-title {
+      color: var(--think-text);
+    }
+
+    .msg-thinking .step-summary,
+    .msg-thinking .step-meta {
+      color: var(--think-muted);
+    }
+
+    .msg-thinking-empty {
+      color: var(--think-muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 12px 8px;
     }
 
     .settings-btn {
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--muted);
       border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      display: grid;
+      place-items: center;
       cursor: pointer;
     }
 
-    .settings-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .settings-btn .settings-icon {
+      display: block;
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .settings-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
 
     .icon-btn {
       border: 1px solid var(--border);
@@ -662,9 +992,20 @@
       padding: 0;
     }
 
-    .icon-btn:hover {
-      border-color: var(--danger);
+    #clearChatBtn {
       color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    #clearChatBtn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
       background: var(--danger-hover-bg);
     }
 
@@ -672,6 +1013,11 @@
       width: 16px;
       height: 16px;
       fill: currentColor;
+    }
+
+    #clearChatBtn .clear-icon {
+      width: 18px;
+      height: 18px;
     }
 
     .settings-modal {
@@ -836,20 +1182,22 @@
 <body>
   <div class="app">
     <header>
-      <div class="header-brand">
-        <h1><img class="logo" src="/static/favico.ico" alt="FreightAssistant" width="32" height="32" /> FreightAssistant</h1>
-        <p class="header-tagline">——智能物流询价系统，中国大陆至印度专线，采用最新的 LLM 技术，可全天候自动响应跨境海运和空运价格查询。</p>
-      </div>
+      <h1><img class="logo" src="/static/favico.ico" alt="FreightAssistant" width="32" height="32" /> FreightAssistant</h1>
+      <p class="header-tagline">——智能物流询价系统，中国大陆至印度专线，采用最新的 LLM 技术，可全天候自动响应跨境海运和空运价格查询。</p>
       <div class="header-actions">
-        <button class="icon-btn" id="clearChatBtn" type="button" title="清空聊天记录" aria-label="清空聊天记录">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM7 9h2v9H7V9zm-1 11h10a2 2 0 0 0 2-2V9H6v9a2 2 0 0 0 2 2z"/>
+        <button class="icon-btn" id="clearChatBtn" type="button" title="清理聊天记录" aria-label="清理聊天记录">
+          <svg class="clear-icon" viewBox="0 0 1024 1024" aria-hidden="true">
+            <path d="M872.91642 568.690054a116.459544 116.459544 0 0 0-54.660269-71.101616l-112.565541-64.900056 144.510791-252.389105A120.49777 120.49777 0 0 0 775.566337 3.554792a108.599426 108.599426 0 0 0-29.709803-3.533447A120.49777 120.49777 0 0 0 641.800111 60.089952L496.279764 311.397389l-112.853985-64.900055a117.829657 117.829657 0 0 0-160.44736 43.266704L45.801267 596.236522a117.541212 117.541212 0 0 0 43.266704 160.44736l434.830373 251.018993a117.541212 117.541212 0 0 0 160.447359-43.266704l177.249263-306.905152a116.603767 116.603767 0 0 0 11.321454-88.840965zM309.295493 290.413038a59.059051 59.059051 0 0 1 45.285817 5.841005l137.660229 79.32229a28.844469 28.844469 0 0 0 39.3727-10.528231L692.277932 89.006532a62.376165 62.376165 0 0 1 85.091184-22.859242A62.520387 62.520387 0 0 1 800.444692 151.454808L655.717568 403.843913l-14.422235 25.022577a28.844469 28.844469 0 0 0 10.528231 39.300589l137.660229 79.322291a60.140718 60.140718 0 0 1 21.633352 81.701958l-27.69069 47.95393L245.18866 366.057659l27.690691-47.95393a59.275384 59.275384 0 0 1 36.416142-27.690691z m324.500278 645.467109a59.852274 59.852274 0 0 1-81.629848 21.633352l-94.249303-54.299714a26.681134 26.681134 0 0 0 1.514335-2.379668l67.496058-116.8201a29.926137 29.926137 0 0 0-8.437007-40.021701 28.844469 28.844469 0 0 0-40.670702 9.735008l-68.289281 118.262324a20.407462 20.407462 0 0 0-1.153778 2.596002L261.77423 789.927133a26.104245 26.104245 0 0 0 1.874891-2.740225l67.496057-116.964322a29.205025 29.205025 0 0 0-5.264115-36.560365 28.844469 28.844469 0 0 0-44.27626 7.211117l-67.928725 117.685435a28.051246 28.051246 0 0 0-1.370113 3.028669L117.623995 706.710839a59.780162 59.780162 0 0 1-21.633351-81.629847L216.344191 416.030701l538.382017 310.871267z"/>
           </svg>
         </button>
-        <button class="settings-btn" id="settingsBtn" type="button">⚙ 价目设置</button>
-        <div style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:6px;">
+        <button class="settings-btn" id="settingsBtn" type="button" title="价目设置" aria-label="价目设置">
+          <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96a7.035 7.035 0 0 0-1.63-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.22-1.14.54-1.63.94l-2.39-.96a.488.488 0 0 0-.59.22L2.74 8.87a.489.489 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.49.4 1.04.73 1.63.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.22 1.14-.54 1.63-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.489.489 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+        <div class="health-indicator" id="healthIndicator" title="连接中…" aria-label="连接中…">
           <span class="status-dot" id="healthDot"></span>
-          <span id="healthText">连接中…</span>
+          <span class="health-text" id="healthText">连接中…</span>
         </div>
       </div>
     </header>
@@ -868,7 +1216,7 @@
         </div>
         <div class="input-area">
           <div class="input-row">
-            <textarea id="input" rows="1" placeholder="输入询价描述，Enter 发送，Shift+Enter 换行…"></textarea>
+            <textarea id="input" rows="1" placeholder="输入询价描述，Enter 发送，Shift+Enter 换行…" data-placeholder-mobile="请输入询价描述" data-placeholder-desktop="输入询价描述，Enter 发送，Shift+Enter 换行…"></textarea>
             <button class="send" id="sendBtn" type="button">发送</button>
           </div>
         </div>
@@ -1011,17 +1359,254 @@
     const welcomeEl = document.getElementById("welcome");
     const healthDot = document.getElementById("healthDot");
     const healthText = document.getElementById("healthText");
+    const healthIndicator = document.getElementById("healthIndicator");
     const clearChatBtn = document.getElementById("clearChatBtn");
 
     const CLIENT_ID_KEY = "logistics_client_id";
+    const MOBILE_MQ = window.matchMedia("(max-width: 900px)");
     let loading = false;
     const chatHistory = [];
     let lastIntent = null;
     let selectedMessageEl = null;
     let assistantMessageIndex = 0;
+    let liveThinkingSteps = [];
+    let liveThinkingActive = false;
+
+    function isMobileView() {
+      return MOBILE_MQ.matches;
+    }
+
+    function thinkingSummaryText(steps, active = false) {
+      if (active && !steps?.length) return "思考中…";
+      if (!steps?.length) return "暂无思考过程";
+      const last = steps[steps.length - 1];
+      const summary = last.summary ? `：${last.summary}` : "";
+      return `思考过程 · ${steps.length} 步 · ${last.title}${summary}`;
+    }
+
+    function buildStepElement(step) {
+      const el = document.createElement("div");
+      el.className = `step ${step.status || "done"}`;
+      const detailStr = step.detail != null
+        ? (typeof step.detail === "string" ? step.detail : JSON.stringify(step.detail, null, 2))
+        : "";
+      el.innerHTML = `
+        <div class="step-head">
+          <div class="step-num">${step.step}</div>
+          <div class="step-body-wrap">
+            <div class="step-title">${escapeHtml(step.title)}</div>
+            <div class="step-summary">${escapeHtml(step.summary)}</div>
+            ${step.duration_ms != null ? `<div class="step-meta">${step.duration_ms} ms</div>` : ""}
+          </div>
+        </div>
+        ${detailStr ? `<div class="step-detail"><pre>${escapeHtml(detailStr)}</pre></div>` : ""}
+      `;
+      el.querySelector(".step-head").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const opening = !el.classList.contains("open");
+        el.classList.toggle("open");
+        if (opening) {
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          });
+        }
+      });
+      return el;
+    }
+
+    function fillThinkingStepsContainer(container, steps, active = false) {
+      container.innerHTML = "";
+      if (!steps?.length) {
+        container.innerHTML = `<div class="msg-thinking-empty">${active ? "处理中…" : "暂无步骤"}</div>`;
+        return;
+      }
+      steps.forEach((step) => container.appendChild(buildStepElement(step)));
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeInlineThinking(wrap) {
+      wrap?.querySelector(":scope > .msg-thinking")?.remove();
+      if (wrap) wrap._inlineThinkingEl = null;
+      wrap?.classList.remove("thinking-only");
+    }
+
+    function setupDesktopThinkingInteraction(wrap) {
+      if (!wrap?._thinkingSteps?.length || wrap._thinkDesktopEnabled) return;
+
+      wrap.classList.add("clickable-think");
+      wrap.title = "点击查看本条回复的思考过程";
+
+      const label = wrap.querySelector(".msg-label");
+      if (label && !label.querySelector(".think-hint")) {
+        const hint = document.createElement("span");
+        hint.className = "think-hint";
+        hint.textContent = "· 思考过程";
+        label.appendChild(hint);
+      }
+
+      wrap._thinkClickHandler = (e) => {
+        if (e.target.closest(".quote-tab") || e.target.closest(".msg-footer")) return;
+        selectMessageThinking(wrap, wrap._thinkLabel);
+      };
+      wrap.addEventListener("click", wrap._thinkClickHandler);
+      wrap._thinkDesktopEnabled = true;
+    }
+
+    function teardownDesktopThinkingInteraction(wrap) {
+      if (!wrap) return;
+      wrap.classList.remove("clickable-think", "think-selected");
+      wrap.removeAttribute("title");
+      wrap.querySelector(".think-hint")?.remove();
+      if (wrap._thinkClickHandler) {
+        wrap.removeEventListener("click", wrap._thinkClickHandler);
+        wrap._thinkClickHandler = null;
+      }
+      wrap._thinkDesktopEnabled = false;
+      if (selectedMessageEl === wrap) {
+        selectedMessageEl = null;
+      }
+    }
+
+    function adaptTypingIndicatorLayout() {
+      const typing = document.getElementById("typingIndicator");
+      if (!typing) return;
+
+      if (isMobileView()) {
+        typing.classList.add("thinking-only");
+        typing.querySelector(".bubble")?.remove();
+        if (!typing.querySelector(".msg-label")) {
+          typing.innerHTML = `<div class="msg-label">FreightAssistant</div>`;
+        }
+        mountInlineThinking(typing, liveThinkingSteps, {
+          active: liveThinkingActive || loading,
+          collapsed: false,
+        });
+        return;
+      }
+
+      typing.classList.remove("thinking-only");
+      removeInlineThinking(typing);
+      if (!typing.querySelector(".bubble")) {
+        const label = typing.querySelector(".msg-label");
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+        if (label) {
+          label.insertAdjacentElement("afterend", bubble);
+        } else {
+          typing.innerHTML = `
+            <div class="msg-label">FreightAssistant</div>
+            <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+          `;
+        }
+      }
+    }
+
+    function adaptInputPlaceholder() {
+      if (!inputEl) return;
+      inputEl.placeholder = isMobileView()
+        ? (inputEl.dataset.placeholderMobile || "请输入询价描述")
+        : (inputEl.dataset.placeholderDesktop || inputEl.placeholder);
+    }
+
+    function adaptAllThinkingLayouts() {
+      const assistantMsgs = messagesEl.querySelectorAll(
+        ".msg.assistant:not(#typingIndicator)",
+      );
+
+      assistantMsgs.forEach((wrap) => {
+        if (!wrap._thinkingSteps?.length) return;
+
+        if (isMobileView()) {
+          teardownDesktopThinkingInteraction(wrap);
+          mountInlineThinking(wrap, wrap._thinkingSteps, {
+            active: false,
+            collapsed: true,
+          });
+        } else {
+          removeInlineThinking(wrap);
+          setupDesktopThinkingInteraction(wrap);
+        }
+      });
+
+      adaptTypingIndicatorLayout();
+
+      if (isMobileView()) {
+        thinkHeader.classList.remove("active");
+        thinkHeaderSubtitle.textContent = "";
+        return;
+      }
+
+      const selected =
+        selectedMessageEl?._thinkingSteps?.length
+          ? selectedMessageEl
+          : [...assistantMsgs].reverse().find((msg) => msg._thinkingSteps?.length);
+
+      if (selected) {
+        selectMessageThinking(selected, selected._thinkLabel || "");
+      } else if (liveThinkingActive) {
+        renderThinkingSteps(liveThinkingSteps, true);
+      } else {
+        renderThinkingSteps(liveThinkingSteps, false);
+      }
+    }
+
+    function insertThinkingBlock(wrap, block) {
+      const bubble = wrap.querySelector(".bubble");
+      const label = wrap.querySelector(".msg-label");
+      if (bubble) {
+        wrap.insertBefore(block, bubble);
+      } else if (label) {
+        label.insertAdjacentElement("afterend", block);
+      } else {
+        wrap.prepend(block);
+      }
+    }
+
+    function mountInlineThinking(wrap, steps, { active = false, collapsed = true } = {}) {
+      if (!wrap) return null;
+
+      let block = wrap.querySelector(":scope > .msg-thinking");
+      if (!block) {
+        block = document.createElement("div");
+        block.className = "msg-thinking";
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "msg-thinking-toggle";
+        toggle.innerHTML = `
+          <span class="msg-thinking-icon" aria-hidden="true">💭</span>
+          <span class="msg-thinking-summary"></span>
+          <span class="msg-thinking-chevron" aria-hidden="true">▼</span>
+        `;
+        toggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (block.classList.contains("active")) return;
+          block.classList.toggle("collapsed");
+        });
+        const body = document.createElement("div");
+        body.className = "msg-thinking-body";
+        block.appendChild(toggle);
+        block.appendChild(body);
+        insertThinkingBlock(wrap, block);
+      }
+
+      block.classList.toggle("active", active);
+      block.classList.toggle("collapsed", collapsed && !active);
+      block.querySelector(".msg-thinking-summary").textContent = thinkingSummaryText(steps, active);
+      fillThinkingStepsContainer(block.querySelector(".msg-thinking-body"), steps, active);
+      wrap._inlineThinkingEl = block;
+      return block;
+    }
+
+    function syncMobilePendingThinking(steps, active = false) {
+      const typing = document.getElementById("typingIndicator");
+      if (!typing) return;
+      typing.classList.add("thinking-only");
+      mountInlineThinking(typing, steps, { active, collapsed: false });
+    }
 
     function selectMessageThinking(wrap, label = "") {
-      if (!wrap?._thinkingSteps?.length) return;
+      if (!wrap?._thinkingSteps?.length || isMobileView()) return;
       if (selectedMessageEl && selectedMessageEl !== wrap) {
         selectedMessageEl.classList.remove("think-selected");
       }
@@ -1080,9 +1665,9 @@
             lastThinkableEl = el;
           }
         });
-        if (lastThinkableEl) {
+        if (lastThinkableEl && !isMobileView()) {
           selectMessageThinking(lastThinkableEl, lastThinkableEl._thinkLabel);
-        } else {
+        } else if (!isMobileView()) {
           renderThinkingSteps(data.last_thinking_steps || []);
         }
       } catch {
@@ -1107,10 +1692,14 @@
         const res = await fetch("/health");
         if (res.ok) {
           healthText.textContent = "服务正常";
+          healthIndicator?.setAttribute("title", "服务正常");
+          healthIndicator?.setAttribute("aria-label", "服务正常");
           healthDot.style.background = "var(--success)";
         } else throw new Error();
       } catch {
         healthText.textContent = "服务离线";
+        healthIndicator?.setAttribute("title", "服务离线");
+        healthIndicator?.setAttribute("aria-label", "服务离线");
         healthDot.style.background = "#ef4444";
       }
     }
@@ -1351,18 +1940,12 @@
           ? `报价 #${assistantMessageIndex}`
           : `回复 #${assistantMessageIndex}`;
         wrap._thinkLabel = thinkLabel;
-        wrap.classList.add("clickable-think");
-        wrap.title = "点击查看本条回复的思考过程";
 
-        const hint = document.createElement("span");
-        hint.className = "think-hint";
-        hint.textContent = "· 思考过程";
-        label.appendChild(hint);
-
-        wrap.addEventListener("click", (e) => {
-          if (e.target.closest(".quote-tab") || e.target.closest(".msg-footer")) return;
-          selectMessageThinking(wrap, wrap._thinkLabel);
-        });
+        if (isMobileView()) {
+          // inline block mounted below after bubble placeholder
+        } else {
+          setupDesktopThinkingInteraction(wrap);
+        }
       }
 
       const bubble = document.createElement("div");
@@ -1375,6 +1958,14 @@
       }
 
       wrap.appendChild(label);
+
+      if (role === "assistant" && thinkingSteps.length && isMobileView()) {
+        mountInlineThinking(wrap, thinkingSteps, {
+          active: false,
+          collapsed: true,
+        });
+      }
+
       wrap.appendChild(bubble);
       wrap.appendChild(buildMessageFooter(wrap, role, extras));
 
@@ -1388,10 +1979,18 @@
       const wrap = document.createElement("div");
       wrap.className = "msg assistant";
       wrap.id = "typingIndicator";
-      wrap.innerHTML = `
-        <div class="msg-label">FreightAssistant</div>
-        <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
-      `;
+
+      if (isMobileView()) {
+        wrap.classList.add("thinking-only");
+        wrap.innerHTML = `<div class="msg-label">FreightAssistant</div>`;
+        mountInlineThinking(wrap, [], { active: true, collapsed: false });
+      } else {
+        wrap.innerHTML = `
+          <div class="msg-label">FreightAssistant</div>
+          <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+        `;
+      }
+
       messagesEl.appendChild(wrap);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
@@ -1401,6 +2000,14 @@
     }
 
     function renderThinkingSteps(steps, active = false, subtitle = "") {
+      liveThinkingSteps = steps || [];
+      liveThinkingActive = active;
+
+      if (isMobileView()) {
+        syncMobilePendingThinking(liveThinkingSteps, active);
+        return;
+      }
+
       thinkHeader.classList.toggle("active", active);
       if (!active && subtitle) {
         thinkHeaderSubtitle.textContent = subtitle ? `· ${subtitle}` : "";
@@ -1415,26 +2022,7 @@
       }
 
       thinkStepsEl.innerHTML = "";
-      steps.forEach((s) => {
-        const el = document.createElement("div");
-        el.className = `step ${s.status || "done"}`;
-        const detailStr = s.detail != null
-          ? (typeof s.detail === "string" ? s.detail : JSON.stringify(s.detail, null, 2))
-          : "";
-        el.innerHTML = `
-          <div class="step-head">
-            <div class="step-num">${s.step}</div>
-            <div class="step-body-wrap">
-              <div class="step-title">${escapeHtml(s.title)}</div>
-              <div class="step-summary">${escapeHtml(s.summary)}</div>
-              ${s.duration_ms != null ? `<div class="step-meta">${s.duration_ms} ms</div>` : ""}
-            </div>
-          </div>
-          ${detailStr ? `<div class="step-detail"><pre>${escapeHtml(detailStr)}</pre></div>` : ""}
-        `;
-        el.querySelector(".step-head").addEventListener("click", () => el.classList.toggle("open"));
-        thinkStepsEl.appendChild(el);
-      });
+      steps.forEach((s) => thinkStepsEl.appendChild(buildStepElement(s)));
       thinkStepsEl.scrollTop = thinkStepsEl.scrollHeight;
     }
 
@@ -1502,9 +2090,9 @@
           quoteOptionMessages: data.quote_option_messages,
           thinkingSteps: data.thinking_steps || [],
         });
-        if (msgEl?._thinkingSteps?.length) {
+        if (msgEl?._thinkingSteps?.length && !isMobileView()) {
           selectMessageThinking(msgEl, msgEl._thinkLabel);
-        } else {
+        } else if (!isMobileView()) {
           renderThinkingSteps(data.thinking_steps || []);
         }
         lastIntent = data.intent || lastIntent;
@@ -1542,7 +2130,12 @@
     });
 
     inputEl.focus();
+    adaptInputPlaceholder();
     loadChatSession();
+    MOBILE_MQ.addEventListener("change", () => {
+      adaptInputPlaceholder();
+      adaptAllThinkingLayouts();
+    });
   </script>
 </body>
 </html>
