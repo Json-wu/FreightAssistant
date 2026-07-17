@@ -1,15 +1,17 @@
 from functools import lru_cache
+from typing import Literal
 
-from instructor import Mode
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+StructuredOutputMethod = Literal["function_calling", "json_mode"]
 
-def instructor_mode_for_model(model: str) -> Mode:
-    """DeepSeek V4 thinking models reject forced tool_choice; use markdown JSON instead."""
+
+def structured_output_method_for_model(model: str) -> StructuredOutputMethod:
+    """DeepSeek thinking models reject forced tool_choice; use JSON mode instead."""
     model_lower = model.lower()
     if "deepseek-v4" in model_lower or "deepseek-reasoner" in model_lower:
-        return Mode.MD_JSON
-    return Mode.TOOLS
+        return "json_mode"
+    return "function_calling"
 
 
 class Settings(BaseSettings):
@@ -28,8 +30,17 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
     openai_timeout: float = 30.0
 
+    langsmith_api_key: str | None = None
+    langsmith_project: str = "freight-assistant"
+    langsmith_tracing: bool = False
+    langsmith_endpoint: str | None = None
+
     host: str = "0.0.0.0"
     port: int = 8000
+
+    @property
+    def langsmith_enabled(self) -> bool:
+        return bool(self.langsmith_api_key and self.langsmith_tracing)
 
 
 @lru_cache

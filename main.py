@@ -30,10 +30,12 @@ from schemas.rates_admin import (
 )
 from services.ai_service import AIService
 from services.chat_session_service import ChatSessionService
+from services.llm_client import LangChainLLMClient
 from services.logistics_service import LogisticsService
 from services.rates_admin_service import RatesAdminService
 from utils.config import Settings, get_settings
 from utils.exception_handlers import register_exception_handlers
+from utils.langsmith_setup import configure_langsmith
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 RATES_CONFIG_PATH = DATA_DIR / "rates_config.json"
@@ -43,13 +45,16 @@ EXCEL_PATH = DATA_DIR / "shipping_rates.xlsx"
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
-    ai_service = AIService(settings)
-    logistics_service = LogisticsService(settings)
+    configure_langsmith(settings)
+    llm_client = LangChainLLMClient(settings)
+    ai_service = AIService(settings, llm_client=llm_client)
+    logistics_service = LogisticsService(settings, llm_client=llm_client)
     rates_admin_service = RatesAdminService(
         config_path=RATES_CONFIG_PATH,
         excel_path=EXCEL_PATH,
     )
     chat_session_service = ChatSessionService()
+    app.state.llm_client = llm_client
     app.state.ai_service = ai_service
     app.state.logistics_service = logistics_service
     app.state.rates_admin_service = rates_admin_service
@@ -57,8 +62,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     yield
 
-    await ai_service.close()
-    await logistics_service.close()
+    await llm_client.close()
 
 
 def create_app() -> FastAPI:

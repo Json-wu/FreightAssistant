@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-import instructor
-from openai import AsyncOpenAI
-
 from schemas.logistics import PostalCodeInference
-from utils.config import instructor_mode_for_model
+from services.llm_client import LangChainLLMClient
+from utils.tracing import TRACE_ANALYZE_LOGISTICS, traceable_step
 
 POSTAL_LOOKUP_SYSTEM_PROMPT = """\
 你是印度物流邮编（PIN Code）查询助手。根据用户描述的目的地，推断用于派送分区与偏远判定的 6 位印度 PIN 码。
@@ -21,15 +19,12 @@ POSTAL_LOOKUP_SYSTEM_PROMPT = """\
 
 
 class PostalLookupService:
-    """使用 LLM（DeepSeek/OpenAI 兼容）推断印度邮编。"""
+    """使用 LangChain OpenAI 兼容接口推断印度邮编。"""
 
-    def __init__(self, openai_client: AsyncOpenAI, model: str) -> None:
-        self._model = model
-        self._client = instructor.from_openai(
-            openai_client,
-            mode=instructor_mode_for_model(model),
-        )
+    def __init__(self, llm_client: LangChainLLMClient) -> None:
+        self._llm = llm_client
 
+    @traceable_step(name=TRACE_ANALYZE_LOGISTICS, run_type="llm")
     async def infer_india_postal_code(
         self,
         destination: str | None,
@@ -52,12 +47,11 @@ class PostalLookupService:
         if context_text:
             user_lines.append(f"用户完整描述:\n{context_text}")
 
-        result: PostalCodeInference = await self._client.chat.completions.create(
-            model=self._model,
+        return await self._llm.ainvoke_structured(
+            response_model=PostalCodeInference,
             messages=[
                 {"role": "system", "content": POSTAL_LOOKUP_SYSTEM_PROMPT},
                 {"role": "user", "content": "\n".join(user_lines)},
             ],
-            response_model=PostalCodeInference,
+            run_name="印度邮编推断",
         )
-        return result

@@ -1,6 +1,4 @@
-import instructor
 import re
-from openai import AsyncOpenAI
 
 from schemas.logistics import (
     ChatTurn,
@@ -11,10 +9,11 @@ from schemas.logistics import (
     ShippingRateOption,
 )
 from schemas.thinking import ThinkingStep, ThinkingStepStatus, step_timer
+from services.llm_client import LangChainLLMClient
 from services.postal_lookup_service import PostalLookupService
 from services.price_engine import ShippingCalculator, calculate_shipping_fee, is_intent_complete, reload_rates_caches
 from services.remote_area_check import RemoteAreaStatus, check_remote_status
-from utils.config import Settings, instructor_mode_for_model
+from utils.config import Settings
 from utils.dimension_parser import apply_route_overrides_from_text, enrich_intent_from_text
 from utils.formatter import build_quote_message_bundle
 from utils.intent_defaults import (
@@ -27,6 +26,13 @@ from utils.intent_defaults import (
     is_india_destination,
 )
 from utils.quote_selector import build_presentation_quotes
+from utils.tracing import (
+    TRACE_AI_THINKING,
+    TRACE_ANALYZE_LOGISTICS,
+    TRACE_PROCESS_LOGIC,
+    record_thinking_steps,
+    traceable_step,
+)
 
 LOGISTICS_SYSTEM_PROMPT = """\
 你是 FreightAssistant，一名跨国物流询价助手。请从用户的自然语言描述中提取结构化询价信息。
@@ -61,20 +67,18 @@ FOLLOW_UP_SYSTEM_PROMPT = """\
 
 
 class LogisticsService:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        llm_client: LangChainLLMClient,
+    ) -> None:
         self._settings = settings
-        self._openai_client = AsyncOpenAI(
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_base_url,
-            timeout=settings.openai_timeout,
-        )
-        self._client = instructor.from_openai(
-            self._openai_client,
-            mode=instructor_mode_for_model(settings.openai_model),
-        )
+        self._llm = llm_client
         self._calculator = ShippingCalculator()
-        self._postal_lookup = PostalLookupService(self._openai_client, settings.openai_model)
+        self._postal_lookup = PostalLookupService(llm_client)
 
+    @traceable_step(name=TRACE_ANALYZE_LOGISTICS, run_type="llm")
     async def _extract_raw_intent(
         self,
         user_message: str,
@@ -88,13 +92,13 @@ class LogisticsService:
             messages.append({"role": turn.role, "content": turn.content})
         messages.append({"role": "user", "content": user_message})
 
-        intent: LogisticsIntent = await self._client.chat.completions.create(
-            model=self._settings.openai_model,
-            messages=messages,
+        return await self._llm.ainvoke_structured(
             response_model=LogisticsIntent,
+            messages=messages,
+            run_name=TRACE_ANALYZE_LOGISTICS,
         )
-        return intent
 
+    @traceable_step(name=TRACE_AI_THINKING, run_type="chain")
     async def _extract_intent_with_trace(
         self,
         user_message: str,
@@ -203,6 +207,7 @@ class LogisticsService:
             )
         )
 
+        record_thinking_steps(steps)
         return intent, steps
 
     async def parse_logistics_intent(
@@ -219,11 +224,12 @@ class LogisticsService:
         )
         return intent
 
+    @traceable_step(name="生成追问话术", run_type="llm")
     async def _generate_follow_up(self, intent: LogisticsIntent) -> tuple[str, ThinkingStep]:
         missing_fields = compute_missing_fields(intent)
         t0 = step_timer()
-        follow_up: FollowUpMessage = await self._client.chat.completions.create(
-            model=self._settings.openai_model,
+        follow_up = await self._llm.ainvoke_structured(
+            response_model=FollowUpMessage,
             messages=[
                 {"role": "system", "content": FOLLOW_UP_SYSTEM_PROMPT},
                 {
@@ -234,7 +240,7 @@ class LogisticsService:
                     ),
                 },
             ],
-            response_model=FollowUpMessage,
+            run_name="生成追问话术",
         )
         follow_step = ThinkingStep(
             step=8,
@@ -437,6 +443,7 @@ class LogisticsService:
             for opt in options
         ]
 
+    @traceable_step(name=TRACE_PROCESS_LOGIC, run_type="chain")
     async def process_quote_request(
         self,
         user_message: str,
@@ -518,6 +525,7 @@ class LogisticsService:
                     detail={"message_preview": bundle.message[:500] + ("…" if len(bundle.message) > 500 else "")},
                 )
             )
+            record_thinking_steps(steps)
             return LogisticsQuoteResponse(
                 status="complete",
                 intent=intent,
@@ -532,6 +540,7 @@ class LogisticsService:
 
         message, follow_step = await self._generate_follow_up(intent)
         steps.append(follow_step)
+        record_thinking_steps(steps)
         return LogisticsQuoteResponse(
             status="incomplete",
             intent=intent,
@@ -542,7 +551,7 @@ class LogisticsService:
         )
 
     async def close(self) -> None:
-        await self._openai_client.close()
+        return None
 
     def reload_calculator(self) -> None:
         reload_rates_caches()

@@ -241,15 +241,32 @@ curl -X POST http://localhost:8000/api/v1/quote \
 | `OPENAI_BASE_URL` | API 地址 | `https://api.openai.com/v1` |
 | `OPENAI_MODEL` | 模型 | `gpt-4o-mini` |
 | `OPENAI_TIMEOUT` | 超时（秒） | `30` |
+| `LANGSMITH_TRACING` | 开启 LangSmith 追踪 | `false` |
+| `LANGSMITH_API_KEY` | LangSmith API Key | （可选） |
+| `LANGSMITH_PROJECT` | LangSmith 项目名 | `freight-assistant` |
 | `DEBUG` | 开启 Swagger 文档 | `false` |
 | `HOST` / `PORT` | 服务监听地址 | `0.0.0.0:8000` |
+
+---
+
+## LangSmith 监控
+
+LLM 调用统一经 **LangChain**（`langchain-openai`）发起，并在 LangSmith 中记录完整询价链路：
+
+| Trace 名称 | 说明 |
+|------------|------|
+| `处理逻辑` | 整条询价流程（`process_quote_request`） |
+| `AI思考过程` | 意图提取后的规则补全、货类匹配、完整性校验 |
+| `分析物流参数` | LLM 结构化提取（意图 / 邮编 / 对话） |
+
+启用方式：在 `.env` 中设置 `LANGSMITH_TRACING=true` 与 `LANGSMITH_API_KEY`，重启服务后在 [LangSmith](https://smith.langchain.com) 查看 Trace。
 
 ---
 
 ## 开发约定
 
 - 全项目使用 **Type Hints** 与 **async/await**
-- LLM 输出必须通过 **Instructor** 结构化，禁止让 AI 直接生成价格
+- LLM 输出通过 **LangChain structured output**（Pydantic）结构化，禁止让 AI 直接生成价格
 - 价格计算逻辑集中在 `services/price_engine.py`，与 AI 层解耦
 - 详见项目根目录 `.cursorrules`
 
@@ -258,3 +275,5 @@ curl -X POST http://localhost:8000/api/v1/quote \
 ## License
 
 FreightAssistant 用于智能物流询价与内部业务场景验证。
+
+#uvicorn main:app --reload

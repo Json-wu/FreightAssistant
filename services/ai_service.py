@@ -1,23 +1,20 @@
-import instructor
-from openai import AsyncOpenAI
-
 from schemas.chat import ChatRequest, ChatResponse, StructuredAnswer
-from utils.config import Settings, instructor_mode_for_model
+from services.llm_client import LangChainLLMClient
+from utils.config import Settings
+from utils.tracing import TRACE_ANALYZE_LOGISTICS, traceable_step
 
 
 class AIService:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        llm_client: LangChainLLMClient,
+    ) -> None:
         self._settings = settings
-        self._openai_client = AsyncOpenAI(
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_base_url,
-            timeout=settings.openai_timeout,
-        )
-        self._client = instructor.from_openai(
-            self._openai_client,
-            mode=instructor_mode_for_model(settings.openai_model),
-        )
+        self._llm = llm_client
 
+    @traceable_step(name="AI 对话", run_type="llm")
     async def chat(self, request: ChatRequest) -> ChatResponse:
         messages: list[dict[str, str]] = []
 
@@ -33,10 +30,10 @@ class AIService:
 
         messages.append({"role": "user", "content": request.message})
 
-        result: StructuredAnswer = await self._client.chat.completions.create(
-            model=self._settings.openai_model,
-            messages=messages,
+        result = await self._llm.ainvoke_structured(
             response_model=StructuredAnswer,
+            messages=messages,
+            run_name=TRACE_ANALYZE_LOGISTICS,
         )
 
         return ChatResponse(
@@ -46,4 +43,4 @@ class AIService:
         )
 
     async def close(self) -> None:
-        await self._openai_client.close()
+        return None
