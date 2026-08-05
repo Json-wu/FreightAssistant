@@ -1,11 +1,12 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+import json
 
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from schemas.chat import ChatRequest, ChatResponse
@@ -142,9 +143,64 @@ def create_app() -> FastAPI:
             quote_footer=result.quote_footer,
             quote_option_messages=result.quote_option_messages,
             thinking_steps=result.thinking_steps,
+            policy_items=result.policy_items,
+            quote_preview=result.quote_preview,
             user_message_id=user_message_id,
             assistant_message_id=assistant_message_id,
         )
+
+    @app.post("/api/v1/quote/stream", tags=["logistics"])
+    async def quote_stream(request: QuoteRequest) -> StreamingResponse:
+        logistics_service: LogisticsService = app.state.logistics_service
+        chat_session_service: ChatSessionService = app.state.chat_session_service
+
+        async def event_generator():
+            try:
+                async for event in logistics_service.stream_quote_request(
+                    request.text,
+                    history=request.history,
+                    previous_intent=request.previous_intent,
+                ):
+                    if event.event == "complete" and event.data and request.client_id:
+                        result = event.data
+                        _, user_message_id, assistant_message_id = chat_session_service.append_exchange(
+                            request.client_id,
+                            user_message=request.text,
+                            assistant_message=result.message,
+                            intent=result.intent,
+                            quote=result.quote,
+                            quote_options=result.quote_options,
+                            quote_intro=result.quote_intro,
+                            quote_footer=result.quote_footer,
+                            quote_option_messages=result.quote_option_messages,
+                            thinking_steps=result.thinking_steps,
+                        )
+                        result.user_message_id = user_message_id
+                        result.assistant_message_id = assistant_message_id
+                        event = event.model_copy(update={"data": result})
+                    yield f"data: {event.model_dump_json()}\n\n"
+            except Exception as exc:
+                error_event = {
+                    "event": "error",
+                    "message": str(exc) or "询价处理失败",
+                }
+                yield f"data: {json.dumps(error_event, ensure_ascii=False)}\n\n"
+
+        return StreamingResponse(
+            event_generator(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    @app.get("/api/v1/policies/search", tags=["policies"])
+    async def search_policies(q: str, category: str | None = None, limit: int = 5) -> dict:
+        logistics_service: LogisticsService = app.state.logistics_service
+        results = logistics_service._policy.search(q, category=category, limit=limit)
+        return {"query": q, "results": [item.model_dump() for item in results]}
 
     @app.get(
         "/api/v1/chat/session/{client_id}",

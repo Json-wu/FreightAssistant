@@ -56,6 +56,7 @@ curl http://127.0.0.1:8000/health
 ## 宿主机 Nginx 参考
 
 ```nginx
+# 询价 Web / API
 location /api/ {
     proxy_pass http://127.0.0.1:8000;
     proxy_read_timeout 600s;
@@ -64,6 +65,36 @@ location /api/ {
 
 location / {
     proxy_pass http://127.0.0.1:8000;
+}
+
+# MCP（streamable-http）
+location = /mcp-health {
+    proxy_pass http://127.0.0.1:8001/health;
+}
+
+location /mcp {
+    proxy_pass http://127.0.0.1:8001;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Authorization $http_authorization;
+    proxy_buffering off;
+    proxy_read_timeout 600s;
+    proxy_send_timeout 600s;
+}
+```
+
+生产 `.env` 务必设置 `MCP_AUTH_TOKEN`。Cursor 远程配置示例：
+
+```json
+{
+  "mcpServers": {
+    "freight-assistant": {
+      "url": "https://你的域名/mcp",
+      "headers": {
+        "Authorization": "Bearer 与服务器 MCP_AUTH_TOKEN 相同"
+      }
+    }
+  }
 }
 ```
 

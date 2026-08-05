@@ -7,7 +7,7 @@ from openai import APIConnectionError, APIStatusError, APITimeoutError, RateLimi
 
 from schemas.logistics import QuoteApiResponse
 
-QUOTE_PATH = "/api/v1/quote"
+QUOTE_PATHS = {"/api/v1/quote", "/api/v1/quote/stream"}
 
 
 def _quote_error_response(message: str, status_code: int) -> JSONResponse:
@@ -26,7 +26,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: APITimeoutError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "AI 服务响应超时，请稍后重试。",
                 status_code=504,
@@ -41,7 +41,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: asyncio.TimeoutError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "AI 服务响应超时，请稍后重试。",
                 status_code=504,
@@ -56,7 +56,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: APIConnectionError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "无法连接 AI 服务，请检查网络或稍后重试。",
                 status_code=503,
@@ -71,7 +71,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: RateLimitError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "AI 服务请求过于频繁，请稍后再试。",
                 status_code=429,
@@ -86,7 +86,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: APIStatusError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "AI 服务暂时不可用，请稍后重试。",
                 status_code=502,
@@ -101,7 +101,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: RequestValidationError,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "请求参数无效，请提供非空的对话文本。",
                 status_code=422,
@@ -113,7 +113,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request: Request,
         exc: Exception,
     ) -> JSONResponse:
-        if request.url.path == QUOTE_PATH:
+        if request.url.path in QUOTE_PATHS:
             return _quote_error_response(
                 "系统处理您的请求时遇到问题，请稍后重试。",
                 status_code=500,

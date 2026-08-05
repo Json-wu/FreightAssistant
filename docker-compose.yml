@@ -22,3 +22,35 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: freight-assistant-mcp
+    env_file:
+      - .env
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8001"
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN:-}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "${MCP_PORT:-8001}:8001"
+    restart: unless-stopped
+    command:
+      [
+        "python",
+        "-m",
+        "freight_mcp.server",
+        "--transport",
+        "streamable-http",
+      ]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

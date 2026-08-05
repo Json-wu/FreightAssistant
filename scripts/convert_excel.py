@@ -5,15 +5,18 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
-from utils.delivery_rates import DEFAULT_DELIVERY_FEE_RATES
-
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from utils.delivery_rates import DEFAULT_DELIVERY_FEE_RATES
 EXCEL_PATH = ROOT / "data" / "shipping_rates.xlsx"
 OUTPUT_PATH = ROOT / "data" / "rates_config.json"
 
@@ -673,6 +676,16 @@ def convert_excel(excel_path: Path = EXCEL_PATH) -> dict[str, Any]:
         channel_codes = parse_channel_codes(df_codes)
 
     oda_prefix_map = parse_oda_prefix_map(excel_path)
+    meta_rules = build_meta_rules()
+
+    from scripts.policy_corpus import build_policy_corpus
+
+    policy_corpus = build_policy_corpus(
+        excel_path,
+        channels=channels,
+        meta_rules=meta_rules,
+        oda_prefix_map=oda_prefix_map,
+    )
 
     config = {
         "meta": {
@@ -683,8 +696,10 @@ def convert_excel(excel_path: Path = EXCEL_PATH) -> dict[str, Any]:
             "country_aliases": COUNTRY_ALIASES,
             "sheet_count": len(xl.sheet_names),
             "pricing_sheets": list(PRICING_SHEETS.keys()),
+            "policy_document_count": len(policy_corpus),
         },
-        "meta_rules": build_meta_rules(),
+        "meta_rules": meta_rules,
+        "policy_corpus": policy_corpus,
         "rates": build_nested_rates(channels),
         "channels": channels,
         "channel_code_index": channel_codes,
@@ -706,7 +721,7 @@ def main() -> None:
     cargo_count = len(config["rates"].get(COUNTRY, {}))
     print(f"已转换: {EXCEL_PATH}")
     print(f"输出文件: {OUTPUT_PATH}")
-    print(f"国家: {COUNTRY}, 货品种类数: {cargo_count}, 规则数: {len(config['meta_rules'])}")
+    print(f"国家: {COUNTRY}, 货品种类数: {cargo_count}, 规则数: {len(config['meta_rules'])}, 政策文档: {len(config.get('policy_corpus', []))}")
 
 
 if __name__ == "__main__":
