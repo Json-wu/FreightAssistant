@@ -37,6 +37,11 @@ class Settings(BaseSettings):
 
     host: str = "0.0.0.0"
     port: int = 8000
+    app_port: int = 8000
+    mcp_port: int = 8001
+    mcp_host: str = "0.0.0.0"
+    mcp_transport: str = "stdio"
+    mcp_auth_token: str | None = None
     use_quote_graph: bool = True
     use_langgraph: bool = True
     use_vector_policy_search: bool = False

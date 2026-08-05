@@ -18,7 +18,8 @@
 | 11 | 向量 RAG（混合检索） | ✅ 完成 | `VectorPolicyIndex` + build 脚本 | 2026-07-22 |
 | 12 | MCP Server | ✅ 完成 | `freight_mcp/server.py` 三工具 | 2026-07-22 |
 | 13 | 汇率 API Agent | ✅ 完成 | `ExchangeRateService` + AgentTools | 2026-07-22 |
-| 14 | LangSmith Eval 数据集 | ✅ 完成 | `scripts/upload_langsmith_eval.py` | 2026-07-22 |
+| 14 | LangSmith Eval 数据集 | ✅ 完成 | `upload_langsmith_eval.py` upsert | 2026-07-22 |
+| 15 | 发布前意图+计费 Eval 门禁 | ✅ 完成 | `run_langsmith_eval.py` + deploy job | 2026-08-05 |
 
 ## Phase 3 使用说明
 
@@ -41,10 +42,19 @@ PYTHONPATH=. python -m freight_mcp.server
 # 服务器 .env 设置 MCP_AUTH_TOKEN，Nginx 反代 /mcp → 127.0.0.1:8001
 ```
 
-### LangSmith Eval
+### LangSmith Eval（发布门禁）
 ```bash
-python scripts/upload_langsmith_eval.py --dataset freight-assistant-mock-cases
+# 同步 Dataset
+PYTHONPATH=. python3 scripts/upload_langsmith_eval.py
+
+# 意图提取 + price_engine 计费回归（需 OPENAI_API_KEY + LANGSMITH_API_KEY）
+PYTHONPATH=. python3 scripts/run_langsmith_eval.py
+
+# 本地 evaluator 单测（不调 LLM）
+PYTHONPATH=. pytest tests/test_intent_billing_evaluators.py -v
 ```
+
+CI：`.github/workflows/deploy.yml` 中 `regression-eval` → 通过后才 `build-and-push`。
 
 ## 自测日志
 
