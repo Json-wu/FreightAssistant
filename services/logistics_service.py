@@ -61,6 +61,7 @@ LOGISTICS_SYSTEM_PROMPT = """\
 16. 用户可能分多条消息补充询价信息。必须合并对话历史中已出现的所有有效字段，不得丢弃前轮已提供的出发地、目的地、品名、重量、尺寸等。
 17. 当前消息仅补充缺失项时，保留历史轮次中已有的有效字段；用户明确修改某字段时，以最新说法为准。
 18. 当 origin、destination、cargo_name、total_weight、cargo_value_type 及 dimensions/total_cbm 均已齐全时，missing_info 必须返回空数组 []。
+19. 多轮改箱数：「再增加一箱/再加两箱」= 在上一轮箱数上累加；「改成2箱」= 绝对箱数。须同步更新 dimensions[].count，以及按比例放大 total_weight / total_cbm（单箱尺寸与单箱 weight_kg 不变）。
 """
 
 FOLLOW_UP_SYSTEM_PROMPT = """\

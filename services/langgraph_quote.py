@@ -11,7 +11,7 @@ from schemas.policy import PolicyComplianceItem
 from schemas.thinking import ThinkingStep, step_timer
 from services.agent_tools import AgentTools
 from services.remote_area_check import RemoteAreaStatus
-from utils.incremental_intent import try_incremental_weight_update
+from utils.incremental_intent import try_incremental_intent_update
 from utils.intent_defaults import build_combined_user_text
 
 StepCallback = Callable[[ThinkingStep, list[ThinkingStep]], Awaitable[None]]
@@ -54,14 +54,14 @@ def build_quote_langgraph(tools: AgentTools) -> Any:
     ) -> dict[str, Any]:
         previous_intent = state.get("previous_intent")
         user_message = state.get("user_message", "")
-        updated, change_desc = try_incremental_weight_update(user_message, previous_intent)
+        updated, change_desc = try_incremental_intent_update(user_message, previous_intent)
         if updated is None:
             return {"skip_llm_extract": False}
 
         t0 = step_timer()
         step = ThinkingStep(
             step=1,
-            title="增量重量更新",
+            title="增量意图更新",
             summary=f"跳过 LLM，{change_desc}",
             detail=updated.model_dump(mode="json"),
             duration_ms=round((step_timer() - t0) * 1000, 1),
