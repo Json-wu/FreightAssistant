@@ -173,12 +173,10 @@ def normalize_logistics_intent(intent: LogisticsIntent) -> LogisticsIntent:
     if intent.priority is None:
         intent.priority = Priority.NORMAL
 
-    if intent.destination:
-        mapped_postal = resolve_postal_code(intent.destination)
-        if mapped_postal:
-            intent.postal_code = mapped_postal
-    elif not intent.postal_code:
-        intent.postal_code = resolve_postal_code(intent.destination)
+    # 已有精确邮编时优先保留；否则从目的地文本/城市映射推断
+    mapped_postal = resolve_postal_code(intent.destination, intent.postal_code)
+    if mapped_postal:
+        intent.postal_code = mapped_postal
 
     if not intent.origin and intent.destination:
         dest_text = intent.destination.lower()

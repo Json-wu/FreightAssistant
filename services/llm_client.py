@@ -41,6 +41,30 @@ class LangChainLLMClient:
                 lc_messages.append(HumanMessage(content=content))
         return lc_messages
 
+    def _messages_for_structured(
+        self,
+        messages: list[dict[str, str]],
+        response_model: type[T],
+    ) -> list[dict[str, str]]:
+        """json_mode / response_format=json_object 要求 prompt 中出现 'json'。"""
+        if self._method != "json_mode":
+            return messages
+
+        schema_hint = (
+            f"Return a single valid JSON object matching the schema of "
+            f"{response_model.__name__}. Do not wrap the JSON in markdown."
+        )
+        enriched = [dict(item) for item in messages]
+        for item in enriched:
+            if item.get("role") == "system":
+                content = item.get("content") or ""
+                if "json" not in content.lower():
+                    item["content"] = f"{content.rstrip()}\n\n{schema_hint}"
+                return enriched
+
+        enriched.insert(0, {"role": "system", "content": schema_hint})
+        return enriched
+
     async def ainvoke_structured(
         self,
         *,
@@ -55,7 +79,8 @@ class LangChainLLMClient:
         if run_name:
             structured = structured.with_config({"run_name": run_name})
 
-        result: Any = await structured.ainvoke(self._to_lc_messages(messages))
+        prepared = self._messages_for_structured(messages, response_model)
+        result: Any = await structured.ainvoke(self._to_lc_messages(prepared))
         if isinstance(result, response_model):
             return result
         return response_model.model_validate(result)

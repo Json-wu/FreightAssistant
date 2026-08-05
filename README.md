@@ -62,7 +62,10 @@ FreightAssistant/
 ├── scripts/
 │   ├── convert_excel.py
 │   ├── build_policy_vector_index.py
-│   └── upload_langsmith_eval.py
+│   ├── upload_langsmith_eval.py   # Dataset upsert
+│   └── run_langsmith_eval.py      # 发布前意图+计费门禁
+├── evals/
+│   └── intent_billing.py          # LangSmith evaluators
 │
 ├── data/                      # rates_config.json + shipping_rates.xlsx
 ├── static/index.html
@@ -216,11 +219,19 @@ curl -X POST http://localhost:8000/api/v1/quote \
 PYTHONPATH=. pytest tests/ -v
 ```
 
-`tests/mock_cases.json` 为业务基准案例。上传到 LangSmith Dataset：
+`tests/mock_cases.json` 为业务基准案例。发布前门禁（意图提取 + 计费）：
 
 ```bash
-python scripts/upload_langsmith_eval.py --dataset freight-assistant-mock-cases
+# 同步 Dataset（upsert by case_id）
+PYTHONPATH=. python3 scripts/upload_langsmith_eval.py --dataset freight-assistant-mock-cases
+
+# 跑 LangSmith Eval（失败 exit 1）
+PYTHONPATH=. python3 scripts/run_langsmith_eval.py \
+  --dataset freight-assistant-mock-cases \
+  --experiment-prefix local-intent-billing
 ```
+
+push `main` 时 GitHub Actions 会先跑 `regression-eval`，失败则**不会** build/deploy。需配置 Secrets：`OPENAI_API_KEY`、`LANGSMITH_API_KEY`（可选 `OPENAI_BASE_URL` / `OPENAI_MODEL` / `LANGSMITH_ENDPOINT`）。实验结果在 [LangSmith](https://smith.langchain.com) Experiments 中查看。
 
 ---
 

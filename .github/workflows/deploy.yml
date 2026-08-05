@@ -15,8 +15,52 @@ env:
   DOCKER_IMAGE: crpi-g5p50ww96ven4gi1.cn-shanghai.personal.cr.aliyuncs.com/aivelo/freightassistant
 
 jobs:
+  regression-eval:
+    name: LangSmith Intent+Billing Eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Sync dataset and run eval
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_ENDPOINT: ${{ secrets.LANGSMITH_ENDPOINT }}
+          LANGSMITH_TRACING: "true"
+          LANGSMITH_PROJECT: ${{ secrets.LANGSMITH_PROJECT }}
+        run: |
+          set -euo pipefail
+          if [ -z "${OPENAI_API_KEY:-}" ] || [ -z "${LANGSMITH_API_KEY:-}" ]; then
+            echo "ERROR: OPENAI_API_KEY and LANGSMITH_API_KEY secrets are required" >&2
+            exit 2
+          fi
+          export OPENAI_BASE_URL="${OPENAI_BASE_URL:-https://api.openai.com/v1}"
+          export OPENAI_MODEL="${OPENAI_MODEL:-gpt-4o-mini}"
+          export LANGSMITH_PROJECT="${LANGSMITH_PROJECT:-freight-assistant}"
+          PYTHONPATH=. python scripts/run_langsmith_eval.py \
+            --dataset freight-assistant-mock-cases \
+            --experiment-prefix "ci-${GITHUB_SHA::7}" \
+            --max-concurrency 2
+
   build-and-push:
     name: Build and Push to ACR
+    needs: [regression-eval]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

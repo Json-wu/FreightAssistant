@@ -108,14 +108,19 @@ location /mcp {
 | `ACR_PASSWORD` | ACR 固定密码 |
 | `SSH_HOST` / `SSH_USER` / `SSH_PRIVATE_KEY` | 服务器 SSH |
 | `DEPLOY_PATH` | 部署目录，默认 `/root/workspace/git/freightassistant` |
+| `OPENAI_API_KEY` | **发布前 Eval 必填**（意图提取） |
+| `LANGSMITH_API_KEY` | **发布前 Eval 必填** |
+| `OPENAI_BASE_URL` / `OPENAI_MODEL` | 可选，默认 OpenAI / gpt-4o-mini |
+| `LANGSMITH_ENDPOINT` / `LANGSMITH_PROJECT` | 可选 |
 
 ---
 
 ## 三、自动部署（git push 后）
 
-1. GitHub Actions 构建并推送镜像到 ACR
-2. SCP 同步 `docker-compose.yml`、`deploy.sh`
-3. SSH 执行 `./deploy.sh`
+1. **LangSmith 意图+计费回归**（`regression-eval`）；失败则停止
+2. 构建并推送镜像到 ACR
+3. SCP 同步 `docker-compose.yml`、`deploy.sh`
+4. SSH 执行 `./deploy.sh`
 
 ---
 
