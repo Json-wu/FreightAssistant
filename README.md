@@ -2,7 +2,7 @@
 
 **FreightAssistant** is an intelligent logistics quoting backend powered by the latest LLM technology, enabling 24/7 automatic responses to cross-border shipping and air freight price inquiries.
 
-基于 **FastAPI + Instructor + OpenAI** 的智能物流询价系统。用户用自然语言描述发货需求，AI 负责提取结构化意图，**计费引擎** 根据真实价目表计算运费，最终输出分项报价说明。
+基于 **FastAPI + LangChain + LangGraph** 的智能物流询价系统。用户用自然语言描述发货需求，AI 负责提取结构化意图，**计费引擎** 根据真实价目表计算运费，最终输出分项报价说明。
 
 当前价目数据以 **印度专线**（海派/空派 DDP 等）为主，数据源来自 `data/shipping_rates.xlsx`。
 
@@ -10,12 +10,15 @@
 
 ## 功能特性
 
-- **结构化意图提取**：使用 Instructor 将自然语言解析为 `LogisticsIntent`（含每箱尺寸、实重、品类、邮编等）
+- **结构化意图提取**：LangChain structured output 将自然语言解析为 `LogisticsIntent`
 - **真实计费，AI 不猜价**：价格由 `ShippingCalculator` 基于 `rates_config.json` 计算
+- **LangGraph 编排**：询价状态机（政策校验 → 邮编/偏远 → 计费），支持 SSE 流式思考步骤
+- **增量短路**：多轮仅改重量（如 `+5kg`）时跳过 LLM，直接重算
+- **政策 RAG**：关键词 + 可选向量混合检索；合规提示接入报价流程
+- **MCP Server**：对外暴露 `query_rate` / `search_policies` / `list_cargo_codes`
 - **印度专线规则**：体积重 `/5000`、比重 `1:200` 择大计费、海派分项报价、超大件判定
-- **多方案对比**：同时返回海运/空运等多条路径，按总价排序供选择
-- **分项报价格式化**：`format_quote_response` 输出 ①②③ 点位式业务报价单
-- **全局异常处理**：AI 超时/限流等场景返回友好错误信息
+- **多方案对比**：同时返回海运/空运等多条路径，按总价/优先级筛选
+- **分项报价格式化**：输出 ①②③ 点位式业务报价单 + 运单预览
 
 ---
 
@@ -24,9 +27,11 @@
 | 组件 | 用途 |
 |------|------|
 | FastAPI | 异步 Web 框架 |
-| Instructor | LLM 结构化输出 |
+| LangChain + langchain-openai | LLM 结构化输出与 Tool Use |
+| LangGraph | 询价状态机编排 |
+| LangSmith | Trace / Eval 数据集 |
 | Pydantic v2 | 数据校验与 Settings |
-| OpenAI SDK | 兼容 OpenAI / DeepSeek 等 API |
+| MCP (MCPServer) | 实时查表协议 |
 | Pandas + openpyxl | Excel 价目表转换 |
 
 ---
@@ -36,50 +41,32 @@
 ```
 FreightAssistant/
 ├── main.py                    # FastAPI 入口与 API 路由
-├── requirements.txt
-├── .env.example               # 环境变量模板
+├── freight_mcp/               # MCP Server（勿命名 mcp/，会遮蔽官方 SDK）
+│   └── server.py
+├── docs/
+│   ├── TECH_DESIGN.md
+│   └── IMPLEMENTATION_STATUS.md
 │
-├── schemas/
-│   ├── logistics.py           # LogisticsIntent、ShippingRateOption 等
-│   ├── chat.py
-│   ├── chat_session.py
-│   └── rates_admin.py
-│
+├── schemas/                   # logistics / policy / quote_stream / thinking
 ├── services/
-│   ├── logistics_service.py   # AI 意图提取 + 报价流程编排
-│   ├── price_engine.py        # ShippingCalculator 印度专线计费
-│   ├── ai_service.py
-│   ├── chat_session_service.py
-│   ├── rates_admin_service.py
-│   └── remote_area_check.py
-│
-├── utils/
-│   ├── config.py              # Pydantic Settings
-│   ├── formatter.py           # 分项报价格式化输出
-│   ├── dimension_parser.py    # 尺寸字符串正则补全（如 56X47X48cm）
-│   └── exception_handlers.py  # 全局异常处理
-│
-├── static/
-│   └── index.html             # Web 询价对话界面
-│
-├── data/
-│   ├── shipping_rates.xlsx    # 原始价目表（Excel）
-│   ├── rates_config.json      # AI 可检索的嵌套价目 JSON
-│   └── country_rates.json     # 非印度专线简化费率（回退）
+│   ├── logistics_service.py   # AI 意图提取 + 报价入口
+│   ├── quote_graph.py         # 流式编排（LangGraph / 线性回退）
+│   ├── langgraph_quote.py     # LangGraph StateGraph
+│   ├── agent_tools.py         # 确定性工具层
+│   ├── policy_service.py      # 政策检索 + 合规
+│   ├── vector_policy_index.py # 向量索引（本地 JSON / Qdrant）
+│   ├── price_engine.py        # ShippingCalculator（唯一定价）
+│   ├── rate_query_service.py  # MCP/工具用查表
+│   └── exchange_rate_service.py
 │
 ├── scripts/
-│   └── convert_excel.py       # Excel → rates_config.json 转换脚本
+│   ├── convert_excel.py
+│   ├── build_policy_vector_index.py
+│   └── upload_langsmith_eval.py
 │
-├── docker-compose.yml         # 本地开发（本地 build）
-├── Dockerfile
-│
-├── deploy/                    # 生产部署（GitHub Actions → ACR → 服务器）
-│   ├── docker-compose.yml
-│   ├── deploy.sh
-│   └── README.md
-│
+├── data/                      # rates_config.json + shipping_rates.xlsx
+├── static/index.html
 └── tests/
-    └── mock_cases.json        # AI 准确率基准测试集（3 个真实案例）
 ```
 
 ---
@@ -142,19 +129,19 @@ docker compose up -d --build
 ## 核心流程
 
 ```
-用户自然语言
+用户自然语言（含 previous_intent 多轮）
     ↓
-Instructor 提取 LogisticsIntent
+[+5kg?] ──是──→ 跳过 LLM，合并重量
+    │否
+    ↓
+LangGraph: extract → policies → postal → remote → calculate
     ↓
 信息完整？ ──否──→ AI 追问（missing_info）
-    │
-   是
+    │是
     ↓
-ShippingCalculator 计算多条报价
+ShippingCalculator 计算多条报价（AI 不猜价）
     ↓
-format_quote_response 生成分项说明
-    ↓
-返回 JSON + 格式化话术
+返回 JSON + 格式化话术 + quote_preview（SSE 可流式推送步骤）
 ```
 
 ---
@@ -164,9 +151,11 @@ format_quote_response 生成分项说明
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | GET | `/health` | 健康检查 |
-| POST | `/api/v1/quote` | **主入口**：询价（推荐） |
+| POST | `/api/v1/quote` | **主入口**：询价 |
+| POST | `/api/v1/quote/stream` | SSE 流式询价（思考步骤） |
 | POST | `/api/v1/logistics/quote` | 同上（兼容路由） |
 | POST | `/api/v1/logistics/intent` | 仅提取意图，不报价 |
+| GET | `/api/v1/policies/search?q=` | 政策检索（调试） |
 | POST | `/api/v1/chat` | 通用 AI 对话 |
 
 ### 询价示例
@@ -221,15 +210,17 @@ curl -X POST http://localhost:8000/api/v1/quote \
 
 ---
 
-## 测试基准
+## 测试
 
-`tests/mock_cases.json` 包含 3 个真实业务案例，每条记录：
+```bash
+PYTHONPATH=. pytest tests/ -v
+```
 
-- `user_input` — 用户原始输入
-- `key_params` — 体积、实重、品类、邮编等关键参数
-- `expected_billing_logic` — 预期计费逻辑说明
+`tests/mock_cases.json` 为业务基准案例。上传到 LangSmith Dataset：
 
-用于评估 AI 意图提取与计费引擎的准确率。
+```bash
+python scripts/upload_langsmith_eval.py --dataset freight-assistant-mock-cases
+```
 
 ---
 
@@ -240,26 +231,85 @@ curl -X POST http://localhost:8000/api/v1/quote \
 | `OPENAI_API_KEY` | API 密钥 | （必填） |
 | `OPENAI_BASE_URL` | API 地址 | `https://api.openai.com/v1` |
 | `OPENAI_MODEL` | 模型 | `gpt-4o-mini` |
-| `OPENAI_TIMEOUT` | 超时（秒） | `30` |
+| `OPENAI_TIMEOUT` | 超时（秒） | `120` |
+| `USE_QUOTE_GRAPH` | 启用工具编排 | `true` |
+| `USE_LANGGRAPH` | 正式 LangGraph（`false` 回退线性） | `true` |
+| `USE_VECTOR_POLICY_SEARCH` | 政策向量混合检索 | `false` |
+| `EMBEDDING_MODEL` | 向量模型 | `text-embedding-3-small` |
+| `QDRANT_URL` | 可选 Qdrant 地址 | （空=本地 JSON） |
 | `LANGSMITH_TRACING` | 开启 LangSmith 追踪 | `false` |
 | `LANGSMITH_API_KEY` | LangSmith API Key | （可选） |
 | `LANGSMITH_PROJECT` | LangSmith 项目名 | `freight-assistant` |
-| `DEBUG` | 开启 Swagger 文档 | `false` |
 | `HOST` / `PORT` | 服务监听地址 | `0.0.0.0:8000` |
 
 ---
 
 ## LangSmith 监控
 
-LLM 调用统一经 **LangChain**（`langchain-openai`）发起，并在 LangSmith 中记录完整询价链路：
-
 | Trace 名称 | 说明 |
 |------------|------|
-| `处理逻辑` | 整条询价流程（`process_quote_request`） |
-| `AI思考过程` | 意图提取后的规则补全、货类匹配、完整性校验 |
-| `分析物流参数` | LLM 结构化提取（意图 / 邮编 / 对话） |
+| `处理逻辑` | 整条询价流程（QuoteGraph） |
+| `AI思考过程` | 规则补全、货类匹配、完整性校验 |
+| `分析物流参数` | LLM 结构化提取 |
 
-启用方式：在 `.env` 中设置 `LANGSMITH_TRACING=true` 与 `LANGSMITH_API_KEY`，重启服务后在 [LangSmith](https://smith.langchain.com) 查看 Trace。
+`.env` 中设置 `LANGSMITH_TRACING=true` 与 `LANGSMITH_API_KEY` 后，在 [LangSmith](https://smith.langchain.com) 查看 Trace。
+
+---
+
+## Phase 3：MCP / 向量 RAG / Eval
+
+详细设计见 [`docs/TECH_DESIGN.md`](docs/TECH_DESIGN.md)，状态见 [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md)。
+
+### MCP Server（线上 / 本地）
+
+**线上（随 Docker 一起部署）**
+
+推到 `main` 后 Actions 会启动两个容器：`app`（询价）+ `mcp`（`streamable-http`，本机 `127.0.0.1:8001`）。
+
+1. 服务器 `.env` 设置 `MCP_AUTH_TOKEN=...`
+2. Nginx 反代 `/mcp` → `127.0.0.1:8001`（见 `deploy/README.md`）
+3. Cursor 配置：
+
+```json
+{
+  "mcpServers": {
+    "freight-assistant": {
+      "url": "https://你的域名/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_AUTH_TOKEN>"
+      }
+    }
+  }
+}
+```
+
+健康检查：`curl http://127.0.0.1:8001/health`
+
+**本地 stdio（开发）**
+
+```bash
+PYTHONPATH=. python -m freight_mcp.server
+# 或显式 HTTP：
+MCP_AUTH_TOKEN=dev PYTHONPATH=. python -m freight_mcp.server --transport streamable-http
+```
+
+工具：`query_rate` · `search_policies` · `list_cargo_codes`
+
+### 向量政策检索
+
+```bash
+python scripts/build_policy_vector_index.py   # 需 OPENAI_API_KEY
+# .env: USE_VECTOR_POLICY_SEARCH=true
+```
+
+### 架构要点（v1.1 + Phase 3）
+
+- **政策语料**：Excel → `policy_corpus`（131+ 条）
+- **LangGraph**：默认 `USE_LANGGRAPH=true`；可回退线性 worker
+- **运单预览**：PC 右侧「运单」Tab / `quote_preview`
+- **汇率工具**：`AgentTools.get_exchange_rate`（Frankfurter）
+
+政策检索调试：`GET /api/v1/policies/search?q=电池`
 
 ---
 

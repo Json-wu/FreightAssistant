@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from schemas.policy import PolicyComplianceItem, QuotePreview
 from schemas.thinking import ThinkingStep
 
 
@@ -101,6 +102,8 @@ class LogisticsIntent(BaseModel):
         for item in value:
             if isinstance(item, dict):
                 normalized.append(item)
+            elif hasattr(item, "model_dump"):
+                normalized.append(item.model_dump())
         return normalized
 
 
@@ -240,6 +243,14 @@ class QuoteApiResponse(BaseModel):
         default_factory=list,
         description="AI 解析与计费思考过程",
     )
+    policy_items: list[PolicyComplianceItem] = Field(
+        default_factory=list,
+        description="政策合规提示",
+    )
+    quote_preview: QuotePreview | None = Field(
+        default=None,
+        description="结构化运单预览",
+    )
     user_message_id: str | None = Field(default=None, description="本轮用户消息 ID")
     assistant_message_id: str | None = Field(default=None, description="本轮 AI 回复消息 ID")
 
@@ -292,4 +303,12 @@ class LogisticsQuoteResponse(BaseModel):
     thinking_steps: list[ThinkingStep] = Field(
         default_factory=list,
         description="AI 解析与计费思考过程",
+    )
+    policy_items: list[PolicyComplianceItem] = Field(
+        default_factory=list,
+        description="政策合规提示",
+    )
+    quote_preview: QuotePreview | None = Field(
+        default=None,
+        description="结构化运单预览",
     )

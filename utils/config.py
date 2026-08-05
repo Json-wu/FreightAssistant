@@ -37,6 +37,13 @@ class Settings(BaseSettings):
 
     host: str = "0.0.0.0"
     port: int = 8000
+    use_quote_graph: bool = True
+    use_langgraph: bool = True
+    use_vector_policy_search: bool = False
+    embedding_model: str = "text-embedding-3-small"
+    policy_embeddings_path: str = "data/policy_embeddings.json"
+    qdrant_url: str | None = None
+    qdrant_collection: str = "policy_corpus"
 
     @property
     def langsmith_enabled(self) -> bool:

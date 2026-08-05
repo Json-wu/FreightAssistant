@@ -1,5 +1,7 @@
 import re
 
+from collections.abc import AsyncIterator, Awaitable, Callable
+
 from schemas.logistics import (
     ChatTurn,
     FollowUpMessage,
@@ -8,8 +10,11 @@ from schemas.logistics import (
     ShippingFeeResult,
     ShippingRateOption,
 )
+from schemas.quote_stream import QuoteStreamEvent
 from schemas.thinking import ThinkingStep, ThinkingStepStatus, step_timer
+from services.agent_tools import AgentTools, QuoteGraphRunner
 from services.llm_client import LangChainLLMClient
+from services.policy_service import PolicyService
 from services.postal_lookup_service import PostalLookupService
 from services.price_engine import ShippingCalculator, calculate_shipping_fee, is_intent_complete, reload_rates_caches
 from services.remote_area_check import RemoteAreaStatus, check_remote_status
@@ -65,6 +70,8 @@ FOLLOW_UP_SYSTEM_PROMPT = """\
 信息齐全后的正式报价由系统计费引擎生成，你无需在此环节报价。
 """
 
+StepCallback = Callable[[ThinkingStep, list[ThinkingStep]], Awaitable[None]]
+
 
 class LogisticsService:
     def __init__(
@@ -77,6 +84,13 @@ class LogisticsService:
         self._llm = llm_client
         self._calculator = ShippingCalculator()
         self._postal_lookup = PostalLookupService(llm_client)
+        self._policy = PolicyService()
+        self._graph = QuoteGraphRunner(AgentTools(self, self._policy))
+
+    def reload_policy_index(self) -> None:
+        self._policy.reload()
+        reload_rates_caches()
+        self._calculator = ShippingCalculator()
 
     @traceable_step(name=TRACE_ANALYZE_LOGISTICS, run_type="llm")
     async def _extract_raw_intent(
@@ -104,15 +118,22 @@ class LogisticsService:
         user_message: str,
         history: list[ChatTurn] | None = None,
         previous_intent: LogisticsIntent | None = None,
+        *,
+        step_callback: StepCallback | None = None,
     ) -> tuple[LogisticsIntent, list[ThinkingStep]]:
         steps: list[ThinkingStep] = []
         user_history = [turn for turn in (history or []) if turn.role == "user"]
+
+        async def _emit(step: ThinkingStep) -> None:
+            steps.append(step)
+            if step_callback is not None:
+                await step_callback(step, list(steps))
 
         t0 = step_timer()
         raw_intent = await self._extract_raw_intent(user_message, history)
         if previous_intent is not None:
             raw_intent = merge_intents(previous_intent, raw_intent)
-        steps.append(
+        await _emit(
             ThinkingStep(
                 step=1,
                 title="AI 意图提取",
@@ -138,7 +159,7 @@ class LogisticsService:
         )
         enriched.needs_delivery = resolve_needs_delivery(combined_text, enriched.needs_delivery)
         enriched_dims = len(enriched.dimensions) - len(raw_intent.dimensions)
-        steps.append(
+        await _emit(
             ThinkingStep(
                 step=2,
                 title="尺寸正则补全",
@@ -153,7 +174,7 @@ class LogisticsService:
 
         t2 = step_timer()
         intent = normalize_logistics_intent(enriched)
-        steps.append(
+        await _emit(
             ThinkingStep(
                 step=3,
                 title="默认策略应用",
@@ -176,7 +197,7 @@ class LogisticsService:
             )
         )
 
-        steps.append(
+        await _emit(
             ThinkingStep(
                 step=4,
                 title="品名货类匹配",
@@ -194,7 +215,7 @@ class LogisticsService:
         )
 
         complete = is_intent_complete(intent)
-        steps.append(
+        await _emit(
             ThinkingStep(
                 step=5,
                 title="信息完整性校验",
@@ -451,6 +472,13 @@ class LogisticsService:
         previous_intent: LogisticsIntent | None = None,
     ) -> LogisticsQuoteResponse:
         """提取意图；信息完整则调用 ShippingCalculator 报价，否则 AI 追问。"""
+        if self._settings.use_quote_graph:
+            return await self._graph.run(
+                user_message,
+                history=history,
+                previous_intent=previous_intent,
+            )
+
         intent, steps = await self._extract_intent_with_trace(
             user_message,
             history=history,
@@ -494,6 +522,7 @@ class LogisticsService:
                 all_options,
                 intent.shipping_method_preference,
                 needs_delivery=intent.needs_delivery,
+                priority=intent.priority,
             )
             steps.append(
                 ThinkingStep(
@@ -550,9 +579,44 @@ class LogisticsService:
             thinking_steps=steps,
         )
 
+    async def stream_quote_request(
+        self,
+        user_message: str,
+        history: list[ChatTurn] | None = None,
+        previous_intent: LogisticsIntent | None = None,
+    ) -> AsyncIterator[QuoteStreamEvent]:
+        """流式询价：每完成一步推送 thinking step。"""
+        if self._settings.use_quote_graph:
+            async for event in self._graph.stream(
+                user_message,
+                history=history,
+                previous_intent=previous_intent,
+            ):
+                yield event
+            return
+
+        yield QuoteStreamEvent(event="progress", message="正在处理询价…")
+        result = await self.process_quote_request(
+            user_message,
+            history=history,
+            previous_intent=previous_intent,
+        )
+        from services.quote_graph import _quote_to_api_response
+
+        for idx, step in enumerate(result.thinking_steps):
+            yield QuoteStreamEvent(
+                event="step",
+                step=step,
+                thinking_steps=result.thinking_steps[: idx + 1],
+            )
+        yield QuoteStreamEvent(
+            event="complete",
+            thinking_steps=result.thinking_steps,
+            data=_quote_to_api_response(result),
+        )
+
     async def close(self) -> None:
         return None
 
     def reload_calculator(self) -> None:
-        reload_rates_caches()
-        self._calculator = ShippingCalculator()
+        self.reload_policy_index()

@@ -540,6 +540,90 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .think-tabs {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .think-tab {
+      border: 1px solid var(--think-border);
+      background: transparent;
+      color: var(--think-muted);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .think-tab.active {
+      background: var(--think-surface);
+      color: var(--think-text);
+      border-color: var(--primary);
+    }
+
+    .quote-preview-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quote-preview-panel.active {
+      display: flex;
+    }
+
+    .quote-preview-card {
+      background: var(--think-surface);
+      border: 1px solid var(--think-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .quote-preview-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-preview-meta {
+      color: var(--think-muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .quote-preview-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .quote-preview-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quote-preview-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--think-border);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .quote-preview-warn {
+      color: #fbbf24;
+      font-size: 0.78rem;
+      line-height: 1.45;
     }
 
     .think-header .pulse {
@@ -797,7 +881,7 @@
       }
     }
 
-    /* Inline thinking (mobile only) */
+    /* Inline thinking (mobile: stream in chat; PC: right panel only) */
     .msg-thinking {
       display: none;
     }
@@ -805,6 +889,12 @@
     .msg.thinking-only .bubble,
     .msg.thinking-only .msg-footer {
       display: none !important;
+    }
+
+    .typing-hint {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
     }
 
     @media (max-width: 900px) {
@@ -1227,9 +1317,16 @@
           <span class="pulse"></span>
           <span id="thinkHeaderTitle">思考过程</span>
           <span class="think-panel-subtitle" id="thinkHeaderSubtitle"></span>
+          <div class="think-tabs" id="thinkTabs">
+            <button type="button" class="think-tab active" data-panel="steps">思考</button>
+            <button type="button" class="think-tab" data-panel="preview">运单</button>
+          </div>
         </div>
         <div class="think-steps" id="thinkSteps">
           <div class="think-empty">发送消息后，这里将展示 AI 意图提取、默认策略、计费引擎等步骤。</div>
+        </div>
+        <div class="quote-preview-panel" id="quotePreviewPanel">
+          <div class="think-empty">完整报价后将在此展示结构化运单预览。</div>
         </div>
       </aside>
     </div>
@@ -1351,6 +1448,8 @@
   <script>
     const messagesEl = document.getElementById("messages");
     const thinkStepsEl = document.getElementById("thinkSteps");
+    const quotePreviewPanel = document.getElementById("quotePreviewPanel");
+    const thinkTabs = document.getElementById("thinkTabs");
     const thinkHeader = document.getElementById("thinkHeader");
     const thinkHeaderTitle = document.getElementById("thinkHeaderTitle");
     const thinkHeaderSubtitle = document.getElementById("thinkHeaderSubtitle");
@@ -1371,6 +1470,7 @@
     let assistantMessageIndex = 0;
     let liveThinkingSteps = [];
     let liveThinkingActive = false;
+    let liveProgressMessage = "";
 
     function isMobileView() {
       return MOBILE_MQ.matches;
@@ -1477,28 +1577,22 @@
         if (!typing.querySelector(".msg-label")) {
           typing.innerHTML = `<div class="msg-label">FreightAssistant</div>`;
         }
-        mountInlineThinking(typing, liveThinkingSteps, {
-          active: liveThinkingActive || loading,
-          collapsed: false,
-        });
+        syncStreamingInlineThinking(liveThinkingSteps, liveThinkingActive || loading);
         return;
       }
 
       typing.classList.remove("thinking-only");
       removeInlineThinking(typing);
       if (!typing.querySelector(".bubble")) {
-        const label = typing.querySelector(".msg-label");
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-        bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
-        if (label) {
-          label.insertAdjacentElement("afterend", bubble);
-        } else {
-          typing.innerHTML = `
-            <div class="msg-label">FreightAssistant</div>
-            <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
-          `;
-        }
+        typing.innerHTML = `
+          <div class="msg-label">FreightAssistant</div>
+          <div class="bubble">
+            <div class="typing-hint">思考中…</div>
+            <div class="typing"><span></span><span></span><span></span></div>
+          </div>
+        `;
+      } else {
+        syncDesktopTypingHint();
       }
     }
 
@@ -1598,11 +1692,32 @@
       return block;
     }
 
-    function syncMobilePendingThinking(steps, active = false) {
+    function syncStreamingInlineThinking(steps, active = false) {
+      if (!isMobileView()) return;
       const typing = document.getElementById("typingIndicator");
       if (!typing) return;
       typing.classList.add("thinking-only");
       mountInlineThinking(typing, steps, { active, collapsed: false });
+      const summaryEl = typing.querySelector(".msg-thinking-summary");
+      if (summaryEl) {
+        let text = thinkingSummaryText(steps, active);
+        if (active && liveProgressMessage) {
+          text = `${text} · ${liveProgressMessage}`;
+        }
+        summaryEl.textContent = text;
+      }
+    }
+
+    function syncDesktopTypingHint() {
+      if (isMobileView()) return;
+      const typing = document.getElementById("typingIndicator");
+      if (!typing) return;
+      const hint = typing.querySelector(".typing-hint");
+      if (hint) hint.textContent = "思考中…";
+    }
+
+    function syncMobilePendingThinking(steps, active = false) {
+      syncStreamingInlineThinking(steps, active);
     }
 
     function selectMessageThinking(wrap, label = "") {
@@ -1983,11 +2098,14 @@
       if (isMobileView()) {
         wrap.classList.add("thinking-only");
         wrap.innerHTML = `<div class="msg-label">FreightAssistant</div>`;
-        mountInlineThinking(wrap, [], { active: true, collapsed: false });
+        mountInlineThinking(wrap, liveThinkingSteps, { active: true, collapsed: false });
       } else {
         wrap.innerHTML = `
           <div class="msg-label">FreightAssistant</div>
-          <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+          <div class="bubble">
+            <div class="typing-hint">思考中…</div>
+            <div class="typing"><span></span><span></span><span></span></div>
+          </div>
         `;
       }
 
@@ -1999,24 +2117,72 @@
       document.getElementById("typingIndicator")?.remove();
     }
 
+    function switchThinkPanel(panel) {
+      if (!thinkTabs || isMobileView()) return;
+      thinkTabs.querySelectorAll(".think-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.panel === panel);
+      });
+      thinkStepsEl.style.display = panel === "steps" ? "" : "none";
+      quotePreviewPanel.classList.toggle("active", panel === "preview");
+    }
+
+    thinkTabs?.querySelectorAll(".think-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchThinkPanel(btn.dataset.panel));
+    });
+
+    function renderQuotePreview(preview) {
+      if (!quotePreviewPanel) return;
+      if (!preview) {
+        quotePreviewPanel.innerHTML = '<div class="think-empty">完整报价后将在此展示结构化运单预览。</div>';
+        return;
+      }
+      const lines = (preview.lines || [])
+        .map((line) => `<div class="quote-preview-line"><span>${escapeHtml(line.label)}</span><span>${line.amount.toFixed(2)} ${escapeHtml(line.unit || preview.currency || "RMB")}</span></div>`)
+        .join("");
+      const warnings = (preview.policy_warnings || [])
+        .map((w) => `<div class="quote-preview-warn">⚠ ${escapeHtml(w)}</div>`)
+        .join("");
+      quotePreviewPanel.innerHTML = `
+        <div class="quote-preview-card">
+          <h3>运单预览</h3>
+          <div class="quote-preview-meta">
+            ${escapeHtml(preview.route || "")}<br/>
+            品名：${escapeHtml(preview.cargo_name || "-")}<br/>
+            货类：${escapeHtml(preview.transport_label || "")} ${escapeHtml(preview.cargo_code || "-")}<br/>
+            计费重：${preview.chargeable_weight_kg ?? "-"} kg${preview.chargeable_cbm ? ` · ${preview.chargeable_cbm} CBM` : ""}
+            ${preview.eta_hint ? `<br/>时效：${escapeHtml(preview.eta_hint)}` : ""}
+          </div>
+          <div class="quote-preview-lines">${lines}</div>
+          <div class="quote-preview-total"><span>合计</span><span>${Number(preview.total_fee || 0).toFixed(2)} ${escapeHtml(preview.currency || "RMB")}</span></div>
+          ${warnings}
+        </div>`;
+    }
+
     function renderThinkingSteps(steps, active = false, subtitle = "") {
       liveThinkingSteps = steps || [];
       liveThinkingActive = active;
+      if (subtitle) {
+        liveProgressMessage = subtitle;
+      }
 
       if (isMobileView()) {
-        syncMobilePendingThinking(liveThinkingSteps, active);
+        syncStreamingInlineThinking(liveThinkingSteps, active);
         return;
       }
 
+      syncDesktopTypingHint();
+
       thinkHeader.classList.toggle("active", active);
-      if (!active && subtitle) {
+      if (active && liveProgressMessage) {
+        thinkHeaderSubtitle.textContent = `· ${liveProgressMessage}`;
+      } else if (!active && subtitle) {
         thinkHeaderSubtitle.textContent = subtitle ? `· ${subtitle}` : "";
       } else if (active) {
         thinkHeaderSubtitle.textContent = "";
       }
       if (!steps?.length) {
         thinkStepsEl.innerHTML = active
-          ? '<div class="think-empty">处理中…</div>'
+          ? `<div class="think-empty">${liveProgressMessage || "处理中…"}</div>`
           : '<div class="think-empty">点击左侧 AI 回复可查看该条消息的思考过程。</div>';
         return;
       }
@@ -2034,6 +2200,50 @@
         .replace(/"/g, "&quot;");
     }
 
+    function handleQuoteStreamEvent(event) {
+      if (event.event === "progress") {
+        liveProgressMessage = event.message || "";
+        renderThinkingSteps(liveThinkingSteps, true);
+        return;
+      }
+      if (event.event === "step") {
+        liveProgressMessage = "";
+        renderThinkingSteps(event.thinking_steps || [], true);
+        return;
+      }
+      if (event.event === "error") {
+        throw new Error(event.message || "询价失败");
+      }
+      if (event.event === "complete") {
+        liveProgressMessage = "";
+        return event.data;
+      }
+      return null;
+    }
+
+    async function consumeQuoteStream(response) {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let finalData = null;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const chunks = buffer.split("\n\n");
+        buffer = chunks.pop() || "";
+        for (const chunk of chunks) {
+          const line = chunk.trim();
+          if (!line.startsWith("data: ")) continue;
+          const event = JSON.parse(line.slice(6));
+          const data = handleQuoteStreamEvent(event);
+          if (data) finalData = data;
+        }
+      }
+      return finalData;
+    }
+
     async function sendMessage(text) {
       const trimmed = text.trim();
       if (!trimmed || loading) return;
@@ -2044,6 +2254,10 @@
       inputEl.value = "";
       appendTyping();
       clearMessageThinkingSelection();
+      liveProgressMessage = "";
+      if (!isMobileView()) {
+        switchThinkPanel("steps");
+      }
       renderThinkingSteps([], true);
 
       const historySnapshot = chatHistory
@@ -2052,7 +2266,7 @@
       chatHistory.push({ role: "user", content: trimmed });
 
       try {
-        const res = await fetch("/api/v1/quote", {
+        const res = await fetch("/api/v1/quote/stream", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2063,17 +2277,25 @@
           }),
         });
 
-        const data = await res.json();
-        removeTyping();
-
         if (!res.ok) {
-          appendMessage("assistant", data.detail || "请求失败，请稍后重试。", {
-            messageId: crypto.randomUUID(),
-          });
+          removeTyping();
+          let detail = "请求失败，请稍后重试。";
+          try {
+            const errBody = await res.json();
+            detail = errBody.detail || detail;
+          } catch (_) {}
+          appendMessage("assistant", detail, { messageId: crypto.randomUUID() });
           renderThinkingSteps([]);
           chatHistory.pop();
           userMsgEl.remove();
           return;
+        }
+
+        const data = await consumeQuoteStream(res);
+        removeTyping();
+
+        if (!data) {
+          throw new Error("未收到完整响应");
         }
 
         if (data.user_message_id) {
@@ -2093,14 +2315,20 @@
         if (msgEl?._thinkingSteps?.length && !isMobileView()) {
           selectMessageThinking(msgEl, msgEl._thinkLabel);
         } else if (!isMobileView()) {
-          renderThinkingSteps(data.thinking_steps || []);
+          renderThinkingSteps(data.thinking_steps || [], false);
+          thinkHeaderSubtitle.textContent = "";
+        }
+        liveProgressMessage = "";
+        renderQuotePreview(data.quote_preview || null);
+        if (data.quote_preview && !isMobileView()) {
+          switchThinkPanel("preview");
         }
         lastIntent = data.intent || lastIntent;
         chatHistory.push({ role: "assistant", content: data.message });
       } catch (err) {
         removeTyping();
         renderThinkingSteps([]);
-        appendMessage("assistant", "网络错误，请确认后端服务已启动。", {
+        appendMessage("assistant", err.message || "网络错误，请确认后端服务已启动。", {
           messageId: crypto.randomUUID(),
         });
         chatHistory.pop();

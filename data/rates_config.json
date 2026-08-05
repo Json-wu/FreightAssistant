@@ -1,7 +1,7 @@
 {
   "meta": {
     "source_file": "shipping_rates.xlsx",
-    "generated_at": "2026-06-22T07:51:51.871615+00:00",
+    "generated_at": "2026-07-22T07:03:09.554468+00:00",
     "currency": "RMB",
     "primary_country": "印度",
     "country_aliases": [
@@ -19,7 +19,7 @@
       "印度空运DAP&DDU",
       "印度海运DDU"
     ],
-    "updated_at": "2026-07-10T09:27:18.383717+00:00"
+    "policy_document_count": 131
   },
   "meta_rules": [
     {
@@ -89,7 +89,7 @@
       ],
       "logic": {
         "type": "min_chargeable_cbm",
-        "min_cbm": 1,
+        "min_cbm": 1.0,
         "cargo_types": [
           "HDDP-8类"
         ]
@@ -271,11 +271,3650 @@
       }
     }
   ],
+  "policy_corpus": [
+    {
+      "doc_id": "channel_guide_4",
+      "category": "channel_guide",
+      "title": "印度-海派DDP 渠道说明",
+      "content": "优势：主推塑料五金类，家电，机器，LED部分涉证产品；交货仓库：深圳机场仓 / 广州白云仓",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度",
+        "海派",
+        "DDP",
+        "渠道说明",
+        "优势",
+        "主推塑料五金类",
+        "家电",
+        "机器",
+        "LED",
+        "部分涉证产品",
+        "交货仓库",
+        "深圳机场仓",
+        "广州白云仓",
+        "印度-海派DDP",
+        "主推塑料五金类，家电，机器，LED部分涉"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 4
+    },
+    {
+      "doc_id": "channel_guide_5",
+      "category": "channel_guide",
+      "title": "印度-空派DDP 渠道说明",
+      "content": "优势：主推普货，涉证产品，纯电等；交货仓库：深圳机场仓 / 广州白云仓",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度",
+        "空派",
+        "DDP",
+        "渠道说明",
+        "优势",
+        "主推普货",
+        "涉证产品",
+        "纯电等",
+        "交货仓库",
+        "深圳机场仓",
+        "广州白云仓",
+        "印度-空派DDP",
+        "主推普货，涉证产品，纯电等"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 5
+    },
+    {
+      "doc_id": "channel_guide_6",
+      "category": "channel_guide",
+      "title": "印度-空派大包价 渠道说明",
+      "content": "优势：主收0.5-10KG双清含税到门，一票一件；交货仓库：深圳机场仓 / 广州白云仓",
+      "applies_to": [
+        "印度空派大包价"
+      ],
+      "keywords": [
+        "印度",
+        "空派大包价",
+        "渠道说明",
+        "优势",
+        "主收",
+        "0",
+        "5",
+        "10",
+        "双清含税到门",
+        "一票一件",
+        "交货仓库",
+        "深圳机场仓",
+        "广州白云仓",
+        "印度-空派大包价",
+        "主收0.5-10KG双清含税到门，一票一"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 6
+    },
+    {
+      "doc_id": "channel_guide_7",
+      "category": "channel_guide",
+      "title": "印度-空运快递到门 渠道说明",
+      "content": "优势：快递清关模式，主打小货样品，可出BOE；交货仓库：深圳机场仓 / 广州白云仓",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度",
+        "空运快递到门",
+        "渠道说明",
+        "优势",
+        "快递清关模式",
+        "主打小货样品",
+        "可出",
+        "BOE",
+        "交货仓库",
+        "深圳机场仓",
+        "广州白云仓",
+        "印度-空运快递到门",
+        "快递清关模式，主打小货样品，可出BOE"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 7
+    },
+    {
+      "doc_id": "channel_guide_8",
+      "category": "channel_guide",
+      "title": "印度-空运DAP/DDU 渠道说明",
+      "content": "优势：100KG起收，可出BOE，适用普通及亚马逊货件；交货仓库：广深仓库 / 自交启运机场",
+      "applies_to": [
+        "印度空运DAP/DDU"
+      ],
+      "keywords": [
+        "印度",
+        "空运",
+        "DAP",
+        "DDU",
+        "渠道说明",
+        "优势",
+        "100",
+        "起收",
+        "可出",
+        "BOE",
+        "适用普通及亚马逊货件",
+        "交货仓库",
+        "广深仓库",
+        "自交启运机场",
+        "印度-空运DAP/DDU",
+        "100KG起收，可出BOE，适用普通及亚"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 8
+    },
+    {
+      "doc_id": "channel_guide_9",
+      "category": "channel_guide",
+      "title": "印度-海运DDU 渠道说明",
+      "content": "优势：5CBM起收，可出BOE，适用普通及亚马逊货件；交货仓库：散货自交起运港外运仓",
+      "applies_to": [
+        "印度海运DDU"
+      ],
+      "keywords": [
+        "印度",
+        "海运",
+        "DDU",
+        "渠道说明",
+        "优势",
+        "5",
+        "CBM",
+        "起收",
+        "可出",
+        "BOE",
+        "适用普通及亚马逊货件",
+        "交货仓库",
+        "散货自交起运港外运仓",
+        "印度-海运DDU",
+        "5CBM起收，可出BOE，适用普通及亚马"
+      ],
+      "source_sheet": "目录导航",
+      "source_row": 9
+    },
+    {
+      "doc_id": "packaging_1",
+      "category": "packaging",
+      "title": "电池包装：独立包装：",
+      "content": "①18650类型柱形电池、设备类电池、手机电池、电池包等\n②一个电池装一个塑料袋子再装内盒，（袋子不是必装，每个电池需装盒）\n③泡沫填充满空隙，保持电池不晃动\n④外纸箱必须使用硬朗简洁的完整中性纸箱，纸箱上下封口均要有泡沫填充，不要印刷或张贴电池等相关的标签，我司自行处理电池标签事宜",
+      "applies_to": [
+        "KDDP-纯电池",
+        "KDDP-5类",
+        "印度空派DDP",
+        "*"
+      ],
+      "keywords": [
+        "电池包装",
+        "独立包装",
+        "18650",
+        "类型柱形电池",
+        "设备类电池",
+        "手机电池",
+        "电池包等",
+        "一个电池装一个塑料袋子再装内盒",
+        "袋子不是必装",
+        "每个电池需装盒",
+        "泡沫填充满空隙",
+        "保持电池不晃动",
+        "外纸箱必须使用硬朗简洁的完整中性纸箱",
+        "纸箱上下封口均要有泡沫填充",
+        "不要印刷或张贴电池等相关的标签",
+        "我司自行处理电池标签事宜",
+        "电池",
+        "纯电",
+        "包装",
+        "报关",
+        "危包证"
+      ],
+      "source_sheet": "电池包装规范",
+      "source_row": 1
+    },
+    {
+      "doc_id": "packaging_2",
+      "category": "packaging",
+      "title": "电池包装：托盘包装：",
+      "content": "①小号柱形电池、纽扣电池、手机电池、软包电池（绝缘正极电线）等\n②托盘需每层每个都分隔开\n③外纸箱必须使用硬朗简洁的完整中性纸箱，纸箱上下封口均要有泡沫填充，不要印刷或张贴电池等相关的标签，我司自行处理电池标签事宜",
+      "applies_to": [
+        "KDDP-纯电池",
+        "KDDP-5类",
+        "印度空派DDP",
+        "*"
+      ],
+      "keywords": [
+        "电池包装",
+        "托盘包装",
+        "小号柱形电池",
+        "纽扣电池",
+        "手机电池",
+        "软包电池",
+        "绝缘正极电线",
+        "托盘需每层每个都分隔开",
+        "外纸箱必须使用硬朗简洁的完整中性纸箱",
+        "纸箱上下封口均要有泡沫填充",
+        "不要印刷或张贴电池等相关的标签",
+        "我司自行处理电池标签事宜",
+        "电池",
+        "纯电",
+        "包装",
+        "报关",
+        "危包证"
+      ],
+      "source_sheet": "电池包装规范",
+      "source_row": 2
+    },
+    {
+      "doc_id": "packaging_3",
+      "category": "packaging",
+      "title": "电池包装：卡槽包装：",
+      "content": "①柱形电池，方形电池等\n②一个电池一个槽，固定好，不能晃动，泡沫填充满空隙，保持电池不晃动\n③外纸箱必须使用硬朗简洁的完整中性纸箱，纸箱上下封口均要有泡沫填充，不要印刷或张贴电池等相关的标签，我司自行处理电池标签事宜",
+      "applies_to": [
+        "KDDP-纯电池",
+        "KDDP-5类",
+        "印度空派DDP",
+        "*"
+      ],
+      "keywords": [
+        "电池包装",
+        "卡槽包装",
+        "柱形电池",
+        "方形电池等",
+        "一个电池一个槽",
+        "固定好",
+        "不能晃动",
+        "泡沫填充满空隙",
+        "保持电池不晃动",
+        "外纸箱必须使用硬朗简洁的完整中性纸箱",
+        "纸箱上下封口均要有泡沫填充",
+        "不要印刷或张贴电池等相关的标签",
+        "我司自行处理电池标签事宜",
+        "电池",
+        "纯电",
+        "包装",
+        "报关",
+        "危包证"
+      ],
+      "source_sheet": "电池包装规范",
+      "source_row": 3
+    },
+    {
+      "doc_id": "bis_3",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 12269。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "12269",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 3
+    },
+    {
+      "doc_id": "bis_4",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 12330。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "12330",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 4
+    },
+    {
+      "doc_id": "bis_5",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 12600。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "12600",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 5
+    },
+    {
+      "doc_id": "bis_6",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 1489 (Part 1)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "1489",
+        "Part",
+        "1",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 6
+    },
+    {
+      "doc_id": "bis_7",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 1489 (Part 2)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "1489",
+        "Part",
+        "2",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 7
+    },
+    {
+      "doc_id": "bis_8",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 269。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "269",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 8
+    },
+    {
+      "doc_id": "bis_9",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 3466。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "3466",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 9
+    },
+    {
+      "doc_id": "bis_10",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 455。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "455",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 10
+    },
+    {
+      "doc_id": "bis_11",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 6452。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "6452",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 11
+    },
+    {
+      "doc_id": "bis_12",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 6909。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "6909",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 12
+    },
+    {
+      "doc_id": "bis_13",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 8041。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "8041",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 13
+    },
+    {
+      "doc_id": "bis_14",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 8042。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "8042",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 14
+    },
+    {
+      "doc_id": "bis_15",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 8043。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "8043",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 15
+    },
+    {
+      "doc_id": "bis_16",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 8112。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "8112",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 16
+    },
+    {
+      "doc_id": "bis_17",
+      "category": "certification",
+      "title": "BIS 强制认证：Cement",
+      "content": "产品/品类：Cement；标准号：IS 8229。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Cement",
+        "产品",
+        "品类",
+        "标准号",
+        "8229",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 17
+    },
+    {
+      "doc_id": "bis_19",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 12640 (Part-1)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "12640",
+        "Part",
+        "1",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 19
+    },
+    {
+      "doc_id": "bis_20",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 12640 (Part-2)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "12640",
+        "Part",
+        "2",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 20
+    },
+    {
+      "doc_id": "bis_21",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 13010。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "13010",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 21
+    },
+    {
+      "doc_id": "bis_22",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 13779。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "13779",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 22
+    },
+    {
+      "doc_id": "bis_23",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 14697。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "14697",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 23
+    },
+    {
+      "doc_id": "bis_24",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 15111 (Part 1 & 2)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "15111",
+        "Part",
+        "1",
+        "2",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 24
+    },
+    {
+      "doc_id": "bis_25",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 302 (Part 2/Sec3)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "302",
+        "Part",
+        "2",
+        "Sec",
+        "3",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 25
+    },
+    {
+      "doc_id": "bis_26",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 302 (Part 2/Sec- 201)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "302",
+        "Part",
+        "2",
+        "Sec",
+        "201",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 26
+    },
+    {
+      "doc_id": "bis_27",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 302 (Part 2/Sec- 202)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "302",
+        "Part",
+        "2",
+        "Sec",
+        "202",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 27
+    },
+    {
+      "doc_id": "bis_28",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 302 (Part 2/Sec30)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "302",
+        "Part",
+        "2",
+        "Sec",
+        "30",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 28
+    },
+    {
+      "doc_id": "bis_29",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 3854。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "3854",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 29
+    },
+    {
+      "doc_id": "bis_30",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 418。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "418",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 30
+    },
+    {
+      "doc_id": "bis_31",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 694。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "694",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 31
+    },
+    {
+      "doc_id": "bis_32",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 8144。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "8144",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 32
+    },
+    {
+      "doc_id": "bis_33",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 8828 *。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "8828",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 33
+    },
+    {
+      "doc_id": "bis_34",
+      "category": "certification",
+      "title": "BIS 强制认证：Household Electrical goods",
+      "content": "产品/品类：Household Electrical goods；标准号：IS 9968 (Part 1)。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Household",
+        "Electrical",
+        "goods",
+        "产品",
+        "品类",
+        "标准号",
+        "9968",
+        "Part",
+        "1",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Household Electrical goods"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 34
+    },
+    {
+      "doc_id": "bis_36",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS  15757。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "15757",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 36
+    },
+    {
+      "doc_id": "bis_37",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 11536。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "11536",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 37
+    },
+    {
+      "doc_id": "bis_38",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 1165。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "1165",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 38
+    },
+    {
+      "doc_id": "bis_39",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 1166。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "1166",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 39
+    },
+    {
+      "doc_id": "bis_40",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 12176。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "12176",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 40
+    },
+    {
+      "doc_id": "bis_43",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 13428。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "13428",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 43
+    },
+    {
+      "doc_id": "bis_44",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 14433。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "14433",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 44
+    },
+    {
+      "doc_id": "bis_45",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 14542。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "14542",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 45
+    },
+    {
+      "doc_id": "bis_46",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 14543。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "14543",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 46
+    },
+    {
+      "doc_id": "bis_47",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 1656。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "1656",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 47
+    },
+    {
+      "doc_id": "bis_48",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 3470。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "3470",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 48
+    },
+    {
+      "doc_id": "bis_49",
+      "category": "certification",
+      "title": "BIS 强制认证：Food & related products",
+      "content": "产品/品类：Food & related products；标准号：IS 14625。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Food",
+        "related",
+        "products",
+        "产品",
+        "品类",
+        "标准号",
+        "14625",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Food & related products"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 49
+    },
+    {
+      "doc_id": "bis_51",
+      "category": "certification",
+      "title": "BIS 强制认证：Diesel Engines",
+      "content": "产品/品类：Diesel Engines；标准号：IS 10001。出口印度需确认 BIS 认证及涉证渠道。",
+      "applies_to": [
+        "印度空派DDP",
+        "印度海派DDP",
+        "*"
+      ],
+      "keywords": [
+        "BIS",
+        "强制认证",
+        "Diesel",
+        "Engines",
+        "产品",
+        "品类",
+        "标准号",
+        "10001",
+        "出口印度需确认",
+        "认证及涉证渠道",
+        "认证",
+        "涉证",
+        "Diesel Engines"
+      ],
+      "source_sheet": "22强制BIS产品清单参考",
+      "source_row": 51
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_1. 超大件费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 1. 超大件费：",
+      "content": "单件重量超50KG不算超大件，但需加叉车脚，不收超重费；\n单件重量超100KG或单边长度150CM≤200CM加收RMB100/件； \n单件重量超500KG或单边长度200CM≤240加收RMB200/件； \n单件重量超1000KG或单边长度240CM<380CM加收RMB500/件； \n超出以上单询。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "1",
+        "超大件费",
+        "单件重量超",
+        "50",
+        "不算超大件",
+        "但需加叉车脚",
+        "不收超重费",
+        "100",
+        "或单边长度",
+        "150",
+        "200",
+        "加收",
+        "RMB",
+        "500",
+        "240",
+        "1000",
+        "380",
+        "超出以上单询",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_2. 报关费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 2. 报关费：",
+      "content": "部分货物接受一般贸易报关，报关费杂费RMB600/票，续页RMB50/页，最低消费3CBM；时效慢一周。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "2",
+        "报关费",
+        "部分货物接受一般贸易报关",
+        "报关费杂费",
+        "RMB",
+        "600",
+        "续页",
+        "50",
+        "最低消费",
+        "3",
+        "CBM",
+        "时效慢一周",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_3. 代收代付：",
+      "category": "surcharge",
+      "title": "印度海派DDP 3. 代收代付：",
+      "content": "可提供印度当地的运费及货款的代收服务，按当天市场汇率，手续费为代收总金额的5%。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "3",
+        "代收代付",
+        "可提供印度当地的运费及货款的代收服务",
+        "按当天市场汇率",
+        "手续费为代收总金额的",
+        "5",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_4. 保险服务：",
+      "category": "surcharge",
+      "title": "印度海派DDP 4. 保险服务：",
+      "content": "保费具体请咨询我司相关人员（投保时间截止于交货当天18：30前提出，无投保则视为默认我司赔偿原则）。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "4",
+        "保险服务",
+        "保费具体请咨询我司相关人员",
+        "投保时间截止于交货当天",
+        "18",
+        "30",
+        "前提出",
+        "无投保则视为默认我司赔偿原则",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_5. 增值服务：",
+      "category": "surcharge",
+      "title": "印度海派DDP 5. 增值服务：",
+      "content": "编织袋加固RMB5/个，换纸箱RMB10/个（根据仓库现有包材提供服务，无论大小统一收费），其他木架木箱加固实报实销。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "5",
+        "增值服务",
+        "编织袋加固",
+        "RMB",
+        "换纸箱",
+        "10",
+        "根据仓库现有包材提供服务",
+        "无论大小统一收费",
+        "其他木架木箱加固实报实销",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_6. 仓租：",
+      "category": "surcharge",
+      "title": "印度海派DDP 6. 仓租：",
+      "content": "货物到达印度海外仓后7自然日内免仓租（不包含已预约亚马逊提取货物等待时间），第8天起仓储费为RMB10/CBM/天 。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "6",
+        "仓租",
+        "货物到达印度海外仓后",
+        "7",
+        "自然日内免仓租",
+        "不包含已预约亚马逊提取货物等待时间",
+        "8",
+        "天起仓储费为",
+        "RMB",
+        "10",
+        "CBM",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_7. 改单费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 7. 改单费：",
+      "content": "货物到达印度海外仓后，如需更改自提或派送，我司收取RMB100/次/票改单费。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "7",
+        "改单费",
+        "货物到达印度海外仓后",
+        "如需更改自提或派送",
+        "我司收取",
+        "RMB",
+        "100",
+        "票改单费",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_8. POD费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 8. POD费：",
+      "content": "关于需要纸质POD的要求:请贵司在交货后提供资料的同时告知我司客服需要纸质POD，费用RMB200/票；如没有要求，我司不保证一定给出纸质POD。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "8",
+        "POD",
+        "关于需要纸质",
+        "的要求",
+        "请贵司在交货后提供资料的同时告知我司客服需要纸质",
+        "费用",
+        "RMB",
+        "200",
+        "如没有要求",
+        "我司不保证一定给出纸质",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_9. 退仓费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 9. 退仓费：",
+      "content": "货物已入仓我司广州/深圳仓后，如因客户瞒报谎报等非我司原因造成的退仓，将收取200/票退仓操作费。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "9",
+        "退仓费",
+        "货物已入仓我司广州",
+        "深圳仓后",
+        "如因客户瞒报谎报等非我司原因造成的退仓",
+        "将收取",
+        "200",
+        "票退仓操作费",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度海派DDP_10. 产品标签MRP处理费：",
+      "category": "surcharge",
+      "title": "印度海派DDP 10. 产品标签MRP处理费：",
+      "content": "关于亚马逊货物，送进中国仓库前，建议贴SKU标时不要贴上带MRP:Rs**** 或 MRP:****INR的内容，货物到达印度仓库后，我司代贴MRP标签费用：RMB1/个处理费，最低消费RMB300/票；待货物到达我司印度仓库后, 卖家在亚马逊后台预约亚马逊物流到仓库提货。",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "10",
+        "产品标签",
+        "MRP",
+        "处理费",
+        "关于亚马逊货物",
+        "送进中国仓库前",
+        "建议贴",
+        "SKU",
+        "标时不要贴上带",
+        "INR",
+        "的内容",
+        "货物到达印度仓库后",
+        "我司代贴",
+        "标签费用",
+        "RMB",
+        "1",
+        "个处理费",
+        "最低消费",
+        "300",
+        "待货物到达我司印度仓库后",
+        "卖家在亚马逊后台预约亚马逊物流到仓库提货",
+        "附加费",
+        "印度海派DDP"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-1类",
+      "category": "cargo_note",
+      "title": "HDDP-1类 货类说明",
+      "content": "海绵",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-1类"
+      ],
+      "keywords": [
+        "HDDP",
+        "1",
+        "货类说明",
+        "海绵",
+        "HDDP-1类"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_HDDP-1类",
+      "category": "cargo_note",
+      "title": "HDDP-1类 注意事项",
+      "content": "重货按300KG:1CBM\n最低消费0.5CBM\n开船后约25天到达印度海外仓库",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-1类"
+      ],
+      "keywords": [
+        "HDDP",
+        "1",
+        "注意事项",
+        "重货按",
+        "300",
+        "CBM",
+        "最低消费",
+        "0",
+        "5",
+        "开船后约",
+        "25",
+        "天到达印度海外仓库",
+        "HDDP-1类"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-2类",
+      "category": "cargo_note",
+      "title": "HDDP-2类 货类说明",
+      "content": "各类普通塑料产品, 工艺品, 仿真花",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-2类"
+      ],
+      "keywords": [
+        "HDDP",
+        "2",
+        "货类说明",
+        "各类普通塑料产品",
+        "工艺品",
+        "仿真花",
+        "HDDP-2类",
+        "各类普通塑料产品, 工艺品, 仿真花"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-3类",
+      "category": "cargo_note",
+      "title": "HDDP-3类 货类说明",
+      "content": "箱包背包, 电动按摩椅, 有线键盘鼠标, 辅料, 鞋材, 玻璃制品, 五金工具箱及家具五金配件, 吉他小提琴, 气模, 丁晴手套, 普通汽配摩配, 墙纸, 塑料手机壳, 体育健身器材, 各类普通硅胶产品",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-3类"
+      ],
+      "keywords": [
+        "HDDP",
+        "3",
+        "货类说明",
+        "箱包背包",
+        "电动按摩椅",
+        "有线键盘鼠标",
+        "辅料",
+        "鞋材",
+        "玻璃制品",
+        "五金工具箱及家具五金配件",
+        "吉他小提琴",
+        "气模",
+        "丁晴手套",
+        "普通汽配摩配",
+        "墙纸",
+        "塑料手机壳",
+        "体育健身器材",
+        "各类普通硅胶产品",
+        "HDDP-3类",
+        "箱包背包, 电动按摩椅, 有线键盘鼠标, 辅料, 鞋材, 玻"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-4类",
+      "category": "cargo_note",
+      "title": "HDDP-4类 货类说明",
+      "content": "电钻工具箱, 陶瓷制品, 毛巾, 地毯, 床单三件套, 袜子, 无粉硒鼓, 眼镜框, 纯车灯, 有线耳机, 所有家具, 数据线, 车载吸尘器, 宣传册, 隔音舱, 鼠标垫",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-4类"
+      ],
+      "keywords": [
+        "HDDP",
+        "4",
+        "货类说明",
+        "电钻工具箱",
+        "陶瓷制品",
+        "毛巾",
+        "地毯",
+        "床单三件套",
+        "袜子",
+        "无粉硒鼓",
+        "眼镜框",
+        "纯车灯",
+        "有线耳机",
+        "所有家具",
+        "数据线",
+        "车载吸尘器",
+        "宣传册",
+        "隔音舱",
+        "鼠标垫",
+        "HDDP-4类",
+        "电钻工具箱, 陶瓷制品, 毛巾, 地毯, 床单三件套, 袜子"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-5类",
+      "category": "cargo_note",
+      "title": "HDDP-5类 货类说明",
+      "content": "PU, 无纺布, 针织布等各种布料(不含网钻), 渔网, 纱线, 手机钢化膜, 小家电, 电子锁, 制氧机, 空气净化器, 手持榨汁机, 成品眼镜, 家用灯具, 服装, 不锈钢水杯及其他不锈钢成品产品, 无牌鞋子, 大部分机器, 螺丝螺帽, 非蓝牙音箱, 电动折叠梯, 塑料颗粒",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-5类"
+      ],
+      "keywords": [
+        "HDDP",
+        "5",
+        "货类说明",
+        "无纺布",
+        "针织布等各种布料",
+        "不含网钻",
+        "渔网",
+        "纱线",
+        "手机钢化膜",
+        "小家电",
+        "电子锁",
+        "制氧机",
+        "空气净化器",
+        "手持榨汁机",
+        "成品眼镜",
+        "家用灯具",
+        "服装",
+        "不锈钢水杯及其他不锈钢成品产品",
+        "无牌鞋子",
+        "大部分机器",
+        "螺丝螺帽",
+        "非蓝牙音箱",
+        "电动折叠梯",
+        "塑料颗粒",
+        "HDDP-5类",
+        "PU, 无纺布, 针织布等各种布料(不含网钻), 渔网, 纱"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_HDDP-5类",
+      "category": "cargo_note",
+      "title": "HDDP-5类 注意事项",
+      "content": "重货按200KG:1CBM\n最低消费0.5CBM\n开船后约25天到达印度海外仓库\n打绿色编织袋交仓",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-5类"
+      ],
+      "keywords": [
+        "HDDP",
+        "5",
+        "注意事项",
+        "重货按",
+        "200",
+        "1",
+        "CBM",
+        "最低消费",
+        "0",
+        "开船后约",
+        "25",
+        "天到达印度海外仓库",
+        "打绿色编织袋交仓",
+        "HDDP-5类"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-6类",
+      "category": "cargo_note",
+      "title": "HDDP-6类 货类说明",
+      "content": "美容仪器, 纯灯泡灯管, LED灯, LED拼接屏, 灯条, 智能插头, 智能插座, 各种电源适配器, 太阳能路灯, 电线线缆, 工业打印机, 智能扫地机, 充电桩, 电动牙刷, 假发, 电动剃须刀, 空白PCB板, 空调, 不带电太阳能逆变器",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-6类"
+      ],
+      "keywords": [
+        "HDDP",
+        "6",
+        "货类说明",
+        "美容仪器",
+        "纯灯泡灯管",
+        "LED",
+        "拼接屏",
+        "灯条",
+        "智能插头",
+        "智能插座",
+        "各种电源适配器",
+        "太阳能路灯",
+        "电线线缆",
+        "工业打印机",
+        "智能扫地机",
+        "充电桩",
+        "电动牙刷",
+        "假发",
+        "电动剃须刀",
+        "空白",
+        "PCB",
+        "空调",
+        "不带电太阳能逆变器",
+        "HDDP-6类",
+        "美容仪器, 纯灯泡灯管, LED灯, LED拼接屏, 灯条,"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-7类",
+      "category": "cargo_note",
+      "title": "HDDP-7类 货类说明",
+      "content": "内衣内裤 泳衣",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-7类"
+      ],
+      "keywords": [
+        "HDDP",
+        "7",
+        "货类说明",
+        "内衣内裤",
+        "泳衣",
+        "HDDP-7类",
+        "内衣内裤 泳衣"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_HDDP-8类",
+      "category": "cargo_note",
+      "title": "HDDP-8类 货类说明",
+      "content": "摄像头, 安防产品, 蓝牙音箱耳机键盘鼠标, 线路板, 电视机显示屏, 热敏打印机, 体重秤, 路由器, 条形码扫描器, 胶水墨水, 洗护套装及普通化妆品等, 额温枪血氧仪等医疗产品, 普通化工, 激光类机器, 普通化工",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-8类"
+      ],
+      "keywords": [
+        "HDDP",
+        "8",
+        "货类说明",
+        "摄像头",
+        "安防产品",
+        "蓝牙音箱耳机键盘鼠标",
+        "线路板",
+        "电视机显示屏",
+        "热敏打印机",
+        "体重秤",
+        "路由器",
+        "条形码扫描器",
+        "胶水墨水",
+        "洗护套装及普通化妆品等",
+        "额温枪血氧仪等医疗产品",
+        "普通化工",
+        "激光类机器",
+        "HDDP-8类",
+        "摄像头, 安防产品, 蓝牙音箱耳机键盘鼠标, 线路板, 电视"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_HDDP-8类",
+      "category": "cargo_note",
+      "title": "HDDP-8类 注意事项",
+      "content": "重货按200KG:1CBM\n最低消费1CBM\n开船后约25-30天到达印度海外仓库\n打绿色编织袋交仓",
+      "applies_to": [
+        "印度海派DDP",
+        "HDDP-8类"
+      ],
+      "keywords": [
+        "HDDP",
+        "8",
+        "注意事项",
+        "重货按",
+        "200",
+        "1",
+        "CBM",
+        "最低消费",
+        "开船后约",
+        "25",
+        "30",
+        "天到达印度海外仓库",
+        "打绿色编织袋交仓",
+        "HDDP-8类"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "warehouse_印度海派DDP",
+      "category": "delivery",
+      "title": "印度海派DDP 仓库说明",
+      "content": "默认交货/自提仓库：印度孟买仓。价格组成：海运费 + 派送费",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "印度海派",
+        "DDP",
+        "仓库说明",
+        "默认交货",
+        "自提仓库",
+        "印度孟买仓",
+        "价格组成",
+        "海运费",
+        "派送费",
+        "仓库"
+      ],
+      "source_sheet": "印度海派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_1. 超大件费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 1. 超大件费：",
+      "content": "单件重量超50KG不算超大件，但需加叉车脚，不收超重费；\n单件重量超100KG或单边长度150CM≤200CM加收RMB100/件； \n单件重量超500KG或单边长度200CM≤240加收RMB200/件； \n单件重量超1000KG或单边长度240CM<380CM加收RMB500/件； \n超出以上单询。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "1",
+        "超大件费",
+        "单件重量超",
+        "50",
+        "不算超大件",
+        "但需加叉车脚",
+        "不收超重费",
+        "100",
+        "或单边长度",
+        "150",
+        "200",
+        "加收",
+        "RMB",
+        "500",
+        "240",
+        "1000",
+        "380",
+        "超出以上单询",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_2. 报关费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 2. 报关费：",
+      "content": "接受一般贸易报关，报关费杂费RMB500/票，续页RMB50/页；时效慢1-2天。报关件最低重量要求15KG计费重，不足15KG按15KG计费。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "2",
+        "报关费",
+        "接受一般贸易报关",
+        "报关费杂费",
+        "RMB",
+        "500",
+        "续页",
+        "50",
+        "时效慢",
+        "1",
+        "报关件最低重量要求",
+        "15",
+        "计费重",
+        "不足",
+        "计费",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_3. 代收代付：",
+      "category": "surcharge",
+      "title": "印度空派DDP 3. 代收代付：",
+      "content": "可提供印度当地的运费及货款的代收服务，按当天市场汇率，手续费为代收总金额的5%。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "3",
+        "代收代付",
+        "可提供印度当地的运费及货款的代收服务",
+        "按当天市场汇率",
+        "手续费为代收总金额的",
+        "5",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_4. 保险服务：",
+      "category": "surcharge",
+      "title": "印度空派DDP 4. 保险服务：",
+      "content": "保费具体请咨询我司相关人员（投保时间截止于交货当天18：30前提出，无投保则视为默认我司赔偿原则）。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "4",
+        "保险服务",
+        "保费具体请咨询我司相关人员",
+        "投保时间截止于交货当天",
+        "18",
+        "30",
+        "前提出",
+        "无投保则视为默认我司赔偿原则",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_5. 增值服务：",
+      "category": "surcharge",
+      "title": "印度空派DDP 5. 增值服务：",
+      "content": "编织袋加固RMB5/个，换纸箱RMB10/个（根据仓库现有包材提供服务，无论大小统一收费），其他木架木箱加固实报实销。\n部分货物接受香港交货，操作费RMB500/票。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "5",
+        "增值服务",
+        "编织袋加固",
+        "RMB",
+        "换纸箱",
+        "10",
+        "根据仓库现有包材提供服务",
+        "无论大小统一收费",
+        "其他木架木箱加固实报实销",
+        "部分货物接受香港交货",
+        "操作费",
+        "500",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_6. 仓租：",
+      "category": "surcharge",
+      "title": "印度空派DDP 6. 仓租：",
+      "content": "货物到达印度海外仓后7自然日内免仓租（不包含已预约亚马逊提取货物等待时间），第8天起仓储费为RMB10/CBM/天 。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "6",
+        "仓租",
+        "货物到达印度海外仓后",
+        "7",
+        "自然日内免仓租",
+        "不包含已预约亚马逊提取货物等待时间",
+        "8",
+        "天起仓储费为",
+        "RMB",
+        "10",
+        "CBM",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_7. 改单费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 7. 改单费：",
+      "content": "货物到达印度海外仓后，如需更改自提或派送，我司收取RMB100/次/票改单费。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "7",
+        "改单费",
+        "货物到达印度海外仓后",
+        "如需更改自提或派送",
+        "我司收取",
+        "RMB",
+        "100",
+        "票改单费",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_8. POD费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 8. POD费：",
+      "content": "关于需要纸质POD的要求:请贵司在交货后提供资料的同时告知我司客服需要纸质POD，费用RMB200/票；如没有要求，我司不保证一定给出纸质POD。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "8",
+        "POD",
+        "关于需要纸质",
+        "的要求",
+        "请贵司在交货后提供资料的同时告知我司客服需要纸质",
+        "费用",
+        "RMB",
+        "200",
+        "如没有要求",
+        "我司不保证一定给出纸质",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_9. 退仓费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 9. 退仓费：",
+      "content": "货物已入仓我司广州/深圳仓后，如因客户瞒报谎报等非我司原因造成的退仓，将收取200/票退仓操作费。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "9",
+        "退仓费",
+        "货物已入仓我司广州",
+        "深圳仓后",
+        "如因客户瞒报谎报等非我司原因造成的退仓",
+        "将收取",
+        "200",
+        "票退仓操作费",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空派DDP_10. 产品标签MRP处理费：",
+      "category": "surcharge",
+      "title": "印度空派DDP 10. 产品标签MRP处理费：",
+      "content": "关于亚马逊货物，送进中国仓库前，建议贴SKU标时不要贴上带MRP:Rs**** 或 MRP:****INR的内容，货物到达印度仓库后，我司代贴MRP标签费用：RMB1/个处理费，最低消费RMB300/票；待货物到达我司印度仓库后, 卖家在亚马逊后台预约亚马逊物流到仓库提货。",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "10",
+        "产品标签",
+        "MRP",
+        "处理费",
+        "关于亚马逊货物",
+        "送进中国仓库前",
+        "建议贴",
+        "SKU",
+        "标时不要贴上带",
+        "INR",
+        "的内容",
+        "货物到达印度仓库后",
+        "我司代贴",
+        "标签费用",
+        "RMB",
+        "1",
+        "个处理费",
+        "最低消费",
+        "300",
+        "待货物到达我司印度仓库后",
+        "卖家在亚马逊后台预约亚马逊物流到仓库提货",
+        "附加费",
+        "印度空派DDP"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-1类",
+      "category": "cargo_note",
+      "title": "KDDP-1类 货类说明",
+      "content": "鞋材, 服装辅料等（不含锆石）\n（网钻, 烫钻等鞋面+RMB2/KG）",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-1类"
+      ],
+      "keywords": [
+        "KDDP",
+        "1",
+        "货类说明",
+        "鞋材",
+        "服装辅料等",
+        "不含锆石",
+        "网钻",
+        "烫钻等鞋面",
+        "RMB",
+        "2",
+        "KDDP-1类",
+        "鞋材, 服装辅料等（不含锆石）\n（网钻, 烫钻等鞋面+RMB"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_KDDP-1类",
+      "category": "cargo_note",
+      "title": "KDDP-1类 注意事项",
+      "content": "普货类\n体积重按/6000\n约5-8工作日到达印度海外仓库",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-1类"
+      ],
+      "keywords": [
+        "KDDP",
+        "1",
+        "注意事项",
+        "普货类",
+        "体积重按",
+        "6000",
+        "5",
+        "8",
+        "工作日到达印度海外仓库",
+        "KDDP-1类"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-2类",
+      "category": "cargo_note",
+      "title": "KDDP-2类 货类说明",
+      "content": "塑料制品, 手机外壳, 保护膜, 装饰材料, 普通门锁, 普通五金配件, 手表带, 眼镜框, 五金小工具, 墙纸, 普通宣传册",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-2类"
+      ],
+      "keywords": [
+        "KDDP",
+        "2",
+        "货类说明",
+        "塑料制品",
+        "手机外壳",
+        "保护膜",
+        "装饰材料",
+        "普通门锁",
+        "普通五金配件",
+        "手表带",
+        "眼镜框",
+        "五金小工具",
+        "墙纸",
+        "普通宣传册",
+        "KDDP-2类",
+        "塑料制品, 手机外壳, 保护膜, 装饰材料, 普通门锁, 普"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-3类",
+      "category": "cargo_note",
+      "title": "KDDP-3类 货类说明",
+      "content": "有线键盘鼠标, 数据线, 有线耳机, 无粉硒鼓, 普通摩配汽配, 背包, 行李箱, 口罩, 化妆刷, 模具, 手机钢化膜, 螺丝螺帽, 不锈钢杯, 圆珠笔, 普通内容书本, 气压升降椅, 童装, 服装, 毛巾, 围巾, 帽子等大部分纺织品",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-3类"
+      ],
+      "keywords": [
+        "KDDP",
+        "3",
+        "货类说明",
+        "有线键盘鼠标",
+        "数据线",
+        "有线耳机",
+        "无粉硒鼓",
+        "普通摩配汽配",
+        "背包",
+        "行李箱",
+        "口罩",
+        "化妆刷",
+        "模具",
+        "手机钢化膜",
+        "螺丝螺帽",
+        "不锈钢杯",
+        "圆珠笔",
+        "普通内容书本",
+        "气压升降椅",
+        "童装",
+        "服装",
+        "毛巾",
+        "围巾",
+        "帽子等大部分纺织品",
+        "KDDP-3类",
+        "有线键盘鼠标, 数据线, 有线耳机, 无粉硒鼓, 普通摩配汽"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-4类",
+      "category": "cargo_note",
+      "title": "KDDP-4类 货类说明",
+      "content": "陶瓷制品, 皮鞋运动鞋休闲鞋等鞋类, PU布卷布料, 人造假发, 空白PCB线路板, 普通眼镜, 合金类锯片钻头, 普通机器, 有线麦克风, 智能门锁",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-4类"
+      ],
+      "keywords": [
+        "KDDP",
+        "4",
+        "货类说明",
+        "陶瓷制品",
+        "皮鞋运动鞋休闲鞋等鞋类",
+        "布卷布料",
+        "人造假发",
+        "空白",
+        "PCB",
+        "线路板",
+        "普通眼镜",
+        "合金类锯片钻头",
+        "普通机器",
+        "有线麦克风",
+        "智能门锁",
+        "KDDP-4类",
+        "陶瓷制品, 皮鞋运动鞋休闲鞋等鞋类, PU布卷布料, 人造假"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-5类",
+      "category": "cargo_note",
+      "title": "KDDP-5类 货类说明",
+      "content": "内衣内裤, 蓝牙耳机, 蓝牙音箱, 智能手表, 手机充电头, 电源适配器, LED灯, LED驱动, 美容仪器, 制氧机, 成品线路板, 人造首饰, 路由器, 摄像头, 家庭自动化开关, 无线麦克风, 可视门铃, 车载DVD/GPS, 墨镜, 热敏打印机, 家用交换机, POS机, 机顶盒, 投影仪, 手机屏幕（带总成按6类）",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-5类"
+      ],
+      "keywords": [
+        "KDDP",
+        "5",
+        "货类说明",
+        "内衣内裤",
+        "蓝牙耳机",
+        "蓝牙音箱",
+        "智能手表",
+        "手机充电头",
+        "电源适配器",
+        "LED",
+        "驱动",
+        "美容仪器",
+        "制氧机",
+        "成品线路板",
+        "人造首饰",
+        "路由器",
+        "摄像头",
+        "家庭自动化开关",
+        "无线麦克风",
+        "可视门铃",
+        "车载",
+        "DVD",
+        "GPS",
+        "墨镜",
+        "热敏打印机",
+        "家用交换机",
+        "POS",
+        "机顶盒",
+        "投影仪",
+        "手机屏幕",
+        "KDDP-5类",
+        "内衣内裤, 蓝牙耳机, 蓝牙音箱, 智能手表, 手机充电头,"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_KDDP-5类",
+      "category": "cargo_note",
+      "title": "KDDP-5类 注意事项",
+      "content": "涉证类\n体积重按/6000\n约7-10工作日到达印度海外仓库\n卡板货&木箱单询",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-5类"
+      ],
+      "keywords": [
+        "KDDP",
+        "5",
+        "注意事项",
+        "涉证类",
+        "体积重按",
+        "6000",
+        "7",
+        "10",
+        "工作日到达印度海外仓库",
+        "卡板货",
+        "木箱单询",
+        "KDDP-5类"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-6类",
+      "category": "cargo_note",
+      "title": "KDDP-6类 货类说明",
+      "content": "其他特殊蓝牙产品, 条形码扫描器, 测试仪, 补偿器, 等高价值电子产品, 办公显示器, 家用交换机, 牙钻机（超高价值产品单独确认）",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-6类"
+      ],
+      "keywords": [
+        "KDDP",
+        "6",
+        "货类说明",
+        "其他特殊蓝牙产品",
+        "条形码扫描器",
+        "测试仪",
+        "补偿器",
+        "等高价值电子产品",
+        "办公显示器",
+        "家用交换机",
+        "牙钻机",
+        "超高价值产品单独确认",
+        "KDDP-6类",
+        "其他特殊蓝牙产品, 条形码扫描器, 测试仪, 补偿器, 等高"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-移动电源",
+      "category": "cargo_note",
+      "title": "KDDP-移动电源 货类说明",
+      "content": "无牌不超功率的移动电源/充电宝",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-移动电源"
+      ],
+      "keywords": [
+        "KDDP",
+        "移动电源",
+        "货类说明",
+        "无牌不超功率的移动电源",
+        "充电宝",
+        "KDDP-移动电源",
+        "无牌不超功率的移动电源/充电宝"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_KDDP-移动电源",
+      "category": "cargo_note",
+      "title": "KDDP-移动电源 注意事项",
+      "content": "电池包装要求",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-移动电源"
+      ],
+      "keywords": [
+        "KDDP",
+        "移动电源",
+        "注意事项",
+        "电池包装要求",
+        "KDDP-移动电源"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-纯电池",
+      "category": "cargo_note",
+      "title": "KDDP-纯电池 货类说明",
+      "content": "小功率纯电（单个5KG以内超功率电池+10/KG）",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-纯电池"
+      ],
+      "keywords": [
+        "KDDP",
+        "纯电池",
+        "货类说明",
+        "小功率纯电",
+        "单个",
+        "5",
+        "以内超功率电池",
+        "10",
+        "KDDP-纯电池",
+        "小功率纯电（单个5KG以内超功率电池+10/KG）"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_KDDP-纯电池",
+      "category": "cargo_note",
+      "title": "KDDP-纯电池 注意事项",
+      "content": "电池包装要求",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-纯电池"
+      ],
+      "keywords": [
+        "KDDP",
+        "纯电池",
+        "注意事项",
+        "电池包装要求",
+        "KDDP-纯电池"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDP-化妆品",
+      "category": "cargo_note",
+      "title": "KDDP-化妆品 货类说明",
+      "content": "眼线笔，眉笔，身体乳，面霜，口红，粉底，面膜\n（此渠道只接受单一品名，多品名单询）",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-化妆品"
+      ],
+      "keywords": [
+        "KDDP",
+        "化妆品",
+        "货类说明",
+        "眼线笔",
+        "眉笔",
+        "身体乳",
+        "面霜",
+        "口红",
+        "粉底",
+        "面膜",
+        "此渠道只接受单一品名",
+        "多品名单询",
+        "KDDP-化妆品",
+        "眼线笔，眉笔，身体乳，面霜，口红，粉底，面膜\n（此渠道只接受"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_KDDP-化妆品",
+      "category": "cargo_note",
+      "title": "KDDP-化妆品 注意事项",
+      "content": "纸箱中性、必须硬朗",
+      "applies_to": [
+        "印度空派DDP",
+        "KDDP-化妆品"
+      ],
+      "keywords": [
+        "KDDP",
+        "化妆品",
+        "注意事项",
+        "纸箱中性",
+        "必须硬朗",
+        "KDDP-化妆品"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "warehouse_印度空派DDP",
+      "category": "delivery",
+      "title": "印度空派DDP 仓库说明",
+      "content": "默认交货/自提仓库：印度新德里仓。价格组成：空运费 + 派送费",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "印度空派",
+        "DDP",
+        "仓库说明",
+        "默认交货",
+        "自提仓库",
+        "印度新德里仓",
+        "价格组成",
+        "空运费",
+        "派送费",
+        "仓库"
+      ],
+      "source_sheet": "印度空派DDP",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_1. 超大件费：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 1. 超大件费：",
+      "content": "单件重量35-40公斤需加收超重费用RMB150/件，超出单询；单边尺寸不超过150CM，三边之和不超过200CM。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "1",
+        "超大件费",
+        "单件重量",
+        "35",
+        "40",
+        "公斤需加收超重费用",
+        "RMB",
+        "150",
+        "超出单询",
+        "单边尺寸不超过",
+        "三边之和不超过",
+        "200",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_2. 报关费：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 2. 报关费：",
+      "content": "接受一般贸易报关，报关费杂费RMB500/票，续页RMB50/页；时效慢1-2天。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "2",
+        "报关费",
+        "接受一般贸易报关",
+        "报关费杂费",
+        "RMB",
+        "500",
+        "续页",
+        "50",
+        "时效慢",
+        "1",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_3. 关税预付：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 3. 关税预付：",
+      "content": "可接受税金预付，需加收手续费5%(最低收费标准RMB100/票)，发件人出货时需在清单上注明DTP，否则相关责任由发件人承担。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "3",
+        "关税预付",
+        "可接受税金预付",
+        "需加收手续费",
+        "5",
+        "最低收费标准",
+        "RMB",
+        "100",
+        "发件人出货时需在清单上注明",
+        "DTP",
+        "否则相关责任由发件人承担",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_4. 保险服务：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 4. 保险服务：",
+      "content": "贵重高价值货物，需自行购买保险。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "4",
+        "保险服务",
+        "贵重高价值货物",
+        "需自行购买保险",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_5. 增值服务：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 5. 增值服务：",
+      "content": "编织袋加固RMB5/个，换纸箱RMB10/个（根据仓库现有包材提供服务，无论大小统一收费），其他木架木箱加固实报实销。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "5",
+        "增值服务",
+        "编织袋加固",
+        "RMB",
+        "换纸箱",
+        "10",
+        "根据仓库现有包材提供服务",
+        "无论大小统一收费",
+        "其他木架木箱加固实报实销",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_6. 仓租：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 6. 仓租：",
+      "content": "货物到达印度分拨中心后7自然日内免仓租（不包含已预约亚马逊提取货物等待时间），第8天起仓储费为30RMB/CBM/天 。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "6",
+        "仓租",
+        "货物到达印度分拨中心后",
+        "7",
+        "自然日内免仓租",
+        "不包含已预约亚马逊提取货物等待时间",
+        "8",
+        "天起仓储费为",
+        "30",
+        "RMB",
+        "CBM",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "surcharge_印度空运快递到门_7. 产品标签MRP处理费：",
+      "category": "surcharge",
+      "title": "印度空运快递到门 7. 产品标签MRP处理费：",
+      "content": "关于亚马逊货物，送进中国仓库前，建议贴SKU标时不要贴上带MRP:Rs**** 或 MRP:****INR的内容，货物到达印度仓库后，我司代贴MRP标签费用：RMB1/个处理费，最低消费RMB300/票；待货物到达我司印度仓库后, 卖家在亚马逊后台预约亚马逊物流到仓库提货。",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "印度空运快递到门",
+        "7",
+        "产品标签",
+        "MRP",
+        "处理费",
+        "关于亚马逊货物",
+        "送进中国仓库前",
+        "建议贴",
+        "SKU",
+        "标时不要贴上带",
+        "INR",
+        "的内容",
+        "货物到达印度仓库后",
+        "我司代贴",
+        "标签费用",
+        "RMB",
+        "1",
+        "个处理费",
+        "最低消费",
+        "300",
+        "待货物到达我司印度仓库后",
+        "卖家在亚马逊后台预约亚马逊物流到仓库提货",
+        "附加费"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDU1",
+      "category": "cargo_note",
+      "title": "KDDU1 货类说明",
+      "content": "普货无电无磁",
+      "applies_to": [
+        "印度空运快递到门",
+        "KDDU1"
+      ],
+      "keywords": [
+        "KDDU",
+        "1",
+        "货类说明",
+        "普货无电无磁",
+        "KDDU1"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDU2",
+      "category": "cargo_note",
+      "title": "KDDU2 货类说明",
+      "content": "普货无电无磁",
+      "applies_to": [
+        "印度空运快递到门",
+        "KDDU2"
+      ],
+      "keywords": [
+        "KDDU",
+        "2",
+        "货类说明",
+        "普货无电无磁",
+        "KDDU2"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDU3",
+      "category": "cargo_note",
+      "title": "KDDU3 货类说明",
+      "content": "功率小于100wh内置电/带弱磁",
+      "applies_to": [
+        "印度空运快递到门",
+        "KDDU3"
+      ],
+      "keywords": [
+        "KDDU",
+        "3",
+        "货类说明",
+        "功率小于",
+        "100",
+        "内置电",
+        "带弱磁",
+        "KDDU3",
+        "功率小于100wh内置电/带弱磁"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_desc_KDDU4",
+      "category": "cargo_note",
+      "title": "KDDU4 货类说明",
+      "content": "原品名/如实申报",
+      "applies_to": [
+        "印度空运快递到门",
+        "KDDU4"
+      ],
+      "keywords": [
+        "KDDU",
+        "4",
+        "货类说明",
+        "原品名",
+        "如实申报",
+        "KDDU4",
+        "原品名/如实申报"
+      ],
+      "source_sheet": "印度空运快递到门",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_空运DAP_DDU_执行日期: 2025-3-18",
+      "category": "cargo_note",
+      "title": "空运DAP_DDU_执行日期: 2025-3-18 注意事项",
+      "content": "币种:RMB",
+      "applies_to": [
+        "印度空运DAP&DDU",
+        "空运DAP_DDU_执行日期: 2025-3-18"
+      ],
+      "keywords": [
+        "空运",
+        "DAP",
+        "DDU",
+        "执行日期",
+        "2025",
+        "3",
+        "18",
+        "注意事项",
+        "币种",
+        "RMB",
+        "空运DAP_DDU_执行日期: 2025-3-18"
+      ],
+      "source_sheet": "印度空运DAP&DDU",
+      "source_row": null
+    },
+    {
+      "doc_id": "cargo_notes_空运DAP_DDU_广州/深圳等大陆起运点",
+      "category": "cargo_note",
+      "title": "空运DAP_DDU_广州/深圳等大陆起运点 注意事项",
+      "content": "此渠道服务于客户自主抬头清关，可出BOE进口文件，我司代理清关，出货前提供箱单及收件人资质提前审单",
+      "applies_to": [
+        "印度空运DAP&DDU",
+        "空运DAP_DDU_广州/深圳等大陆起运点"
+      ],
+      "keywords": [
+        "空运",
+        "DAP",
+        "DDU",
+        "广州",
+        "深圳等大陆起运点",
+        "注意事项",
+        "此渠道服务于客户自主抬头清关",
+        "可出",
+        "BOE",
+        "进口文件",
+        "我司代理清关",
+        "出货前提供箱单及收件人资质提前审单",
+        "空运DAP_DDU_广州/深圳等大陆起运点"
+      ],
+      "source_sheet": "印度空运DAP&DDU",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_volume_weight_air",
+      "category": "billing_rule",
+      "title": "volume_weight_air",
+      "content": "空派体积重 = 长(cm) × 宽(cm) × 高(cm) ÷ 6000，不分泡，与实重取大者计费",
+      "applies_to": [
+        "印度空派DDP",
+        "DDP大包价",
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "volume",
+        "weight",
+        "air",
+        "空派体积重",
+        "6000",
+        "不分泡",
+        "与实重取大者计费",
+        "volume_weight_air",
+        "空派体积重 = 长(cm) × 宽(cm"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_sea_volumetric_ratio_300",
+      "category": "billing_rule",
+      "title": "sea_volumetric_ratio_300",
+      "content": "海派 HDDP-1/2 重货按 300KG:1CBM 换算，与实重取大者计费",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "sea",
+        "volumetric",
+        "ratio",
+        "300",
+        "海派",
+        "HDDP",
+        "1",
+        "2",
+        "重货按",
+        "CBM",
+        "换算",
+        "与实重取大者计费",
+        "sea_volumetric_ratio_300",
+        "海派 HDDP-1/2 重货按 300K"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_sea_volumetric_ratio_200",
+      "category": "billing_rule",
+      "title": "sea_volumetric_ratio_200",
+      "content": "海派 HDDP-5/8 等重货按 200KG:1CBM 换算，与实重取大者计费",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "sea",
+        "volumetric",
+        "ratio",
+        "200",
+        "海派",
+        "HDDP",
+        "5",
+        "8",
+        "等重货按",
+        "1",
+        "CBM",
+        "换算",
+        "与实重取大者计费",
+        "sea_volumetric_ratio_200",
+        "海派 HDDP-5/8 等重货按 200"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_sea_min_cbm_0_5",
+      "category": "billing_rule",
+      "title": "sea_min_cbm_0_5",
+      "content": "海派多数品类最低消费 0.5CBM，不足 0.5CBM 按 0.5CBM 计费",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "sea",
+        "min",
+        "cbm",
+        "0",
+        "5",
+        "海派多数品类最低消费",
+        "不足",
+        "计费",
+        "sea_min_cbm_0_5",
+        "海派多数品类最低消费 0.5CBM，不足"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_sea_min_cbm_1",
+      "category": "billing_rule",
+      "title": "sea_min_cbm_1",
+      "content": "海派 HDDP-8类 最低消费 1CBM，不足 1CBM 按 1CBM 计费",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "sea",
+        "min",
+        "cbm",
+        "1",
+        "海派",
+        "HDDP",
+        "8",
+        "最低消费",
+        "不足",
+        "计费",
+        "sea_min_cbm_1",
+        "海派 HDDP-8类 最低消费 1CBM"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_customs_min_billable_weight_15kg",
+      "category": "billing_rule",
+      "title": "customs_min_billable_weight_15kg",
+      "content": "空派报关件最低重量要求 15KG 计费重，不足 15KG 按 15KG 计费",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "customs",
+        "min",
+        "billable",
+        "weight",
+        "15",
+        "空派报关件最低重量要求",
+        "计费重",
+        "不足",
+        "计费",
+        "customs_min_billable_weight_15kg",
+        "空派报关件最低重量要求 15KG 计费重"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_sea_ddu_min_cbm_5",
+      "category": "billing_rule",
+      "title": "sea_ddu_min_cbm_5",
+      "content": "海运 DDU 那瓦西瓦/新德里海运费低消 5CBM，不足 5CBM 按 5CBM 计费",
+      "applies_to": [
+        "印度海运DDU"
+      ],
+      "keywords": [
+        "sea",
+        "ddu",
+        "min",
+        "cbm",
+        "5",
+        "海运",
+        "那瓦西瓦",
+        "新德里海运费低消",
+        "不足",
+        "计费",
+        "sea_ddu_min_cbm_5",
+        "海运 DDU 那瓦西瓦/新德里海运费低消"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_delivery_min_ticket_sea",
+      "category": "billing_rule",
+      "title": "delivery_min_ticket_sea",
+      "content": "海派孟买仓派送最低消费 100 RMB/票",
+      "applies_to": [
+        "印度海派DDP"
+      ],
+      "keywords": [
+        "delivery",
+        "min",
+        "ticket",
+        "sea",
+        "海派孟买仓派送最低消费",
+        "100",
+        "RMB",
+        "delivery_min_ticket_sea",
+        "海派孟买仓派送最低消费 100 RMB/"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_delivery_min_ticket_air_zone1",
+      "category": "billing_rule",
+      "title": "delivery_min_ticket_air_zone1",
+      "content": "空派新德里 1 区派送最低消费 50 RMB/票",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "delivery",
+        "min",
+        "ticket",
+        "air",
+        "zone",
+        "1",
+        "空派新德里",
+        "区派送最低消费",
+        "50",
+        "RMB",
+        "delivery_min_ticket_air_zone1",
+        "空派新德里 1 区派送最低消费 50 R"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_oda_remote_surcharge",
+      "category": "billing_rule",
+      "title": "oda_remote_surcharge",
+      "content": "ODA 偏远分区（如 18-19****、78-79****）派送费 15 RMB/KG，最低 100 RMB/票",
+      "applies_to": [
+        "印度海派DDP",
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "oda",
+        "remote",
+        "surcharge",
+        "偏远分区",
+        "18",
+        "19",
+        "78",
+        "79",
+        "派送费",
+        "15",
+        "RMB",
+        "最低",
+        "100",
+        "oda_remote_surcharge",
+        "ODA 偏远分区（如 18-19****"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_fuel_surcharge_included_express",
+      "category": "billing_rule",
+      "title": "fuel_surcharge_included_express",
+      "content": "印度空运快递到门报价已含燃油附加费，不再单独加收",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "fuel",
+        "surcharge",
+        "included",
+        "express",
+        "印度空运快递到门报价已含燃油附加费",
+        "不再单独加收",
+        "fuel_surcharge_included_express",
+        "印度空运快递到门报价已含燃油附加费，不再"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_bulk_multi_product_name_fee",
+      "category": "billing_rule",
+      "title": "bulk_multi_product_name_fee",
+      "content": "DDP 大包价：品名超过 1 个，每个附加 50 RMB",
+      "applies_to": [
+        "DDP大包价"
+      ],
+      "keywords": [
+        "bulk",
+        "multi",
+        "product",
+        "name",
+        "fee",
+        "DDP",
+        "大包价",
+        "品名超过",
+        "1",
+        "每个附加",
+        "50",
+        "RMB",
+        "bulk_multi_product_name_fee",
+        "DDP 大包价：品名超过 1 个，每个附"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_air_ddp_rhinestone_surcharge",
+      "category": "billing_rule",
+      "title": "air_ddp_rhinestone_surcharge",
+      "content": "KDDP-1类 网钻/烫钻鞋面附加 +2 RMB/KG",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "air",
+        "ddp",
+        "rhinestone",
+        "surcharge",
+        "KDDP",
+        "1",
+        "网钻",
+        "烫钻鞋面附加",
+        "2",
+        "RMB",
+        "air_ddp_rhinestone_surcharge",
+        "KDDP-1类 网钻/烫钻鞋面附加 +2"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_pure_battery_overpower_surcharge",
+      "category": "billing_rule",
+      "title": "pure_battery_overpower_surcharge",
+      "content": "KDDP-纯电池 单个 5KG 以内超功率电池附加 +10 RMB/KG",
+      "applies_to": [
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "pure",
+        "battery",
+        "overpower",
+        "surcharge",
+        "KDDP",
+        "纯电池",
+        "单个",
+        "5",
+        "以内超功率电池附加",
+        "10",
+        "RMB",
+        "pure_battery_overpower_surcharge",
+        "KDDP-纯电池 单个 5KG 以内超功"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_express_oversize_weight_35_40kg",
+      "category": "billing_rule",
+      "title": "express_oversize_weight_35_40kg",
+      "content": "快递到门单件 35-40KG 加收超重费 150 RMB/件",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "express",
+        "oversize",
+        "weight",
+        "35",
+        "40",
+        "快递到门单件",
+        "加收超重费",
+        "150",
+        "RMB",
+        "express_oversize_weight_35_40kg",
+        "快递到门单件 35-40KG 加收超重费"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_storage_free_days_7",
+      "category": "billing_rule",
+      "title": "storage_free_days_7",
+      "content": "货物到达印度仓后 7 自然日内免仓租，第 8 天起按 CBM 计仓租",
+      "applies_to": [
+        "*"
+      ],
+      "keywords": [
+        "storage",
+        "free",
+        "days",
+        "7",
+        "货物到达印度仓后",
+        "自然日内免仓租",
+        "8",
+        "天起按",
+        "CBM",
+        "计仓租",
+        "storage_free_days_7",
+        "货物到达印度仓后 7 自然日内免仓租，第"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "billing_tariff_prepay_handling_fee",
+      "category": "billing_rule",
+      "title": "tariff_prepay_handling_fee",
+      "content": "关税预付手续费 5%，最低 100 RMB/票",
+      "applies_to": [
+        "印度空运快递到门"
+      ],
+      "keywords": [
+        "tariff",
+        "prepay",
+        "handling",
+        "fee",
+        "关税预付手续费",
+        "5",
+        "最低",
+        "100",
+        "RMB",
+        "tariff_prepay_handling_fee",
+        "关税预付手续费 5%，最低 100 RM"
+      ],
+      "source_sheet": "meta_rules",
+      "source_row": null
+    },
+    {
+      "doc_id": "oda_remote_policy",
+      "category": "delivery",
+      "title": "ODA 偏远邮编分区",
+      "content": "印度 ODA 偏远分区共 64 个邮编前缀需额外派送费。示例前缀：11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33。具体以 ODA 邮编表及 K5 偏远 API 判定为准。",
+      "applies_to": [
+        "印度海派DDP",
+        "印度空派DDP"
+      ],
+      "keywords": [
+        "ODA",
+        "偏远邮编分区",
+        "印度",
+        "偏远分区共",
+        "64",
+        "个邮编前缀需额外派送费",
+        "示例前缀",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "具体以",
+        "邮编表及",
+        "5",
+        "偏远",
+        "邮编"
+      ],
+      "source_sheet": "ODA邮编",
+      "source_row": null
+    }
+  ],
   "rates": {
     "印度": {
       "HDDP-1类": {
         "_flat": {
-          "price": 1000,
+          "price": 1000.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -284,12 +3923,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "海绵",
-          "notes": "重货按300KG:1CBM最低消费0.5CBM开船后约25天到达印度海外仓库"
+          "notes": "重货按300KG:1CBM\n最低消费0.5CBM\n开船后约25天到达印度海外仓库"
         }
       },
       "HDDP-2类": {
         "_flat": {
-          "price": 1500,
+          "price": 1500.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -298,12 +3937,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "各类普通塑料产品, 工艺品, 仿真花",
-          "notes": ""
+          "notes": null
         }
       },
       "HDDP-3类": {
         "_flat": {
-          "price": 1800,
+          "price": 1800.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -312,12 +3951,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "箱包背包, 电动按摩椅, 有线键盘鼠标, 辅料, 鞋材, 玻璃制品, 五金工具箱及家具五金配件, 吉他小提琴, 气模, 丁晴手套, 普通汽配摩配, 墙纸, 塑料手机壳, 体育健身器材, 各类普通硅胶产品",
-          "notes": ""
+          "notes": null
         }
       },
       "HDDP-4类": {
         "_flat": {
-          "price": 2500,
+          "price": 2500.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -326,12 +3965,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "电钻工具箱, 陶瓷制品, 毛巾, 地毯, 床单三件套, 袜子, 无粉硒鼓, 眼镜框, 纯车灯, 有线耳机, 所有家具, 数据线, 车载吸尘器, 宣传册, 隔音舱, 鼠标垫",
-          "notes": ""
+          "notes": null
         }
       },
       "HDDP-5类": {
         "_flat": {
-          "price": 2600,
+          "price": 2600.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -340,12 +3979,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "PU, 无纺布, 针织布等各种布料(不含网钻), 渔网, 纱线, 手机钢化膜, 小家电, 电子锁, 制氧机, 空气净化器, 手持榨汁机, 成品眼镜, 家用灯具, 服装, 不锈钢水杯及其他不锈钢成品产品, 无牌鞋子, 大部分机器, 螺丝螺帽, 非蓝牙音箱, 电动折叠梯, 塑料颗粒",
-          "notes": "重货按200KG:1CBM最低消费0.5CBM开船后约25天到达印度海外仓库打绿色编织袋交仓"
+          "notes": "重货按200KG:1CBM\n最低消费0.5CBM\n开船后约25天到达印度海外仓库\n打绿色编织袋交仓"
         }
       },
       "HDDP-6类": {
         "_flat": {
-          "price": 3500,
+          "price": 3500.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -354,12 +3993,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "美容仪器, 纯灯泡灯管, LED灯, LED拼接屏, 灯条, 智能插头, 智能插座, 各种电源适配器, 太阳能路灯, 电线线缆, 工业打印机, 智能扫地机, 充电桩, 电动牙刷, 假发, 电动剃须刀, 空白PCB板, 空调, 不带电太阳能逆变器",
-          "notes": ""
+          "notes": null
         }
       },
       "HDDP-7类": {
         "_flat": {
-          "price": 4500,
+          "price": 4500.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -368,12 +4007,12 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "内衣内裤 泳衣",
-          "notes": ""
+          "notes": null
         }
       },
       "HDDP-8类": {
         "_flat": {
-          "price": 5200,
+          "price": 5200.0,
           "unit": "RMB/CBM",
           "channel": "印度海派DDP"
         },
@@ -382,7 +4021,7 @@
           "transport": "sea",
           "trade_term": "DDP",
           "description": "摄像头, 安防产品, 蓝牙音箱耳机键盘鼠标, 线路板, 电视机显示屏, 热敏打印机, 体重秤, 路由器, 条形码扫描器, 胶水墨水, 洗护套装及普通化妆品等, 额温枪血氧仪等医疗产品, 普通化工, 激光类机器, 普通化工",
-          "notes": "重货按200KG:1CBM最低消费1CBM开船后约25-30天到达印度海外仓库打绿色编织袋交仓"
+          "notes": "重货按200KG:1CBM\n最低消费1CBM\n开船后约25-30天到达印度海外仓库\n打绿色编织袋交仓"
         }
       },
       "KDDP-1类": {
@@ -390,25 +4029,25 @@
           "price": null,
           "unit": "RMB/KG",
           "redirect": "大包1类",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "11-49KG": {
-          "price": 40,
+          "price": 40.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 39,
+          "price": 39.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 38,
+          "price": 38.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 37,
+          "price": 37.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -416,28 +4055,28 @@
           "channel": "印度空派DDP",
           "transport": "air",
           "trade_term": "DDP",
-          "description": "鞋材, 服装辅料等（不含锆石）（网钻, 烫钻等鞋面+RMB2/KG）",
+          "description": "鞋材, 服装辅料等（不含锆石）\n（网钻, 烫钻等鞋面+RMB2/KG）",
           "notes": "普货类\n体积重按/6000\n约5-8工作日到达印度海外仓库"
         }
       },
       "KDDP-2类": {
         "11-49KG": {
-          "price": 44,
+          "price": 44.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 43,
+          "price": 43.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 42,
+          "price": 42.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 41,
+          "price": 41.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -451,22 +4090,22 @@
       },
       "KDDP-3类": {
         "11-49KG": {
-          "price": 50,
+          "price": 50.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 49,
+          "price": 49.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 48,
+          "price": 48.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 47,
+          "price": 47.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -480,22 +4119,22 @@
       },
       "KDDP-4类": {
         "11-49KG": {
-          "price": 65,
+          "price": 65.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 64,
+          "price": 64.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 63,
+          "price": 63.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 62,
+          "price": 62.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -512,25 +4151,25 @@
           "price": null,
           "unit": "RMB/KG",
           "redirect": "大包2类",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "11-49KG": {
-          "price": 75,
+          "price": 75.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 74,
+          "price": 74.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 73,
+          "price": 73.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 72,
+          "price": 72.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -544,22 +4183,22 @@
       },
       "KDDP-6类": {
         "11-49KG": {
-          "price": 90,
+          "price": 90.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 89,
+          "price": 89.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 88,
+          "price": 88.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 87,
+          "price": 87.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -576,25 +4215,25 @@
           "price": null,
           "unit": "RMB/KG",
           "redirect": "大包3类",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "11-49KG": {
-          "price": 110,
+          "price": 110.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 105,
+          "price": 105.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 100,
+          "price": 100.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 95,
+          "price": 95.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -608,22 +4247,22 @@
       },
       "KDDP-纯电池": {
         "11-49KG": {
-          "price": 125,
+          "price": 125.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 120,
+          "price": 120.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 115,
+          "price": 115.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 110,
+          "price": 110.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -637,22 +4276,22 @@
       },
       "KDDP-化妆品": {
         "11-49KG": {
-          "price": 100,
+          "price": 100.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "50-99KG": {
-          "price": 99,
+          "price": 99.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "100KG+": {
-          "price": 98,
+          "price": 98.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
         "300KG+": {
-          "price": 97,
+          "price": 97.0,
           "unit": "RMB/KG",
           "channel": "印度空派DDP"
         },
@@ -660,458 +4299,455 @@
           "channel": "印度空派DDP",
           "transport": "air",
           "trade_term": "DDP",
-          "description": "眼线笔，眉笔，身体乳，面霜，口红，粉底，面膜（此渠道只接受单一品名，多品名单询）",
+          "description": "眼线笔，眉笔，身体乳，面霜，口红，粉底，面膜\n（此渠道只接受单一品名，多品名单询）",
           "notes": "纸箱中性、必须硬朗"
         }
       },
       "KDDPD1": {
         "0.5KG": {
-          "price": 99,
+          "price": 99.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1KG": {
-          "price": 110,
+          "price": 110.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1.5KG": {
-          "price": 159,
+          "price": 159.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2KG": {
-          "price": 208,
+          "price": 208.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2.5KG": {
-          "price": 257,
+          "price": 257.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3KG": {
-          "price": 291,
+          "price": 291.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3.5KG": {
-          "price": 322,
+          "price": 322.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4KG": {
-          "price": 353,
+          "price": 353.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4.5KG": {
-          "price": 384,
+          "price": 384.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5KG": {
-          "price": 415,
+          "price": 415.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5.5KG": {
-          "price": 447,
+          "price": 447.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6KG": {
-          "price": 477,
+          "price": 477.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6.5KG": {
-          "price": 508,
+          "price": 508.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7KG": {
-          "price": 538,
+          "price": 538.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7.5KG": {
-          "price": 570,
+          "price": 570.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8KG": {
-          "price": 617,
+          "price": 617.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8.5KG": {
-          "price": 647,
+          "price": 647.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9KG": {
-          "price": 677,
+          "price": 677.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9.5KG": {
-          "price": 730,
+          "price": 730.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "10KG": {
-          "price": 760,
+          "price": 760.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "DDP大包价",
           "transport": "air",
-          "trade_term": "DDP",
-          "description": ""
+          "trade_term": "DDP"
         }
       },
       "KDDPD2": {
         "0.5KG": {
-          "price": 165,
+          "price": 165.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1KG": {
-          "price": 185,
+          "price": 185.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1.5KG": {
-          "price": 225,
+          "price": 225.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2KG": {
-          "price": 273,
+          "price": 273.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2.5KG": {
-          "price": 322,
+          "price": 322.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3KG": {
-          "price": 376,
+          "price": 376.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3.5KG": {
-          "price": 430,
+          "price": 430.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4KG": {
-          "price": 484,
+          "price": 484.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4.5KG": {
-          "price": 538,
+          "price": 538.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5KG": {
-          "price": 592,
+          "price": 592.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5.5KG": {
-          "price": 646,
+          "price": 646.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6KG": {
-          "price": 700,
+          "price": 700.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6.5KG": {
-          "price": 754,
+          "price": 754.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7KG": {
-          "price": 808,
+          "price": 808.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7.5KG": {
-          "price": 862,
+          "price": 862.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8KG": {
-          "price": 916,
+          "price": 916.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8.5KG": {
-          "price": 970,
+          "price": 970.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9KG": {
-          "price": 1024,
+          "price": 1024.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9.5KG": {
-          "price": 1078,
+          "price": 1078.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "10KG": {
-          "price": 1132,
+          "price": 1132.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "DDP大包价",
           "transport": "air",
-          "trade_term": "DDP",
-          "description": ""
+          "trade_term": "DDP"
         }
       },
       "KDDPD3": {
         "0.5KG": {
-          "price": 200,
+          "price": 200.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1KG": {
-          "price": 270,
+          "price": 270.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "1.5KG": {
-          "price": 340,
+          "price": 340.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2KG": {
-          "price": 410,
+          "price": 410.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "2.5KG": {
-          "price": 480,
+          "price": 480.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3KG": {
-          "price": 550,
+          "price": 550.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "3.5KG": {
-          "price": 620,
+          "price": 620.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4KG": {
-          "price": 690,
+          "price": 690.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "4.5KG": {
-          "price": 760,
+          "price": 760.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5KG": {
-          "price": 830,
+          "price": 830.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "5.5KG": {
-          "price": 900,
+          "price": 900.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6KG": {
-          "price": 970,
+          "price": 970.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "6.5KG": {
-          "price": 1040,
+          "price": 1040.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7KG": {
-          "price": 1110,
+          "price": 1110.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "7.5KG": {
-          "price": 1180,
+          "price": 1180.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8KG": {
-          "price": 1250,
+          "price": 1250.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "8.5KG": {
-          "price": 1320,
+          "price": 1320.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9KG": {
-          "price": 1390,
+          "price": 1390.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "9.5KG": {
-          "price": 1460,
+          "price": 1460.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "10KG": {
-          "price": 1530,
+          "price": 1530.0,
           "unit": "RMB/票",
-          "channel": "印度空派DDP"
+          "channel": "DDP大包价"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "DDP大包价",
           "transport": "air",
-          "trade_term": "DDP",
-          "description": ""
+          "trade_term": "DDP"
         }
       },
       "KDDU1": {
         "首重0.5KG": {
-          "price": 45,
+          "price": 45.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "续重0.5KG": {
-          "price": 23,
+          "price": 23.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "11-20KG": {
-          "price": 38,
+          "price": 38.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "21-50KG": {
-          "price": 36,
+          "price": 36.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "51-100KG": {
-          "price": 33,
+          "price": 33.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "101-300KG": {
-          "price": 31,
+          "price": 31.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "300KG+": {
-          "price": 30,
+          "price": 30.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运快递到门",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DDU",
           "description": "普货无电无磁"
         }
       },
       "KDDU2": {
         "51-100KG": {
-          "price": 30,
+          "price": 30.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "101-300KG": {
-          "price": 29,
+          "price": 29.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "300KG+": {
-          "price": 28,
+          "price": 28.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运快递到门",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DDU",
           "description": "普货无电无磁"
         }
       },
       "KDDU3": {
         "首重0.5KG": {
-          "price": 50,
+          "price": 50.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "续重0.5KG": {
-          "price": 25,
+          "price": 25.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "11-20KG": {
-          "price": 48,
+          "price": 48.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "21-50KG": {
-          "price": 47,
+          "price": 47.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "51-100KG": {
-          "price": 46,
+          "price": 46.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "101-300KG": {
-          "price": 45,
+          "price": 45.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "300KG+": {
-          "price": 44,
+          "price": 44.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运快递到门",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DDU",
           "description": "功率小于100wh内置电/带弱磁"
         }
       },
       "KDDU4": {
         "首重0.5KG": {
-          "price": 170,
+          "price": 170.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "续重0.5KG": {
-          "price": 38,
+          "price": 38.0,
           "unit": "RMB",
-          "channel": "印度空派DDP"
+          "channel": "印度空运快递到门"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运快递到门",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DDU",
           "description": "原品名/如实申报"
         }
       },
@@ -1137,64 +4773,62 @@
       },
       "空运DAP_DDU_广州/深圳等大陆起运点": {
         "100KG+": {
-          "price": 20,
+          "price": 20.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "300KG+": {
-          "price": 19,
+          "price": 19.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "500KG+": {
-          "price": 18,
+          "price": 18.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "1000KG+": {
-          "price": 17,
+          "price": 17.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运DAP&DDU",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DAP/DDU",
           "origin": "广州/深圳等大陆起运点",
           "destination": "印度机场",
-          "notes": "此渠道服务于客户自主抬头清关，可出BOE进口文件，我司代理清关，出货前提供箱单及收件人资质提前审单",
-          "description": ""
+          "notes": "此渠道服务于客户自主抬头清关，可出BOE进口文件，我司代理清关，出货前提供箱单及收件人资质提前审单"
         }
       },
       "空运DAP_DDU_香港等境外起运点": {
         "100KG+": {
-          "price": 25,
+          "price": 25.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "300KG+": {
-          "price": 24,
+          "price": 24.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "500KG+": {
-          "price": 23,
+          "price": 23.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "1000KG+": {
-          "price": 22,
+          "price": 22.0,
           "unit": "RMB/KG",
-          "channel": "印度空派DDP"
+          "channel": "印度空运DAP&DDU"
         },
         "_meta": {
-          "channel": "印度空派DDP",
+          "channel": "印度空运DAP&DDU",
           "transport": "air",
-          "trade_term": "DDP",
+          "trade_term": "DAP/DDU",
           "origin": "香港等境外起运点",
           "destination": "印度机场",
-          "notes": null,
-          "description": ""
+          "notes": null
         }
       },
       "空运DAP_DDU_附加费及注意事项": {
@@ -1339,17 +4973,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "执行日期: 2025-3-18",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "执行日期: 2025-3-18"
         }
       },
       "海运DDU_中国-印度海运DDU（价格仅到印度码头, 派送费另算）": {
@@ -1364,117 +4995,102 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "中国-印度海运DDU（价格仅到印度码头, 派送费另算）",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "中国-印度海运DDU（价格仅到印度码头, 派送费另算）"
         }
       },
       "海运DDU_蛇口": {
         "那瓦西瓦海运费": {
-          "price": 1200,
+          "price": 1200.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "新德里海运费": {
-          "price": 1600,
+          "price": 1600.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": 500.0,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "蛇口",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "蛇口"
         }
       },
       "海运DDU_宁波": {
         "那瓦西瓦海运费": {
-          "price": 1200,
+          "price": 1200.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "新德里海运费": {
-          "price": 1600,
+          "price": 1600.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": 1000.0,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "宁波",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "宁波"
         }
       },
       "海运DDU_上海": {
         "那瓦西瓦海运费": {
-          "price": 1300,
+          "price": 1300.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "新德里海运费": {
-          "price": 1700,
+          "price": 1700.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": 1000.0,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "上海",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "上海"
         }
       },
       "海运DDU_青岛": {
         "那瓦西瓦海运费": {
-          "price": 1500,
+          "price": 1500.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "新德里海运费": {
-          "price": 1900,
+          "price": 1900.0,
           "unit": "RMB/CBM",
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": 2000.0,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "青岛",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "青岛"
         }
       },
       "海运DDU_附加费及注意事项": {
@@ -1489,17 +5105,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "附加费及注意事项",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "附加费及注意事项"
         }
       },
       "海运DDU_1. 亚马逊货件注意事项：": {
@@ -1514,17 +5127,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "1. 亚马逊货件注意事项：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "1. 亚马逊货件注意事项："
         }
       },
       "海运DDU_2. 资料要求：": {
@@ -1539,17 +5149,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "2. 资料要求：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "2. 资料要求："
         }
       },
       "海运DDU_3. 报关费：": {
@@ -1564,17 +5171,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "3. 报关费：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "3. 报关费："
         }
       },
       "海运DDU_4. 保险服务：": {
@@ -1589,17 +5193,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "4. 保险服务：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "4. 保险服务："
         }
       },
       "海运DDU_5. 包装要求：": {
@@ -1614,17 +5215,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "5. 包装要求：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "5. 包装要求："
         }
       },
       "海运DDU_6. 仓租：": {
@@ -1639,17 +5237,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "6. 仓租：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "6. 仓租："
         }
       },
       "海运DDU_7. 改单费：": {
@@ -1664,17 +5259,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "7. 改单费：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "7. 改单费："
         }
       },
       "海运DDU_8. 退仓费：": {
@@ -1689,17 +5281,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "8. 退仓费：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "8. 退仓费："
         }
       },
       "海运DDU_7. 产品标签MRP处理费：": {
@@ -1714,17 +5303,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "7. 产品标签MRP处理费：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "7. 产品标签MRP处理费："
         }
       },
       "海运DDU_8. 拒收产品：": {
@@ -1739,17 +5325,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "8. 拒收产品：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "8. 拒收产品："
         }
       },
       "海运DDU_9. 赔偿条款：": {
@@ -1764,17 +5347,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "9. 赔偿条款：",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "9. 赔偿条款："
         }
       },
       "海运DDU_温馨提示：贵司一旦交货，我司则视已阅读并默认以上所有内容!": {
@@ -1789,17 +5369,14 @@
           "min_cbm": 5
         },
         "_flat": {
-          "price": 0,
-          "unit": "RMB/票",
-          "channel": "印度海运DDU"
+          "operation_fee_per_ticket": null,
+          "unit": "RMB/票"
         },
         "_meta": {
           "channel": "印度海运DDU",
           "transport": "sea",
-          "trade_term": "DDP",
-          "origin_port": "温馨提示：贵司一旦交货，我司则视已阅读并默认以上所有内容!",
-          "description": "",
-          "notes": ""
+          "trade_term": "DDU",
+          "origin_port": "温馨提示：贵司一旦交货，我司则视已阅读并默认以上所有内容!"
         }
       }
     }
@@ -1818,7 +5395,7 @@
       "rates": {
         "HDDP-1类": {
           "_flat": {
-            "price": 1000,
+            "price": 1000.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1827,7 +5404,7 @@
         },
         "HDDP-2类": {
           "_flat": {
-            "price": 1500,
+            "price": 1500.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1836,7 +5413,7 @@
         },
         "HDDP-3类": {
           "_flat": {
-            "price": 1800,
+            "price": 1800.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1845,7 +5422,7 @@
         },
         "HDDP-4类": {
           "_flat": {
-            "price": 2500,
+            "price": 2500.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1854,7 +5431,7 @@
         },
         "HDDP-5类": {
           "_flat": {
-            "price": 2600,
+            "price": 2600.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1863,7 +5440,7 @@
         },
         "HDDP-6类": {
           "_flat": {
-            "price": 3500,
+            "price": 3500.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1872,7 +5449,7 @@
         },
         "HDDP-7类": {
           "_flat": {
-            "price": 4500,
+            "price": 4500.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1881,7 +5458,7 @@
         },
         "HDDP-8类": {
           "_flat": {
-            "price": 5200,
+            "price": 5200.0,
             "unit": "RMB/CBM",
             "channel": "印度海派DDP"
           },
@@ -1952,22 +5529,22 @@
             "channel": "DDP大包价"
           },
           "11-49KG": {
-            "price": 40,
+            "price": 40.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 39,
+            "price": 39.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 38,
+            "price": 38.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 37,
+            "price": 37.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -1976,22 +5553,22 @@
         },
         "KDDP-2类": {
           "11-49KG": {
-            "price": 44,
+            "price": 44.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 43,
+            "price": 43.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 42,
+            "price": 42.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 41,
+            "price": 41.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2000,22 +5577,22 @@
         },
         "KDDP-3类": {
           "11-49KG": {
-            "price": 50,
+            "price": 50.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 49,
+            "price": 49.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 48,
+            "price": 48.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 47,
+            "price": 47.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2024,22 +5601,22 @@
         },
         "KDDP-4类": {
           "11-49KG": {
-            "price": 65,
+            "price": 65.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 64,
+            "price": 64.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 63,
+            "price": 63.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 62,
+            "price": 62.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2054,22 +5631,22 @@
             "channel": "DDP大包价"
           },
           "11-49KG": {
-            "price": 75,
+            "price": 75.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 74,
+            "price": 74.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 73,
+            "price": 73.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 72,
+            "price": 72.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2078,22 +5655,22 @@
         },
         "KDDP-6类": {
           "11-49KG": {
-            "price": 90,
+            "price": 90.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 89,
+            "price": 89.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 88,
+            "price": 88.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 87,
+            "price": 87.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2108,22 +5685,22 @@
             "channel": "DDP大包价"
           },
           "11-49KG": {
-            "price": 110,
+            "price": 110.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 105,
+            "price": 105.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 100,
+            "price": 100.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 95,
+            "price": 95.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2132,22 +5709,22 @@
         },
         "KDDP-纯电池": {
           "11-49KG": {
-            "price": 125,
+            "price": 125.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 120,
+            "price": 120.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 115,
+            "price": 115.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 110,
+            "price": 110.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2156,22 +5733,22 @@
         },
         "KDDP-化妆品": {
           "11-49KG": {
-            "price": 100,
+            "price": 100.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "50-99KG": {
-            "price": 99,
+            "price": 99.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "100KG+": {
-            "price": 98,
+            "price": 98.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
           "300KG+": {
-            "price": 97,
+            "price": 97.0,
             "unit": "RMB/KG",
             "channel": "印度空派DDP"
           },
@@ -2232,306 +5809,306 @@
       "rates": {
         "KDDPD1": {
           "0.5KG": {
-            "price": 99,
+            "price": 99.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1KG": {
-            "price": 110,
+            "price": 110.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1.5KG": {
-            "price": 159,
+            "price": 159.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2KG": {
-            "price": 208,
+            "price": 208.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2.5KG": {
-            "price": 257,
+            "price": 257.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3KG": {
-            "price": 291,
+            "price": 291.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3.5KG": {
-            "price": 322,
+            "price": 322.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4KG": {
-            "price": 353,
+            "price": 353.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4.5KG": {
-            "price": 384,
+            "price": 384.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5KG": {
-            "price": 415,
+            "price": 415.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5.5KG": {
-            "price": 447,
+            "price": 447.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6KG": {
-            "price": 477,
+            "price": 477.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6.5KG": {
-            "price": 508,
+            "price": 508.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7KG": {
-            "price": 538,
+            "price": 538.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7.5KG": {
-            "price": 570,
+            "price": 570.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8KG": {
-            "price": 617,
+            "price": 617.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8.5KG": {
-            "price": 647,
+            "price": 647.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9KG": {
-            "price": 677,
+            "price": 677.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9.5KG": {
-            "price": 730,
+            "price": 730.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "10KG": {
-            "price": 760,
+            "price": 760.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           }
         },
         "KDDPD2": {
           "0.5KG": {
-            "price": 165,
+            "price": 165.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1KG": {
-            "price": 185,
+            "price": 185.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1.5KG": {
-            "price": 225,
+            "price": 225.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2KG": {
-            "price": 273,
+            "price": 273.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2.5KG": {
-            "price": 322,
+            "price": 322.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3KG": {
-            "price": 376,
+            "price": 376.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3.5KG": {
-            "price": 430,
+            "price": 430.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4KG": {
-            "price": 484,
+            "price": 484.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4.5KG": {
-            "price": 538,
+            "price": 538.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5KG": {
-            "price": 592,
+            "price": 592.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5.5KG": {
-            "price": 646,
+            "price": 646.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6KG": {
-            "price": 700,
+            "price": 700.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6.5KG": {
-            "price": 754,
+            "price": 754.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7KG": {
-            "price": 808,
+            "price": 808.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7.5KG": {
-            "price": 862,
+            "price": 862.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8KG": {
-            "price": 916,
+            "price": 916.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8.5KG": {
-            "price": 970,
+            "price": 970.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9KG": {
-            "price": 1024,
+            "price": 1024.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9.5KG": {
-            "price": 1078,
+            "price": 1078.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "10KG": {
-            "price": 1132,
+            "price": 1132.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           }
         },
         "KDDPD3": {
           "0.5KG": {
-            "price": 200,
+            "price": 200.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1KG": {
-            "price": 270,
+            "price": 270.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "1.5KG": {
-            "price": 340,
+            "price": 340.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2KG": {
-            "price": 410,
+            "price": 410.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "2.5KG": {
-            "price": 480,
+            "price": 480.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3KG": {
-            "price": 550,
+            "price": 550.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "3.5KG": {
-            "price": 620,
+            "price": 620.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4KG": {
-            "price": 690,
+            "price": 690.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "4.5KG": {
-            "price": 760,
+            "price": 760.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5KG": {
-            "price": 830,
+            "price": 830.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "5.5KG": {
-            "price": 900,
+            "price": 900.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6KG": {
-            "price": 970,
+            "price": 970.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "6.5KG": {
-            "price": 1040,
+            "price": 1040.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7KG": {
-            "price": 1110,
+            "price": 1110.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "7.5KG": {
-            "price": 1180,
+            "price": 1180.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8KG": {
-            "price": 1250,
+            "price": 1250.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "8.5KG": {
-            "price": 1320,
+            "price": 1320.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9KG": {
-            "price": 1390,
+            "price": 1390.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "9.5KG": {
-            "price": 1460,
+            "price": 1460.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           },
           "10KG": {
-            "price": 1530,
+            "price": 1530.0,
             "unit": "RMB/票",
             "channel": "DDP大包价"
           }
@@ -2547,37 +6124,37 @@
       "rates": {
         "KDDU1": {
           "首重0.5KG": {
-            "price": 45,
+            "price": 45.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
           "续重0.5KG": {
-            "price": 23,
+            "price": 23.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
           "11-20KG": {
-            "price": 38,
+            "price": 38.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "21-50KG": {
-            "price": 36,
+            "price": 36.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "51-100KG": {
-            "price": 33,
+            "price": 33.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "101-300KG": {
-            "price": 31,
+            "price": 31.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "300KG+": {
-            "price": 30,
+            "price": 30.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
@@ -2586,17 +6163,17 @@
         },
         "KDDU2": {
           "51-100KG": {
-            "price": 30,
+            "price": 30.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "101-300KG": {
-            "price": 29,
+            "price": 29.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "300KG+": {
-            "price": 28,
+            "price": 28.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
@@ -2605,37 +6182,37 @@
         },
         "KDDU3": {
           "首重0.5KG": {
-            "price": 50,
+            "price": 50.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
           "续重0.5KG": {
-            "price": 25,
+            "price": 25.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
           "11-20KG": {
-            "price": 48,
+            "price": 48.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "21-50KG": {
-            "price": 47,
+            "price": 47.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "51-100KG": {
-            "price": 46,
+            "price": 46.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "101-300KG": {
-            "price": 45,
+            "price": 45.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
           "300KG+": {
-            "price": 44,
+            "price": 44.0,
             "unit": "RMB/KG",
             "channel": "印度空运快递到门"
           },
@@ -2644,12 +6221,12 @@
         },
         "KDDU4": {
           "首重0.5KG": {
-            "price": 170,
+            "price": 170.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
           "续重0.5KG": {
-            "price": 38,
+            "price": 38.0,
             "unit": "RMB",
             "channel": "印度空运快递到门"
           },
@@ -2706,22 +6283,22 @@
         },
         "空运DAP_DDU_广州/深圳等大陆起运点": {
           "100KG+": {
-            "price": 20,
+            "price": 20.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "300KG+": {
-            "price": 19,
+            "price": 19.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "500KG+": {
-            "price": 18,
+            "price": 18.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "1000KG+": {
-            "price": 17,
+            "price": 17.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
@@ -2731,22 +6308,22 @@
         },
         "空运DAP_DDU_香港等境外起运点": {
           "100KG+": {
-            "price": 25,
+            "price": 25.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "300KG+": {
-            "price": 24,
+            "price": 24.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "500KG+": {
-            "price": 23,
+            "price": 23.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
           "1000KG+": {
-            "price": 22,
+            "price": 22.0,
             "unit": "RMB/KG",
             "channel": "印度空运DAP&DDU"
           },
@@ -2866,17 +6443,17 @@
         },
         "海运DDU_蛇口": {
           "那瓦西瓦海运费": {
-            "price": 1200,
+            "price": 1200.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "新德里海运费": {
-            "price": 1600,
+            "price": 1600.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "_flat": {
-            "operation_fee_per_ticket": 500,
+            "operation_fee_per_ticket": 500.0,
             "unit": "RMB/票"
           },
           "origin_port": "蛇口",
@@ -2884,17 +6461,17 @@
         },
         "海运DDU_宁波": {
           "那瓦西瓦海运费": {
-            "price": 1200,
+            "price": 1200.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "新德里海运费": {
-            "price": 1600,
+            "price": 1600.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "_flat": {
-            "operation_fee_per_ticket": 1000,
+            "operation_fee_per_ticket": 1000.0,
             "unit": "RMB/票"
           },
           "origin_port": "宁波",
@@ -2902,17 +6479,17 @@
         },
         "海运DDU_上海": {
           "那瓦西瓦海运费": {
-            "price": 1300,
+            "price": 1300.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "新德里海运费": {
-            "price": 1700,
+            "price": 1700.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "_flat": {
-            "operation_fee_per_ticket": 1000,
+            "operation_fee_per_ticket": 1000.0,
             "unit": "RMB/票"
           },
           "origin_port": "上海",
@@ -2920,17 +6497,17 @@
         },
         "海运DDU_青岛": {
           "那瓦西瓦海运费": {
-            "price": 1500,
+            "price": 1500.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "新德里海运费": {
-            "price": 1900,
+            "price": 1900.0,
             "unit": "RMB/CBM",
             "min_cbm": 5
           },
           "_flat": {
-            "operation_fee_per_ticket": 2000,
+            "operation_fee_per_ticket": 2000.0,
             "unit": "RMB/票"
           },
           "origin_port": "青岛",
@@ -3287,347 +6864,347 @@
   "oda_postal_prefix_index": {
     "11": {
       "zone_id": 3,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "110001"
     },
     "12": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "120001"
     },
     "13": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "130001"
     },
     "14": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "140001"
     },
     "15": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "150001"
     },
     "16": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "160001"
     },
     "17": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "170002"
     },
     "18": {
       "zone_id": 15,
-      "oda_extra": 0,
+      "oda_extra": 0.0,
       "sample_zipcode": "180001"
     },
     "19": {
       "zone_id": 15,
-      "oda_extra": 0,
+      "oda_extra": 0.0,
       "sample_zipcode": "190001"
     },
     "20": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "200001"
     },
     "21": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "210001"
     },
     "22": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "220001"
     },
     "23": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "230001"
     },
     "24": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "240001"
     },
     "25": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "250001"
     },
     "26": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "260001"
     },
     "27": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "270001"
     },
     "28": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "280001"
     },
     "30": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "300001"
     },
     "31": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "310001"
     },
     "32": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "320001"
     },
     "33": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "330001"
     },
     "34": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "340001"
     },
     "36": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "360001"
     },
     "37": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "370002"
     },
     "38": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "380001"
     },
     "39": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "390001"
     },
     "40": {
       "zone_id": 2,
-      "oda_extra": 0,
+      "oda_extra": 0.0,
       "sample_zipcode": "400001"
     },
     "41": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "410001"
     },
     "42": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "420001"
     },
     "43": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "430001"
     },
     "44": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "440001"
     },
     "45": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "450002"
     },
     "46": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "460003"
     },
     "47": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "470001"
     },
     "48": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "480005"
     },
     "49": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "490001"
     },
     "50": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "500001"
     },
     "51": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "510001"
     },
     "52": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "520001"
     },
     "53": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "530001"
     },
     "56": {
       "zone_id": 4,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "560001"
     },
     "57": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "570001"
     },
     "58": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "580001"
     },
     "59": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "590001"
     },
     "60": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "600001"
     },
     "61": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "610002"
     },
     "62": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "620001"
     },
     "63": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "630001"
     },
     "64": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "640001"
     },
     "67": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "670001"
     },
     "68": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "680001"
     },
     "69": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "690002"
     },
     "70": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "700001"
     },
     "71": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "710001"
     },
     "72": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "720001"
     },
     "73": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "730001"
     },
     "74": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "740001"
     },
     "75": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "750001"
     },
     "76": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "760001"
     },
     "77": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "770003"
     },
     "78": {
       "zone_id": 15,
-      "oda_extra": 0,
+      "oda_extra": 0.0,
       "sample_zipcode": "780001"
     },
     "79": {
       "zone_id": 15,
-      "oda_extra": 0,
+      "oda_extra": 0.0,
       "sample_zipcode": "790001"
     },
     "80": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "800001"
     },
     "81": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "810001"
     },
     "82": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "820001"
     },
     "83": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "830001"
     },
     "84": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "840002"
     },
     "85": {
       "zone_id": 5,
-      "oda_extra": 6,
+      "oda_extra": 6.0,
       "sample_zipcode": "850001"
     }
   },
@@ -3636,8 +7213,8 @@
       "zone": "默认区",
       "transport": "sea",
       "postal_prefixes": "",
-      "fee_per_kg": 5,
-      "min_fee": 100,
+      "fee_per_kg": 5.0,
+      "min_fee": 100.0,
       "rule_type": "standard",
       "notes": "未匹配分区时的默认派送价"
     },
@@ -3645,8 +7222,8 @@
       "zone": "1区",
       "transport": "sea",
       "postal_prefixes": "11,40",
-      "fee_per_kg": 2,
-      "min_fee": 100,
+      "fee_per_kg": 2.0,
+      "min_fee": 100.0,
       "rule_type": "standard",
       "notes": "新德里及周边"
     },
@@ -3654,8 +7231,8 @@
       "zone": "2-3区",
       "transport": "sea",
       "postal_prefixes": "12,20",
-      "fee_per_kg": 3,
-      "min_fee": 100,
+      "fee_per_kg": 3.0,
+      "min_fee": 100.0,
       "rule_type": "standard",
       "notes": ""
     },
@@ -3663,8 +7240,8 @@
       "zone": "2-3区",
       "transport": "sea",
       "postal_prefixes": "36,37,38,39,41,42,43,44,56",
-      "fee_per_kg": 4,
-      "min_fee": 100,
+      "fee_per_kg": 4.0,
+      "min_fee": 100.0,
       "rule_type": "standard",
       "notes": ""
     },
@@ -3672,8 +7249,8 @@
       "zone": "ODA偏远区",
       "transport": "sea",
       "postal_prefixes": "18,19,78,79",
-      "fee_per_kg": 15,
-      "min_fee": 100,
+      "fee_per_kg": 15.0,
+      "min_fee": 100.0,
       "rule_type": "oda",
       "notes": "固定 ODA 邮编前缀"
     },
@@ -3681,19 +7258,19 @@
       "zone": "DB偏远A",
       "transport": "sea",
       "postal_prefixes": "",
-      "fee_per_kg": 0,
-      "min_fee": 100,
+      "fee_per_kg": 0.0,
+      "min_fee": 100.0,
       "rule_type": "remote_a",
-      "surcharge_per_kg": 6,
-      "min_surcharge": 100,
+      "surcharge_per_kg": 6.0,
+      "min_surcharge": 100.0,
       "notes": "K5 API 查询 REMOTE_A：基础价 + 增量/kg，增量最低 min_surcharge"
     },
     {
       "zone": "DB偏远B",
       "transport": "sea",
       "postal_prefixes": "",
-      "fee_per_kg": 15,
-      "min_fee": 100,
+      "fee_per_kg": 15.0,
+      "min_fee": 100.0,
       "rule_type": "remote_b",
       "notes": "K5 API 查询 REMOTE_B"
     },
@@ -3701,17 +7278,17 @@
       "zone": "默认区",
       "transport": "air",
       "postal_prefixes": "",
-      "fee_per_kg": 5,
-      "min_fee": 100,
+      "fee_per_kg": 5.0,
+      "min_fee": 100.0,
       "rule_type": "standard",
       "notes": "未匹配分区时的默认派送价"
     },
     {
       "zone": "1区",
       "transport": "air",
-      "postal_prefixes": "11",
-      "fee_per_kg": 2,
-      "min_fee": 50,
+      "postal_prefixes": "11,40",
+      "fee_per_kg": 2.0,
+      "min_fee": 50.0,
       "rule_type": "standard",
       "notes": "新德里及周边"
     },
@@ -3719,17 +7296,17 @@
       "zone": "2-3区",
       "transport": "air",
       "postal_prefixes": "12,20",
-      "fee_per_kg": 3,
-      "min_fee": 50,
+      "fee_per_kg": 3.0,
+      "min_fee": 50.0,
       "rule_type": "standard",
       "notes": ""
     },
     {
       "zone": "2-3区",
       "transport": "air",
-      "postal_prefixes": "36,37,38,39,40,41,42,43,44,56",
-      "fee_per_kg": 4,
-      "min_fee": 50,
+      "postal_prefixes": "36,37,38,39,41,42,43,44,56",
+      "fee_per_kg": 4.0,
+      "min_fee": 50.0,
       "rule_type": "standard",
       "notes": ""
     },
@@ -3737,8 +7314,8 @@
       "zone": "ODA偏远区",
       "transport": "air",
       "postal_prefixes": "18,19,78,79",
-      "fee_per_kg": 15,
-      "min_fee": 100,
+      "fee_per_kg": 15.0,
+      "min_fee": 100.0,
       "rule_type": "oda",
       "notes": "固定 ODA 邮编前缀"
     },
@@ -3746,19 +7323,19 @@
       "zone": "DB偏远A",
       "transport": "air",
       "postal_prefixes": "",
-      "fee_per_kg": 0,
-      "min_fee": 50,
+      "fee_per_kg": 0.0,
+      "min_fee": 50.0,
       "rule_type": "remote_a",
-      "surcharge_per_kg": 6,
-      "min_surcharge": 100,
+      "surcharge_per_kg": 6.0,
+      "min_surcharge": 100.0,
       "notes": "K5 API 查询 REMOTE_A：基础价 + 增量/kg，增量最低 min_surcharge"
     },
     {
       "zone": "DB偏远B",
       "transport": "air",
       "postal_prefixes": "",
-      "fee_per_kg": 15,
-      "min_fee": 100,
+      "fee_per_kg": 15.0,
+      "min_fee": 100.0,
       "rule_type": "remote_b",
       "notes": "K5 API 查询 REMOTE_B"
     }
